@@ -93,16 +93,16 @@ namespace LetheChat
         }
 
         /// <summary>
-        /// Turns a slice of chat history into renderable rows. The screen must mirror the visible
-        /// history exactly (one row per visible message, in order): DeleteLastMessage and reroll
-        /// remove one history message per row, so any invented row desynchronizes the two.
+        /// Turns a slice of chat history into renderable rows. DeleteLastMessage and reroll must
+        /// remove the complete history group behind a row, including tool-result messages folded
+        /// into tool cards, so the screen and history stay synchronized.
         ///
         /// Tool activity lives in hidden messages (an assistant message holding the calls, then one
         /// Tool message per result). With <paramref name="showHidden"/> off, their cards fold into the
         /// next visible assistant message - the same layout live generation produces - and cards that
         /// never reach one (a turn cancelled mid-chain) are dropped, not rendered as synthetic rows.
-        /// With <paramref name="showHidden"/> on, every hidden message keeps its own row (the
-        /// tool-call message renders its cards, result messages render raw), also exactly 1:1.
+        /// With <paramref name="showHidden"/> on, the assistant tool-call message gets its own row;
+        /// its Tool result messages remain embedded in that row's cards instead of getting raw rows.
         /// </summary>
         public static List<ChatMessageDto> BuildView(IReadOnlyList<SingleMessage> messages, bool showHidden)
         {

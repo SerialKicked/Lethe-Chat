@@ -624,7 +624,8 @@ namespace LetheChat
 
         private async void LMEngine_OnInferenceSeqmentReceived(object? sender, InferenceSegment e)
         {
-            if (string.IsNullOrEmpty(e.Text))
+            // Tool activity has no text payload; it must reach the live card handlers below.
+            if (string.IsNullOrEmpty(e.Text) && e.ToolCall is null && e.ToolResult is null)
                 return;
 
             // Edits are addressed to the message that was live when this segment arrived. If it is cancelled, reloaded or
@@ -1264,10 +1265,28 @@ namespace LetheChat
                 return;
             }
 
+            // With hidden messages shown, tool results are embedded in the preceding assistant
+            // tool-call row instead of having rows of their own. Delete that complete group so the
+            // history and the single row removed from the screen stay in sync. This only consumes
+            // the latest group, not any earlier rounds in the same tool chain.
+            if (Program.Settings.ShowHiddenMessages && msgs[^1].Role == AuthorRole.Tool)
+            {
+                while (msgs.Count > 0 && msgs[^1].Role == AuthorRole.Tool)
+                    LLMEngine.History.RemoveLast();
+
+                var hasCallRow = msgs.Count > 0 && msgs[^1].Role == AuthorRole.Assistant && msgs[^1].ToolCalls.Count > 0;
+                if (hasCallRow)
+                    LLMEngine.History.RemoveLast();
+
+                LLMEngine.InvalidatePromptCache();
+                // Legacy orphan tool results have no corresponding row on screen.
+                if (hasCallRow)
+                    await webUI.RemoveLastMessage();
+                return;
+            }
+
             // Remove the last visible message (shown in UI), then the hidden tool messages that
             // belonged to its turn, so the next press lands on the previous visible message.
-            if (msgs.Count == 0)
-                return;
             LLMEngine.History.RemoveLast();
             if (!Program.Settings.ShowHiddenMessages)
                 while (msgs.Count > 0 && msgs[^1].Hidden)
