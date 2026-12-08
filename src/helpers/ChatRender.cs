@@ -122,7 +122,7 @@ namespace LetheChat
                         row.Role = "tool";
                         row.Icon = "tools.png";
                         row.Author = "Tool activity";
-                        row.ToolCalls = msg.ToolCalls.Select(CardFromRecord).ToList();
+                        row.ToolCalls = [.. msg.ToolCalls.Select(CardFromRecord)];
                         result.Add(row);
                     }
                     else
@@ -149,11 +149,6 @@ namespace LetheChat
                                 continue;
                             pending.Add(CardFromRecord(record));
                         }
-                    }
-                    else
-                    {
-                        // No longer needed as tool results are embedded into the tool call message.
-                        // result.Add(ToDto(msg));
                     }
                     continue;
                 }
