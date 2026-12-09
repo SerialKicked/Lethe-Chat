@@ -57,6 +57,7 @@ namespace LetheChat.Controls
             };
             _textBox.MouseDown += TextBox_MouseDown;
             _textBox.KeyDown += TextBox_KeyDown;
+            _textBox.TextChanged += TextBox_TextChanged;
 
             // Create dropdown button panel
             _buttonPanel = new Panel
@@ -365,6 +366,14 @@ namespace LetheChat.Controls
         // =========================================================
         // Events
         // =========================================================
+
+        private void TextBox_TextChanged(object? sender, EventArgs e)
+        {
+            // Editable text is not necessarily an item. Clearing the stale selection also lets the user
+            // reselect the previously selected item after entering a custom value.
+            _selectedIndex = Items.IndexOf(_textBox.Text);
+            OnTextChanged(e);
+        }
 
         private void TextBox_MouseDown(object? sender, MouseEventArgs e)
         {

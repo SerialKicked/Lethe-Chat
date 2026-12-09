@@ -2,6 +2,7 @@ using LetheAISharp;
 using LetheAISharp.Agent;
 using LetheAISharp.Agent.Actions;
 using LetheAISharp.Agent.Tools;
+using LetheAISharp.API;
 using LetheAISharp.Files;
 using LetheAISharp.LLM;
 using LetheAISharp.Memory;
@@ -170,7 +171,6 @@ namespace LetheChat
             HelpTool.ApplyTooltip(HelptoolTip, mck_ragenabled, "Use RAG functionalities to insert relevant memories into the prompt based on the user's input." + Environment.NewLine + "Configurable in the Settings menu.");
             HelpTool.ApplyTooltip(HelptoolTip, mck_sessionmemory, "Insert summaries of recent chat sessions into the system prompt. This drastically increases the character's long-term memory." + Environment.NewLine + "This function uses a set amount of tokens, configurable in the Settings menu.");
             HelpTool.ApplyTooltip(HelptoolTip, mck_worldinfo, "Use the Lorebook file(s) associated with this bot. A Lorebook is a list of keyword-triggered textual information that is inserted into the prompt when the conditions are met." + Environment.NewLine + "See the Settings menu, and Character and Lorebook editors for additional settings.");
-            HelpTool.ApplyTooltip(HelptoolTip, mck_charsampler, "If checked the application will switch between the different sampling settings associated with the current character at random." + Environment.NewLine + "Character-specific settings can be set in the Character editor.");
             HelpTool.ApplyTooltip(HelptoolTip, mck_onlinerag, "If checked, the character is allowed to perform web searches (using DuckDuckGo or Brave) to improve its responses when asked to. Check the Settings menu for details." + Environment.NewLine + Environment.NewLine + "This is a custom system used when the web-search toolset is not available or enabled.");
             HelpTool.ApplyTooltip(HelptoolTip, mck_guidance, "Depending on the characters' settings, they can have moods varying over time, can be aware of the time, or change the topic of discussion based on background activity." + Environment.NewLine + Environment.NewLine + "This is a global check allowing/disallowing all those features at once, so you don't have to change 4 different settings each time you want to toggle the guidance.");
             HelpTool.ApplyTooltip(HelptoolTip, mckNatMem, "When a character can run background tasks (like goal setting or background web queries), the system can insert the results into the prompt when it feels its related to the current conversation." + Environment.NewLine + Environment.NewLine + "This allows you to toggle the behavior entirely.");
@@ -181,6 +181,7 @@ namespace LetheChat
             HelpTool.ApplyTooltip(HelptoolTip, mck_agentmode, "Allow the bot to use its background agent features when the user is AFK, such as setting goals, writing in their journal, or performing websearches based on discussion." + Environment.NewLine + Environment.NewLine + "This is only relevant if the character has background tasks setup.");
             HelpTool.ApplyTooltip(HelptoolTip, mck_forceNames, "Whether to add the user and bot's names before their respective input (name: input). This can help some fine-tuned models that have been trained that way. This may conflict with the correct operation of thinking models.");
             HelpTool.ApplyTooltip(HelptoolTip, mck_disablethink, "Check this if you're not using a 'thinking' model or if you wish to disable the feature.");
+            HelpTool.ApplyTooltip(HelptoolTip, cb_reasoningEffort, "Select the reasoning_effort value sent through chat_template_kwargs. (default) omits the value and lets the backend or model decide. You can also type a custom value for models with non-standard effort names." + Environment.NewLine + Environment.NewLine + "Only available in chat-completion mode while thinking is enabled.");
             HelpTool.ApplyTooltip(HelptoolTip, ckGroupToggle, "Toggle group chat mode. Allowing for secondary characters to interact with you and the current main character in a more dynamic way." + Environment.NewLine + Environment.NewLine + "Group mode works much better with a dedicated group system prompt. Not all models can play ball with group mode, especially thinking models (those need to be setup properly).");
 
             HelpTool.ApplyTooltip(HelptoolTip, bt_brain, "Open the current Character's Brain" + Environment.NewLine + Environment.NewLine + "This is where you can see and edit all the memories, goals, and background information unique to the character." + Environment.NewLine + "This is mostly relevant to characters that have background tasks or the memory toolset enabled.");
@@ -302,6 +303,11 @@ namespace LetheChat
             mck_sessionmemory.Checked = LLMEngine.Settings.SessionMemorySystem;
             mck_ttstoggle.Checked = Program.Settings.UseTTS;
             mck_disablethink.Checked = Program.Settings.DisableThinking;
+            var savedReasoningEffort = string.IsNullOrWhiteSpace(Program.Settings.ReasoningEffort) ? "(default)" : Program.Settings.ReasoningEffort.Trim();
+            if (cb_reasoningEffort.Items.Contains(savedReasoningEffort))
+                cb_reasoningEffort.SelectedItem = savedReasoningEffort;
+            else
+                cb_reasoningEffort.SelectedText = savedReasoningEffort;
             mck_agentmode.Checked = LLMEngine.Bot.AgentMode;
             mckNatMem.Checked = !LLMEngine.Bot.Brain.DisableEurekas;
             ckToolCalls.Checked = LLMEngine.Settings.ToolCallsAllowed;
@@ -330,6 +336,7 @@ namespace LetheChat
                 DisplayImage(basestr);
             }, LLMEngine.Settings.ImageResolution);
             _isinitloading = false;
+            UpdateReasoningEffortState();
 
         }
 
@@ -481,6 +488,7 @@ namespace LetheChat
             mck_agentmode.Checked = LLMEngine.Bot.AgentMode;
             mckNatMem.Checked = !LLMEngine.Bot.Brain.DisableEurekas;
             mck_disablethink.Enabled = LLMEngine.Instruct.IsThinkFormat;
+            UpdateReasoningEffortState();
             cbMemStyle.SelectedIndex = (int)LLMEngine.Settings.RecallMemoryMode;
 
             if (!LLMEngine.SupportsToolCalls)
@@ -491,6 +499,11 @@ namespace LetheChat
             UpdateSkillToggleState();
 
             cbGroupSwitch.Enabled = LLMEngine.Status == SystemStatus.Ready;
+        }
+
+        private void UpdateReasoningEffortState()
+        {
+            cb_reasoningEffort.Enabled = LLMEngine.Client?.CompletionType == CompletionType.Chat && !LLMEngine.Settings.DisableThinking;
         }
 
         /// <summary>
@@ -1300,6 +1313,7 @@ namespace LetheChat
                 Program.Settings.Instruct = cb_instruct.SelectedItem?.ToString() ?? string.Empty;
                 Program.Settings.PromptFile = cb_sysprompt.SelectedItem?.ToString() ?? string.Empty;
                 Program.Settings.Temperature = (double)num_temperature.Value;
+                Program.Settings.ReasoningEffort = GetSelectedReasoningEffort();
                 Program.Settings.UseTTS = mck_ttstoggle.Checked;
                 LLMEngine.Bot.AgentMode = mck_agentmode.Checked;
                 LLMEngine.Bot.Brain.DisableEurekas = !mckNatMem.Checked;
@@ -1752,6 +1766,22 @@ namespace LetheChat
             if (_isinitloading)
                 return;
             LLMEngine.Settings.DisableThinking = mck_disablethink.Checked;
+            LLMEngine.InvalidatePromptCache();
+            UpdateReasoningEffortState();
+        }
+
+        private string GetSelectedReasoningEffort()
+        {
+            var effort = cb_reasoningEffort.SelectedText?.Trim() ?? string.Empty;
+            return effort.Equals("(default)", StringComparison.OrdinalIgnoreCase) ? string.Empty : effort;
+        }
+
+        private void cb_reasoningEffort_TextChanged(object sender, EventArgs e)
+        {
+            if (_isinitloading)
+                return;
+            LLMEngine.Settings.ReasoningEffort = GetSelectedReasoningEffort();
+            LLMEngine.InvalidatePromptCache();
         }
 
         private void ck_agentmode_CheckedChanged(object sender, EventArgs e)

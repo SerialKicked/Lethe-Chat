@@ -65,6 +65,8 @@ namespace LetheChat
             cb_infer = new ModernComboBox();
             label9 = new Label();
             num_temperature = new ModernNumericUpDown();
+            lblReasoningEffort = new Label();
+            cb_reasoningEffort = new ModernComboBox();
             collapseModel = new CollapsibleGroupBox();
             num_maxresponse = new ModernNumericUpDown();
             label7 = new Label();
@@ -206,9 +208,9 @@ namespace LetheChat
             btSysPrompt.FlatStyle = FlatStyle.Flat;
             btSysPrompt.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Pixel);
             btSysPrompt.ForeColor = Color.Black;
-            btSysPrompt.Location = new Point(134, 33);
+            btSysPrompt.Location = new Point(129, 36);
             btSysPrompt.Name = "btSysPrompt";
-            btSysPrompt.Size = new Size(58, 20);
+            btSysPrompt.Size = new Size(62, 20);
             btSysPrompt.TabIndex = 29;
             btSysPrompt.Tag = "no-theme";
             btSysPrompt.Text = "Editor";
@@ -221,19 +223,19 @@ namespace LetheChat
             cb_user.BackColor = Color.FromArgb(64, 64, 64);
             cb_user.DropDownHeight = 620;
             cb_user.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            cb_user.Location = new Point(8, 155);
+            cb_user.Location = new Point(11, 155);
             cb_user.MaxDropDownItems = 25;
             cb_user.Name = "cb_user";
             cb_user.Padding = new Padding(1);
-            cb_user.Size = new Size(184, 23);
+            cb_user.Size = new Size(180, 23);
             cb_user.TabIndex = 3;
             cb_user.SelectedIndexChanged += cb_user_SelectedIndexChanged;
             // 
             // label4
             // 
             label4.AutoSize = true;
-            label4.Font = new Font("Segoe UI", 9F, FontStyle.Italic);
-            label4.Location = new Point(8, 137);
+            label4.Font = new Font("Segoe UI", 9F);
+            label4.Location = new Point(8, 134);
             label4.Name = "label4";
             label4.Size = new Size(75, 15);
             label4.TabIndex = 2;
@@ -245,9 +247,9 @@ namespace LetheChat
             bt_editchar.FlatStyle = FlatStyle.Flat;
             bt_editchar.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Pixel);
             bt_editchar.ForeColor = Color.Black;
-            bt_editchar.Location = new Point(134, 85);
+            bt_editchar.Location = new Point(129, 84);
             bt_editchar.Name = "bt_editchar";
-            bt_editchar.Size = new Size(58, 20);
+            bt_editchar.Size = new Size(62, 20);
             bt_editchar.TabIndex = 27;
             bt_editchar.Tag = "no-theme";
             bt_editchar.Text = "Editor";
@@ -274,10 +276,10 @@ namespace LetheChat
             // label3
             // 
             label3.AutoSize = true;
-            label3.Font = new Font("Segoe UI", 9F, FontStyle.Italic);
-            label3.Location = new Point(8, 92);
+            label3.Font = new Font("Segoe UI", 9F);
+            label3.Location = new Point(8, 86);
             label3.Name = "label3";
-            label3.Size = new Size(69, 15);
+            label3.Size = new Size(70, 15);
             label3.TabIndex = 0;
             label3.Text = "Bot Persona";
             // 
@@ -287,11 +289,11 @@ namespace LetheChat
             cb_bot.BackColor = Color.FromArgb(64, 64, 64);
             cb_bot.DropDownHeight = 620;
             cb_bot.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            cb_bot.Location = new Point(8, 111);
+            cb_bot.Location = new Point(11, 107);
             cb_bot.MaxDropDownItems = 25;
             cb_bot.Name = "cb_bot";
             cb_bot.Padding = new Padding(1);
-            cb_bot.Size = new Size(184, 23);
+            cb_bot.Size = new Size(180, 23);
             cb_bot.TabIndex = 1;
             cb_bot.SelectedIndexChanged += cb_bot_SelectedIndexChanged;
             // 
@@ -315,10 +317,10 @@ namespace LetheChat
             // label11
             // 
             label11.AutoSize = true;
-            label11.Font = new Font("Segoe UI", 9F, FontStyle.Italic);
+            label11.Font = new Font("Segoe UI", 9F);
             label11.Location = new Point(8, 38);
             label11.Name = "label11";
-            label11.Size = new Size(85, 15);
+            label11.Size = new Size(88, 15);
             label11.TabIndex = 18;
             label11.Text = "System Prompt";
             // 
@@ -328,11 +330,11 @@ namespace LetheChat
             cb_sysprompt.BackColor = Color.FromArgb(64, 64, 64);
             cb_sysprompt.DropDownHeight = 620;
             cb_sysprompt.Font = new Font("Segoe UI", 9F);
-            cb_sysprompt.Location = new Point(8, 56);
+            cb_sysprompt.Location = new Point(11, 59);
             cb_sysprompt.MaxDropDownItems = 25;
             cb_sysprompt.Name = "cb_sysprompt";
             cb_sysprompt.Padding = new Padding(1);
-            cb_sysprompt.Size = new Size(184, 23);
+            cb_sysprompt.Size = new Size(180, 23);
             cb_sysprompt.TabIndex = 19;
             cb_sysprompt.SelectedIndexChanged += cb_sysprompt_SelectionIndexChanged;
             // 
@@ -370,7 +372,7 @@ namespace LetheChat
             bt_clearimg.Size = new Size(184, 27);
             bt_clearimg.TabIndex = 34;
             bt_clearimg.Tag = "no-theme";
-            bt_clearimg.Text = "Remove Image";
+            bt_clearimg.Text = "Remove Images";
             bt_clearimg.UseVisualStyleBackColor = false;
             bt_clearimg.Click += bt_clearimg_Click;
             // 
@@ -465,7 +467,7 @@ namespace LetheChat
             btSampleEditor.FlatStyle = FlatStyle.Flat;
             btSampleEditor.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Pixel);
             btSampleEditor.ForeColor = Color.Black;
-            btSampleEditor.Location = new Point(130, 92);
+            btSampleEditor.Location = new Point(129, 84);
             btSampleEditor.Name = "btSampleEditor";
             btSampleEditor.Size = new Size(62, 20);
             btSampleEditor.TabIndex = 30;
@@ -480,7 +482,7 @@ namespace LetheChat
             btInstructEdit.FlatStyle = FlatStyle.Flat;
             btInstructEdit.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Pixel);
             btInstructEdit.ForeColor = Color.Black;
-            btInstructEdit.Location = new Point(129, 37);
+            btInstructEdit.Location = new Point(129, 36);
             btInstructEdit.Name = "btInstructEdit";
             btInstructEdit.Size = new Size(62, 20);
             btInstructEdit.TabIndex = 28;
@@ -492,10 +494,10 @@ namespace LetheChat
             // label5
             // 
             label5.AutoSize = true;
-            label5.Font = new Font("Segoe UI", 9F, FontStyle.Italic);
-            label5.Location = new Point(7, 45);
+            label5.Font = new Font("Segoe UI", 9F);
+            label5.Location = new Point(8, 38);
             label5.Name = "label5";
-            label5.Size = new Size(102, 15);
+            label5.Size = new Size(105, 15);
             label5.TabIndex = 4;
             label5.Text = "Instruction Format";
             // 
@@ -504,7 +506,7 @@ namespace LetheChat
             cb_instruct.BackColor = Color.FromArgb(64, 64, 64);
             cb_instruct.DropDownHeight = 620;
             cb_instruct.Font = new Font("Segoe UI", 9F);
-            cb_instruct.Location = new Point(11, 63);
+            cb_instruct.Location = new Point(11, 59);
             cb_instruct.MaxDropDownItems = 25;
             cb_instruct.Name = "cb_instruct";
             cb_instruct.Padding = new Padding(1);
@@ -515,8 +517,8 @@ namespace LetheChat
             // label6
             // 
             label6.AutoSize = true;
-            label6.Font = new Font("Segoe UI", 9F, FontStyle.Italic);
-            label6.Location = new Point(7, 100);
+            label6.Font = new Font("Segoe UI", 9F);
+            label6.Location = new Point(8, 86);
             label6.Name = "label6";
             label6.Size = new Size(102, 15);
             label6.TabIndex = 6;
@@ -527,7 +529,7 @@ namespace LetheChat
             cb_infer.BackColor = Color.FromArgb(64, 64, 64);
             cb_infer.DropDownHeight = 620;
             cb_infer.Font = new Font("Segoe UI", 9F);
-            cb_infer.Location = new Point(11, 118);
+            cb_infer.Location = new Point(11, 107);
             cb_infer.MaxDropDownItems = 25;
             cb_infer.Name = "cb_infer";
             cb_infer.Padding = new Padding(1);
@@ -538,8 +540,8 @@ namespace LetheChat
             // label9
             // 
             label9.AutoSize = true;
-            label9.Font = new Font("Segoe UI", 9F, FontStyle.Italic);
-            label9.Location = new Point(7, 147);
+            label9.Font = new Font("Segoe UI", 9F);
+            label9.Location = new Point(8, 134);
             label9.Name = "label9";
             label9.Size = new Size(122, 15);
             label9.TabIndex = 16;
@@ -551,7 +553,7 @@ namespace LetheChat
             num_temperature.DecimalPlaces = 2;
             num_temperature.Font = new Font("Segoe UI", 9F);
             num_temperature.Increment = new decimal(new int[] { 5, 0, 0, 131072 });
-            num_temperature.Location = new Point(11, 165);
+            num_temperature.Location = new Point(11, 155);
             num_temperature.Maximum = new decimal(new int[] { 5, 0, 0, 0 });
             num_temperature.Name = "num_temperature";
             num_temperature.Padding = new Padding(1);
@@ -560,6 +562,31 @@ namespace LetheChat
             num_temperature.ThousandsSeparator = true;
             num_temperature.Value = new decimal(new int[] { 7, 0, 0, 65536 });
             num_temperature.ValueChanged += num_temperature_ValueChanged;
+            // 
+            // lblReasoningEffort
+            // 
+            lblReasoningEffort.AutoSize = true;
+            lblReasoningEffort.Font = new Font("Segoe UI", 9F);
+            lblReasoningEffort.Location = new Point(8, 182);
+            lblReasoningEffort.Name = "lblReasoningEffort";
+            lblReasoningEffort.Size = new Size(94, 15);
+            lblReasoningEffort.TabIndex = 18;
+            lblReasoningEffort.Text = "Reasoning Effort";
+            // 
+            // cb_reasoningEffort
+            // 
+            cb_reasoningEffort.BackColor = Color.FromArgb(64, 64, 64);
+            cb_reasoningEffort.DropDownHeight = 260;
+            cb_reasoningEffort.DropDownStyle = ComboBoxStyle.DropDown;
+            cb_reasoningEffort.Font = new Font("Segoe UI", 9F);
+            cb_reasoningEffort.Items.AddRange(new object[] { "(default)", "none", "off", "low", "medium", "high", "xhigh", "max" });
+            cb_reasoningEffort.Location = new Point(11, 203);
+            cb_reasoningEffort.MaxDropDownItems = 10;
+            cb_reasoningEffort.Name = "cb_reasoningEffort";
+            cb_reasoningEffort.Padding = new Padding(1);
+            cb_reasoningEffort.Size = new Size(180, 23);
+            cb_reasoningEffort.TabIndex = 19;
+            cb_reasoningEffort.TextChanged += cb_reasoningEffort_TextChanged;
             // 
             // collapseModel
             // 
@@ -840,6 +867,8 @@ namespace LetheChat
             collapsibleGroupBox1.Controls.Add(label5);
             collapsibleGroupBox1.Controls.Add(num_temperature);
             collapsibleGroupBox1.Controls.Add(label9);
+            collapsibleGroupBox1.Controls.Add(cb_reasoningEffort);
+            collapsibleGroupBox1.Controls.Add(lblReasoningEffort);
             collapsibleGroupBox1.Controls.Add(cb_infer);
             collapsibleGroupBox1.Controls.Add(label6);
             collapsibleGroupBox1.Controls.Add(cb_instruct);
@@ -849,7 +878,7 @@ namespace LetheChat
             collapsibleGroupBox1.Margin = new Padding(8);
             collapsibleGroupBox1.Name = "collapsibleGroupBox1";
             collapsibleGroupBox1.Padding = new Padding(8, 32, 8, 8);
-            collapsibleGroupBox1.Size = new Size(200, 308);
+            collapsibleGroupBox1.Size = new Size(200, 291);
             collapsibleGroupBox1.TabIndex = 27;
             collapsibleGroupBox1.Text = "Inference Settings";
             // 
@@ -857,7 +886,7 @@ namespace LetheChat
             // 
             mck_forceNames.Dock = DockStyle.Bottom;
             mck_forceNames.Font = new Font("Segoe UI", 9F);
-            mck_forceNames.Location = new Point(8, 248);
+            mck_forceNames.Location = new Point(8, 231);
             mck_forceNames.Name = "mck_forceNames";
             mck_forceNames.Size = new Size(184, 26);
             mck_forceNames.TabIndex = 0;
@@ -869,7 +898,7 @@ namespace LetheChat
             // 
             mck_disablethink.Dock = DockStyle.Bottom;
             mck_disablethink.Font = new Font("Segoe UI", 9F);
-            mck_disablethink.Location = new Point(8, 274);
+            mck_disablethink.Location = new Point(8, 257);
             mck_disablethink.Name = "mck_disablethink";
             mck_disablethink.Size = new Size(184, 26);
             mck_disablethink.TabIndex = 33;
@@ -897,7 +926,7 @@ namespace LetheChat
             cboxVLM.Controls.Add(pictEmbed);
             cboxVLM.Controls.Add(bt_clearimg);
             cboxVLM.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            cboxVLM.Location = new Point(4, 835);
+            cboxVLM.Location = new Point(4, 818);
             cboxVLM.Name = "cboxVLM";
             cboxVLM.Padding = new Padding(8, 32, 8, 8);
             cboxVLM.Size = new Size(200, 143);
@@ -920,7 +949,7 @@ namespace LetheChat
             collapsibleGroupBox2.Controls.Add(mck_worldinfo);
             collapsibleGroupBox2.Controls.Add(mck_sessionmemory);
             collapsibleGroupBox2.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            collapsibleGroupBox2.Location = new Point(4, 512);
+            collapsibleGroupBox2.Location = new Point(4, 495);
             collapsibleGroupBox2.Name = "collapsibleGroupBox2";
             collapsibleGroupBox2.Padding = new Padding(8, 32, 8, 8);
             collapsibleGroupBox2.Size = new Size(200, 315);
@@ -957,7 +986,7 @@ namespace LetheChat
             mckSkills.Name = "mckSkills";
             mckSkills.Size = new Size(184, 26);
             mckSkills.TabIndex = 52;
-            mckSkills.Text = "Use Skills";
+            mckSkills.Text = "Allow Skills";
             mckSkills.UseVisualStyleBackColor = true;
             mckSkills.CheckedChanged += mckSkills_CheckedChanged;
             // 
@@ -1427,6 +1456,8 @@ namespace LetheChat
         private ModernComboBox cb_infer;
         private Label label9;
         private ModernNumericUpDown num_temperature;
+        private Label lblReasoningEffort;
+        private ModernComboBox cb_reasoningEffort;
         private Button btInstructEdit;
         private Button btSysPrompt;
         private Button btSampleEditor;
