@@ -204,9 +204,6 @@
     <None Update="data\params\Qwen 3.6 Precise.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="data\params\Qwen 3.8 Next Flash.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
     <None Update="data\params\Qwen 3.8 Roleplay.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>

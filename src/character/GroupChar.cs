@@ -21,7 +21,6 @@ namespace LetheChat.Files
         private readonly FindGroupNextAgent findGroupNextAgent = new();
 
         [JsonIgnore] public string Icon { get => CurrentBot?.Icon ?? string.Empty; set => CurrentBot!.Icon = value; }
-        [JsonIgnore] public List<string> AllowedSamplers { get => CurrentBot?.AllowedSamplers ?? []; set => CurrentBot!.AllowedSamplers = value; }
         [JsonIgnore] public bool CanInitiateChat { get => CurrentBot?.CanInitiateChat ?? false; set => CurrentBot!.CanInitiateChat = value; }
 
         [JsonIgnore] public TimedLockPlugin LockManager => PrimaryBot?.LockManager ?? throw new InvalidOperationException("No primary bot set.");

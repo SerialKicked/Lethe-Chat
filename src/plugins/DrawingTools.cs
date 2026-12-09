@@ -30,8 +30,7 @@ namespace LetheChat.Plugins
             "You have access to simple [Drawing] tools. Coordinates are in pixels, with the origin (0,0) at the TOP-LEFT corner; " +
             "x increases to the right and y increases downward. Colors can be given as common names (e.g. 'red', 'skyblue') " +
             "or hex strings (e.g. '#FF8800'). You must call NewDrawing before drawing; it will tell you the exact canvas size. " +
-            "Build up an image by calling the drawing tools one after another. Use GetCanvasInfo if you need to recall the size. " +
-            "Use DrawViewImage to look at the canvas and check your work.";
+            "Build up an image by calling the drawing tools one after another. Use DrawViewImage to look at the canvas and check your work.";
 
         private readonly List<Tool> toolList = [];
 
@@ -90,7 +89,7 @@ namespace LetheChat.Plugins
             toolList.Add(Tool.GetOrCreateTool(this, nameof(DrawPolygon), "[Drawing] Draws a polygon (or open polyline) through a list of points. Great for triangles and arbitrary shapes."));
             toolList.Add(Tool.GetOrCreateTool(this, nameof(DrawText), "[Drawing] Draws a text string at the given position."));
             toolList.Add(Tool.GetOrCreateTool(this, nameof(DrawFloodFill), "[Drawing] Bucket-fills the contiguous area of the same color starting at a seed pixel, replacing it with a new color."));
-            toolList.Add(Tool.GetOrCreateTool(this, nameof(DrawErase), "[Drawing] Erases a rectangular region back to the background color. Pass eraseAll=true to clear the whole canvas."));
+            //toolList.Add(Tool.GetOrCreateTool(this, nameof(DrawErase), "[Drawing] Erases a rectangular region back to the background color. Pass eraseAll=true to clear the whole canvas."));
         }
 
         public void UnloadTools()

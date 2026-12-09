@@ -5,7 +5,6 @@ namespace LetheChat.Files
 {
     public interface ICharacter : IBasePersona
     {
-        List<string> AllowedSamplers { get; set; }
         new CharBrain Brain { get; }
         bool CanInitiateChat { get; set; }
         string Icon { get; set; }

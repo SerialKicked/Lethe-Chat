@@ -84,7 +84,6 @@ namespace LetheChat
             bt_reroll = new Button();
             bt_delete = new Button();
             collapsibleGroupBox1 = new CollapsibleGroupBox();
-            mck_charsampler = new ModernCheckBox();
             mck_forceNames = new ModernCheckBox();
             mck_disablethink = new ModernCheckBox();
             panLeft = new VerticalStackPanel();
@@ -342,7 +341,7 @@ namespace LetheChat
             label1.Font = new Font("Segoe UI", 9F);
             label1.Location = new Point(106, 35);
             label1.Name = "label1";
-            label1.Size = new Size(82, 69);
+            label1.Size = new Size(82, 64);
             label1.TabIndex = 35;
             label1.Text = "Drag && drop images here <<--";
             // 
@@ -352,7 +351,7 @@ namespace LetheChat
             pictEmbed.BorderStyle = BorderStyle.FixedSingle;
             pictEmbed.Location = new Point(11, 35);
             pictEmbed.Name = "pictEmbed";
-            pictEmbed.Size = new Size(86, 84);
+            pictEmbed.Size = new Size(64, 64);
             pictEmbed.SizeMode = PictureBoxSizeMode.StretchImage;
             pictEmbed.TabIndex = 33;
             pictEmbed.TabStop = false;
@@ -365,7 +364,7 @@ namespace LetheChat
             bt_clearimg.FlatStyle = FlatStyle.Flat;
             bt_clearimg.Font = new Font("Segoe UI", 9F);
             bt_clearimg.ForeColor = Color.Black;
-            bt_clearimg.Location = new Point(8, 126);
+            bt_clearimg.Location = new Point(8, 108);
             bt_clearimg.Margin = new Padding(0);
             bt_clearimg.Name = "bt_clearimg";
             bt_clearimg.Size = new Size(184, 27);
@@ -835,7 +834,6 @@ namespace LetheChat
             // collapsibleGroupBox1
             // 
             collapsibleGroupBox1.BackColor = Color.FromArgb(37, 38, 42);
-            collapsibleGroupBox1.Controls.Add(mck_charsampler);
             collapsibleGroupBox1.Controls.Add(btSampleEditor);
             collapsibleGroupBox1.Controls.Add(mck_forceNames);
             collapsibleGroupBox1.Controls.Add(btInstructEdit);
@@ -851,26 +849,15 @@ namespace LetheChat
             collapsibleGroupBox1.Margin = new Padding(8);
             collapsibleGroupBox1.Name = "collapsibleGroupBox1";
             collapsibleGroupBox1.Padding = new Padding(8, 32, 8, 8);
-            collapsibleGroupBox1.Size = new Size(200, 279);
+            collapsibleGroupBox1.Size = new Size(200, 308);
             collapsibleGroupBox1.TabIndex = 27;
             collapsibleGroupBox1.Text = "Inference Settings";
-            // 
-            // mck_charsampler
-            // 
-            mck_charsampler.Dock = DockStyle.Bottom;
-            mck_charsampler.Font = new Font("Segoe UI", 9F);
-            mck_charsampler.Location = new Point(8, 193);
-            mck_charsampler.Name = "mck_charsampler";
-            mck_charsampler.Size = new Size(184, 26);
-            mck_charsampler.TabIndex = 31;
-            mck_charsampler.Text = "Use character's samplers";
-            mck_charsampler.UseVisualStyleBackColor = true;
             // 
             // mck_forceNames
             // 
             mck_forceNames.Dock = DockStyle.Bottom;
             mck_forceNames.Font = new Font("Segoe UI", 9F);
-            mck_forceNames.Location = new Point(8, 219);
+            mck_forceNames.Location = new Point(8, 248);
             mck_forceNames.Name = "mck_forceNames";
             mck_forceNames.Size = new Size(184, 26);
             mck_forceNames.TabIndex = 0;
@@ -882,7 +869,7 @@ namespace LetheChat
             // 
             mck_disablethink.Dock = DockStyle.Bottom;
             mck_disablethink.Font = new Font("Segoe UI", 9F);
-            mck_disablethink.Location = new Point(8, 245);
+            mck_disablethink.Location = new Point(8, 274);
             mck_disablethink.Name = "mck_disablethink";
             mck_disablethink.Size = new Size(184, 26);
             mck_disablethink.TabIndex = 33;
@@ -910,10 +897,10 @@ namespace LetheChat
             cboxVLM.Controls.Add(pictEmbed);
             cboxVLM.Controls.Add(bt_clearimg);
             cboxVLM.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            cboxVLM.Location = new Point(4, 806);
+            cboxVLM.Location = new Point(4, 835);
             cboxVLM.Name = "cboxVLM";
             cboxVLM.Padding = new Padding(8, 32, 8, 8);
-            cboxVLM.Size = new Size(200, 161);
+            cboxVLM.Size = new Size(200, 143);
             cboxVLM.TabIndex = 29;
             cboxVLM.Text = "Visual Language Model";
             // 
@@ -933,7 +920,7 @@ namespace LetheChat
             collapsibleGroupBox2.Controls.Add(mck_worldinfo);
             collapsibleGroupBox2.Controls.Add(mck_sessionmemory);
             collapsibleGroupBox2.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            collapsibleGroupBox2.Location = new Point(4, 483);
+            collapsibleGroupBox2.Location = new Point(4, 512);
             collapsibleGroupBox2.Name = "collapsibleGroupBox2";
             collapsibleGroupBox2.Padding = new Padding(8, 32, 8, 8);
             collapsibleGroupBox2.Size = new Size(200, 315);
@@ -1462,7 +1449,6 @@ namespace LetheChat
         private PictureBox pictEmbed;
         private Button bt_clearimg;
         private Controls.ModernCheckBox mck_forceNames;
-        private Controls.ModernCheckBox mck_charsampler;
         private Controls.ModernCheckBox mck_disablethink;
         private Controls.CollapsibleGroupBox collapsibleGroupBox2;
         private Controls.ModernCheckBox mck_sessionmemory;

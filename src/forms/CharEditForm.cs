@@ -54,7 +54,6 @@ namespace LetheChat.Forms
             // Style tab
             _toolTip.SetToolTip(ed_writingstyle,   Desc<BasePersona>(nameof(BasePersona.ExampleDialogs)));
             _toolTip.SetToolTip(ckl_worldinfo,     Desc<BasePersona>(nameof(BasePersona.Worlds)));
-            _toolTip.SetToolTip(ckl_samplers,      Desc<Character>(nameof(Character.AllowedSamplers)));
 
             // System Prompt tab
             _toolTip.SetToolTip(ed_sysprompt,      Desc<BasePersona>(nameof(BasePersona.SystemPrompt)));
@@ -158,7 +157,6 @@ namespace LetheChat.Forms
             mychar.SelfEditField = ed_selfedit.Text.ToLinuxFormat();
             mychar.Icon = cb_icon.SelectedText ?? string.Empty;
             mychar.Worlds = [.. ckl_worldinfo.CheckedItems.Cast<string>()];
-            mychar.AllowedSamplers = [.. ckl_samplers.CheckedItems.Cast<string>()];
             mychar.PointSystem = (cb_pointsystems.SelectedIndex != -1) ? cb_pointsystems.Text : string.Empty;
             mychar.PointValue = (int)num_ptvalue.Value;
             mychar.DatesInSessionSummaries = ck_irldates.Checked;
@@ -250,11 +248,6 @@ namespace LetheChat.Forms
             foreach (var item in DataFiles.WorldInfos)
             {
                 ckl_worldinfo.Items.Add(item.Value.UniqueName, selectedCharacter.Worlds.Contains(item.Value.UniqueName));
-            }
-            ckl_samplers.Items.Clear();
-            foreach (var item in DataFiles.Inference)
-            {
-                ckl_samplers.Items.Add(item.Value.UniqueName, selectedCharacter.AllowedSamplers.Contains(item.Value.UniqueName));
             }
 
             listAgentTasks.Items.Clear();

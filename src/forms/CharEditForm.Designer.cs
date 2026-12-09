@@ -62,7 +62,6 @@ namespace LetheChat.Forms
             label1 = new Label();
             ed_writingstyle = new TextBox();
             label7 = new Label();
-            label5 = new Label();
             label6 = new Label();
             ed_sysprompt = new TextBox();
             textBox2 = new TextBox();
@@ -81,8 +80,6 @@ namespace LetheChat.Forms
             ckNoGuidance = new CheckBox();
             tbStyle = new TabPage();
             collapsibleGroupBox3 = new CollapsibleGroupBox();
-            collapsibleGroupBox2 = new CollapsibleGroupBox();
-            ckl_samplers = new ModernCheckedListBox();
             collapsibleGroupBox1 = new CollapsibleGroupBox();
             ckl_worldinfo = new ModernCheckedListBox();
             tbPrompt = new TabPage();
@@ -141,7 +138,6 @@ namespace LetheChat.Forms
             tbGeneral.SuspendLayout();
             tbStyle.SuspendLayout();
             collapsibleGroupBox3.SuspendLayout();
-            collapsibleGroupBox2.SuspendLayout();
             collapsibleGroupBox1.SuspendLayout();
             tbPrompt.SuspendLayout();
             tbAgent.SuspendLayout();
@@ -492,16 +488,6 @@ namespace LetheChat.Forms
             label7.TabIndex = 0;
             label7.Text = "Optional list of writing style instructions (or dialog examples)";
             // 
-            // label5
-            // 
-            label5.AutoSize = true;
-            label5.Font = new Font("Segoe UI", 9F);
-            label5.Location = new Point(15, 32);
-            label5.Name = "label5";
-            label5.Size = new Size(331, 15);
-            label5.TabIndex = 0;
-            label5.Text = "Select favorite samplers for random sampler mode. (optional)";
-            // 
             // label6
             // 
             label6.AutoSize = true;
@@ -711,7 +697,6 @@ namespace LetheChat.Forms
             // 
             tbStyle.BackColor = Color.FromArgb(37, 37, 37);
             tbStyle.Controls.Add(collapsibleGroupBox3);
-            tbStyle.Controls.Add(collapsibleGroupBox2);
             tbStyle.Controls.Add(collapsibleGroupBox1);
             tbStyle.Font = new Font("Segoe UI", 9F);
             tbStyle.ForeColor = Color.FromArgb(230, 230, 230);
@@ -735,30 +720,6 @@ namespace LetheChat.Forms
             collapsibleGroupBox3.TabIndex = 2;
             collapsibleGroupBox3.Text = "Writing Guidance";
             // 
-            // collapsibleGroupBox2
-            // 
-            collapsibleGroupBox2.BackColor = Color.FromArgb(37, 38, 42);
-            collapsibleGroupBox2.CanCollapse = false;
-            collapsibleGroupBox2.Controls.Add(ckl_samplers);
-            collapsibleGroupBox2.Controls.Add(label5);
-            collapsibleGroupBox2.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            collapsibleGroupBox2.Location = new Point(458, 19);
-            collapsibleGroupBox2.Name = "collapsibleGroupBox2";
-            collapsibleGroupBox2.Padding = new Padding(12, 32, 12, 10);
-            collapsibleGroupBox2.Size = new Size(440, 312);
-            collapsibleGroupBox2.TabIndex = 1;
-            collapsibleGroupBox2.Text = "Favoite Inference Settings";
-            // 
-            // ckl_samplers
-            // 
-            ckl_samplers.BackColor = Color.FromArgb(64, 64, 64);
-            ckl_samplers.Font = new Font("Segoe UI", 9.25F);
-            ckl_samplers.Location = new Point(15, 50);
-            ckl_samplers.Name = "ckl_samplers";
-            ckl_samplers.Padding = new Padding(1);
-            ckl_samplers.Size = new Size(410, 258);
-            ckl_samplers.TabIndex = 1;
-            // 
             // collapsibleGroupBox1
             // 
             collapsibleGroupBox1.BackColor = Color.FromArgb(37, 38, 42);
@@ -769,7 +730,7 @@ namespace LetheChat.Forms
             collapsibleGroupBox1.Location = new Point(12, 19);
             collapsibleGroupBox1.Name = "collapsibleGroupBox1";
             collapsibleGroupBox1.Padding = new Padding(12, 32, 12, 10);
-            collapsibleGroupBox1.Size = new Size(440, 312);
+            collapsibleGroupBox1.Size = new Size(886, 292);
             collapsibleGroupBox1.TabIndex = 0;
             collapsibleGroupBox1.Text = "Lorebooks";
             // 
@@ -780,7 +741,7 @@ namespace LetheChat.Forms
             ckl_worldinfo.Location = new Point(15, 50);
             ckl_worldinfo.Name = "ckl_worldinfo";
             ckl_worldinfo.Padding = new Padding(1);
-            ckl_worldinfo.Size = new Size(410, 258);
+            ckl_worldinfo.Size = new Size(856, 226);
             ckl_worldinfo.TabIndex = 1;
             // 
             // tbPrompt
@@ -1389,8 +1350,6 @@ namespace LetheChat.Forms
             tbStyle.ResumeLayout(false);
             collapsibleGroupBox3.ResumeLayout(false);
             collapsibleGroupBox3.PerformLayout();
-            collapsibleGroupBox2.ResumeLayout(false);
-            collapsibleGroupBox2.PerformLayout();
             collapsibleGroupBox1.ResumeLayout(false);
             collapsibleGroupBox1.PerformLayout();
             tbPrompt.ResumeLayout(false);
@@ -1428,7 +1387,6 @@ namespace LetheChat.Forms
         private TextBox ed_firstmessage;
         private TextBox ed_sysprompt;
         private Label label6;
-        private Label label5;
         private TextBox ed_writingstyle;
         private Label label7;
         private TextBox ed_outetts;
@@ -1461,7 +1419,6 @@ namespace LetheChat.Forms
         private TabPage tbPrompt;
         private TabPage tbAgent;
         private TabPage tbSettings;
-        private Controls.CollapsibleGroupBox collapsibleGroupBox2;
         private Controls.CollapsibleGroupBox collapsibleGroupBox1;
         private Controls.CollapsibleGroupBox collapsibleGroupBox3;
         private Controls.CollapsibleGroupBox collapsibleGroupBox6;
@@ -1483,7 +1440,6 @@ namespace LetheChat.Forms
         private Controls.ModernCheckedListBox listAgentTasks;
         private Controls.ModernCheckedListBox listTools;
         private Controls.ModernCheckedListBox ckl_worldinfo;
-        private Controls.ModernCheckedListBox ckl_samplers;
         private CheckBox ckNoGuidance;
         private TabPage tabMood;
         private DataGridView dgvMoods;

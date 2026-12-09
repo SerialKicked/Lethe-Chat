@@ -32,12 +32,6 @@ namespace LetheChat.Files
         public string Icon { get; set; } = string.Empty;
 
         /// <summary>
-        /// A list of prefered inference settings for this character. When enabled in the UI, the bot will cycle between these settings at random with each new message. This ensure a more diverse set of responses.
-        /// </summary>
-        [Description("A list of prefered sampling settings for this character. When enabled in the main UI, the bot will cycle between these settings at random with each new message. This ensure a more diverse set of responses.")]
-        public List<string> AllowedSamplers { get; set; } = [];
-
-        /// <summary>
         /// Voice ID for for OuteTTS (if enabled)
         /// </summary>
         [Description("Voice ID that will be used by text-to-speech for this character (if enabled, only available with KoboldCpp).")]

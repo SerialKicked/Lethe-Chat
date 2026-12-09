@@ -163,7 +163,7 @@ namespace LetheChat
             ThemeManager.ApplyToForm(this);
         }
 
-        private void SetupHelp() 
+        private void SetupHelp()
         {
             HelptoolTip.ToolTipIcon = ToolTipIcon.Info;
             HelptoolTip.ToolTipTitle = "Help";
@@ -197,13 +197,13 @@ namespace LetheChat
                 "The bot will use the same prompt and settings as before, so this is a good way to test how much randomness the model has, or to get a different variation of a response you liked.");
             HelpTool.ApplyTooltip(HelptoolTip, bt_impersonate, "Tell the bot to impersonate you and write a response for you. Not all models support this feature very well.");
             HelpTool.ApplyTooltip(HelptoolTip, btChatHistory, "View and manage the history of all your chat sessions with the current character." + Environment.NewLine + Environment.NewLine +
-                "This is where you can see all your past conversations, export them, or load them back into the chat." + Environment.NewLine + 
+                "This is where you can see all your past conversations, export them, or load them back into the chat." + Environment.NewLine +
                 "This is also where you can see the summaries and metadata of each session, which can help you keep track of your interactions with the character.");
             HelpTool.ApplyTooltip(HelptoolTip, btMainSettings, "Open the main settings menu, where you can configure global settings for the application, memory systems, llama.cpp defaults, the appearance, and other settings.");
 
-            HelpTool.ApplyTooltip(HelptoolTip, num_maxcontext, "Set the maximum context length for the model. This is the total number of tokens that the model can consider in a single response, including the prompt and the response itself." + Environment.NewLine + 
+            HelpTool.ApplyTooltip(HelptoolTip, num_maxcontext, "Set the maximum context length for the model. This is the total number of tokens that the model can consider in a single response, including the prompt and the response itself." + Environment.NewLine +
                 "This value is normally automatically detected by Lethe chat according to the backend's settings.");
-            HelpTool.ApplyTooltip(HelptoolTip, num_maxresponse, "Set the maximum length for the model's responses. This is the maximum number of tokens that the model will generate in a single response." + Environment.NewLine + 
+            HelpTool.ApplyTooltip(HelptoolTip, num_maxresponse, "Set the maximum length for the model's responses. This is the maximum number of tokens that the model will generate in a single response." + Environment.NewLine +
                 "Keep in mind that the total context length (prompt + response) cannot exceed the model's maximum context length.");
             HelpTool.ApplyTooltip(HelptoolTip, num_temperature, "Set the temperature for the model's responses (overriding the one provided by the selected sampling method." + Environment.NewLine +
                 "This value that controls the randomness of the model's output. A higher temperature will result in more varied responses, while a lower temperature will result in more deterministic responses.");
@@ -474,15 +474,6 @@ namespace LetheChat
                 cb_user.Enabled = true;
                 btMainSettings.Enabled = true;
                 cb_instruct.Enabled = true;
-            }
-            if (Bot?.AllowedSamplers.Count > 0)
-            {
-                mck_charsampler.Enabled = true;
-            }
-            else
-            {
-                mck_charsampler.Enabled = false;
-                mck_charsampler.Checked = false;
             }
             mck_sessionmemory.Checked = LLMEngine.Settings.SessionMemorySystem;
             mck_ttstoggle.Checked = Program.Settings.UseTTS;
@@ -1000,7 +991,6 @@ namespace LetheChat
                 _impersonatemode = false;
                 _postdate = DateTime.Now;
                 statusbar.Items[1].Text = "Analyzing...";
-                UseCharacterDefinedSampler();
 
                 if (string.IsNullOrEmpty(ed_input.Text))
                 {
@@ -1098,7 +1088,6 @@ namespace LetheChat
                 _impersonatemode = false;
                 _postdate = DateTime.Now;
                 statusbar.Items[1].Text = "Analyzing...";
-                UseCharacterDefinedSampler();
                 await webUI.RemoveLastMessage();
                 await webUI.SendMessageToUI(new SingleMessage(AuthorRole.Assistant, "*" + LLMEngine.Bot.GetIdentifier() + " is reading your message...*"), live: true);
                 PrepareResponse();
@@ -1294,25 +1283,6 @@ namespace LetheChat
 
             LLMEngine.InvalidatePromptCache();
             await webUI.RemoveLastMessage();
-        }
-
-        private void UseCharacterDefinedSampler()
-        {
-            if (!mck_charsampler.Checked || !mck_charsampler.Enabled || Bot == null)
-                return;
-            // make a list of samplers, looking at DataFiles.Inference and what samplers are allowed in the Character's Program.Settings
-            var samplers = new List<string>();
-            foreach (var item in DataFiles.Inference)
-            {
-                if (Bot.AllowedSamplers.Contains(item.Key))
-                    samplers.Add(item.Key);
-            }
-            // pick random on from list and change the cb_infer selection to it
-            if (samplers.Count > 0)
-            {
-                var idx = RNG.Next(0, samplers.Count);
-                cb_infer.SelectedIndex = cb_infer.Items.IndexOf(samplers[idx]);
-            }
         }
 
         #endregion
@@ -2021,11 +1991,11 @@ namespace LetheChat
         {
             LLMEngine.Settings.RecallMemoryMode = (MemoryMode)cbMemStyle.SelectedIndex;
         }
-            private void btDeepSearch_Click(object sender, EventArgs e)
-            {
-                var form = new Forms.DeepSearchForm();
-                ThemeManager.ApplyToForm(form);
-                form.Show(this);
-            }
+        private void btDeepSearch_Click(object sender, EventArgs e)
+        {
+            var form = new Forms.DeepSearchForm();
+            ThemeManager.ApplyToForm(form);
+            form.Show(this);
         }
     }
+}
