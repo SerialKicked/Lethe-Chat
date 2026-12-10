@@ -46,10 +46,10 @@ A sensible first-run order:
 
 | Backend | Mode | Notes |
 |---------|------|-------|
-| **llama.cpp** (recommended) | Chat | Strongest feature set: exact token counts, native tool calling, vision, advanced samplers, grammars. The app can manage `llama-server.exe` for you; see [llama.cpp Management](llamacpp-management.md). ik_llama.cpp is also supported. |
-| **KoboldCpp** | Text completion | The only backend with text-to-speech support. No tool calling. |
+| **llama.cpp** (recommended) | Chat/Text | Strongest feature set: exact token counts, native tool calling, vision, advanced samplers, grammars. The app can manage `llama-server.exe` for you; see [llama.cpp Management](llamacpp-management.md). ik_llama.cpp is also supported. |
+| **KoboldCpp** | Text | The only backend with text-to-speech support. No tool calling. |
 | **OpenAI-compatible** | Chat | LM Studio, Text Generation WebUI, and similar servers. Token counts are estimated rather than exact. |
-| **Internal** | Chat/Text | Runs a GGUF model directly inside the app via LLamaSharp, no separate server. Some features are unavailable. |
+| **Internal** | Text | Runs a GGUF model directly inside the app via LLamaSharp, no separate server. Some features are unavailable. |
 
 Whichever backend you choose, it must run locally or on your LAN. Lethe Chat does not target cloud APIs.
 
