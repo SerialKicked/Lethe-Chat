@@ -1919,18 +1919,19 @@ namespace LetheChat
         /// <summary>
         /// Asks the user to approve a tool call. Invoked by the LLM engine, possibly from a background thread.
         /// </summary>
-        private Task<bool> ConfirmToolCall(string toolName, string argumentsJson)
+        private Task<ToolCallConfirmationResult> ConfirmToolCall(string toolName, string argumentsJson)
         {
             if (IsDisposed || Disposing)
-                return Task.FromResult(false);
-            var allowed = false;
+                return Task.FromResult(new ToolCallConfirmationResult(false));
+            var result = new ToolCallConfirmationResult(false);
             Invoke(() =>
             {
                 using var dlg = new ToolConfirmForm(toolName, argumentsJson);
                 ThemeManager.ApplyToForm(dlg);
-                allowed = dlg.ShowDialog(this) == DialogResult.OK;
+                var allowed = dlg.ShowDialog(this) == DialogResult.OK;
+                result = new ToolCallConfirmationResult(allowed, allowed ? null : dlg.DenialReason);
             });
-            return Task.FromResult(allowed);
+            return Task.FromResult(result);
         }
 
         private async void btChatHistory_Click(object sender, EventArgs e)

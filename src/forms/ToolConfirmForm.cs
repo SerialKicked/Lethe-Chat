@@ -1,3 +1,4 @@
+using LetheAISharp.LLM;
 using Newtonsoft.Json.Linq;
 using System.Text;
 
@@ -9,12 +10,16 @@ namespace LetheChat.Forms
     public class ToolConfirmForm : Form
     {
         private const int MaxArgChars = 6000;
+        private readonly TextBox txtDenialReason;
+
+        /// <summary>The custom reason to send to the model, or null to use the library default.</summary>
+        public string? DenialReason => string.IsNullOrWhiteSpace(txtDenialReason.Text) ? null : txtDenialReason.Text.Trim();
 
         public ToolConfirmForm(string toolName, string argumentsJson)
         {
             Text = "Tool call confirmation";
-            Size = new Size(640, 460);
-            MinimumSize = new Size(480, 320);
+            Size = new Size(640, 520);
+            MinimumSize = new Size(480, 380);
             StartPosition = FormStartPosition.CenterParent;
             FormBorderStyle = FormBorderStyle.Sizable;
             MaximizeBox = false;
@@ -45,6 +50,23 @@ namespace LetheChat.Forms
             var panText = new Panel { Dock = DockStyle.Fill, Padding = new Padding(10, 6, 10, 6) };
             panText.Controls.Add(txt);
 
+            var lblDenialReason = new Label
+            {
+                Dock = DockStyle.Top,
+                AutoSize = false,
+                Height = 20,
+                Text = "Denial reason (optional, sent to the model when denied):"
+            };
+            txtDenialReason = new TextBox
+            {
+                Dock = DockStyle.Top,
+                BorderStyle = BorderStyle.FixedSingle,
+                PlaceholderText = LLMEngine.DefaultToolCallDenialMessage
+            };
+            var panDenialReason = new Panel { Dock = DockStyle.Bottom, Height = 58, Padding = new Padding(10, 4, 10, 4) };
+            panDenialReason.Controls.Add(txtDenialReason);
+            panDenialReason.Controls.Add(lblDenialReason);
+
             var panButtons = new FlowLayoutPanel
             {
                 Dock = DockStyle.Bottom,
@@ -59,6 +81,7 @@ namespace LetheChat.Forms
 
             Controls.Add(panText);
             Controls.Add(lbl);
+            Controls.Add(panDenialReason);
             Controls.Add(panButtons);
             AcceptButton = btAllow;
             CancelButton = btDeny;
