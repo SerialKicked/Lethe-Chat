@@ -234,6 +234,7 @@
             ck_audiodynamic = new LetheChat.Controls.ModernCheckBox();
             ck_audioenabled = new LetheChat.Controls.ModernCheckBox();
             tabTools = new TabPage();
+            btToolSettings = new Button();
             edToolinfo = new TextBox();
             collapsibleGroupBox15 = new LetheChat.Controls.CollapsibleGroupBox();
             panel27 = new Panel();
@@ -2886,6 +2887,7 @@
             // tabTools
             // 
             tabTools.BackColor = Color.FromArgb(37, 37, 37);
+            tabTools.Controls.Add(btToolSettings);
             tabTools.Controls.Add(edToolinfo);
             tabTools.Controls.Add(collapsibleGroupBox15);
             tabTools.Controls.Add(collapsibleGroupBox14);
@@ -2897,6 +2899,19 @@
             tabTools.TabIndex = 7;
             tabTools.Text = "Tools";
             // 
+            // btToolSettings
+            //
+            btToolSettings.Enabled = false;
+            btToolSettings.FlatStyle = FlatStyle.Flat;
+            btToolSettings.Font = new Font("Segoe UI", 9F);
+            btToolSettings.Location = new Point(640, 478);
+            btToolSettings.Name = "btToolSettings";
+            btToolSettings.Size = new Size(146, 34);
+            btToolSettings.TabIndex = 45;
+            btToolSettings.Text = "Configure...";
+            btToolSettings.UseVisualStyleBackColor = true;
+            btToolSettings.Click += btToolSettings_Click;
+            //
             // edToolinfo
             // 
             edToolinfo.BackColor = SystemColors.GrayText;
@@ -2906,7 +2921,7 @@
             edToolinfo.Name = "edToolinfo";
             edToolinfo.ReadOnly = true;
             edToolinfo.ScrollBars = ScrollBars.Vertical;
-            edToolinfo.Size = new Size(432, 333);
+            edToolinfo.Size = new Size(432, 291);
             edToolinfo.TabIndex = 44;
             // 
             // collapsibleGroupBox15
@@ -4231,6 +4246,7 @@
         private Controls.ModernNumericUpDown numToolMemory;
         private Label label43;
         private TextBox edToolinfo;
+        private Button btToolSettings;
         private Controls.ModernCheckBox ckToolAlwaysAsk;
         private Panel panel28;
         private Controls.ModernNumericUpDown numImageRes;

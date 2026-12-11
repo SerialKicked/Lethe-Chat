@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using LetheAISharp.Agent.Tools;
 using LetheAISharp.LLM;
 using LetheChat.Controls;
+using Microsoft.Extensions.Logging;
 using LetheChat.Forms;
 using OpenAI;
 
@@ -15,13 +16,28 @@ namespace LetheChat.Plugins
 {
     /// <summary>
     /// Function-calling toolset that lets the persona draw on a dedicated <see cref="DrawingForm"/>.
-    /// The canvas is a fixed-size bitmap whose dimensions come from
-    /// <see cref="Files.LetheChatSettings.DrawingCanvasWidth"/> / <c>DrawingCanvasHeight</c>;
+    /// The canvas is a fixed-size bitmap whose dimensions come from <c>DrawingTools.json</c>;
     /// the model cannot choose the size, it is told the dimensions when it opens a new drawing.
     /// The drawing form is created lazily the first time the model calls a drawing tool.
     /// </summary>
-    internal class DrawingTools : IToolList
+    internal class DrawingTools : IToolList, IConfigurableToolList
     {
+        private static readonly DrawingToolsSettingsProvider ToolSettings = new();
+
+        public DrawingTools()
+        {
+            try
+            {
+                ToolSettings.Load();
+            }
+            catch (Exception ex)
+            {
+                LLMEngine.Logger?.LogError(ex, "Failed to load DrawingTools.json. Drawing Tools will use its defaults until the file is fixed.");
+            }
+        }
+
+        public IToolSettingsProvider Settings => ToolSettings;
+
         public string Id => "Drawing";
 
         public string Description => "A set of tools to draw shapes, lines, text and fills on a visual canvas.";
@@ -150,8 +166,8 @@ namespace LetheChat.Plugins
             if (!TryParseColor(backgroundColor, out var bg, out var err))
                 return err;
             _background = bg;
-            int w = Program.Settings.DrawingCanvasWidth;
-            int h = Program.Settings.DrawingCanvasHeight;
+            int w = ToolSettings.CanvasWidth;
+            int h = ToolSettings.CanvasHeight;
             var form = GetForm();
             form.NewCanvas(w, h, bg);
             return $"New drawing created. The canvas is {w} pixels wide and {h} pixels tall. Origin (0,0) is the top-left corner.";

@@ -1,4 +1,5 @@
 ﻿using LetheAISharp.API;
+using LetheAISharp.Agent.Tools;
 using LetheAISharp.Files;
 using LetheAISharp.LLM;
 using LetheAISharp.Memory;
@@ -93,6 +94,7 @@ namespace LetheChat.Forms
 
             HelpTool.ApplyTooltip<LetheChatSettings>(HelptoolTip, cbDefaultCompletion, nameof(LetheChatSettings.DefaultCompletionType));
             HelpTool.ApplyTooltip<LetheChatSettings>(HelptoolTip, cklToolsets, nameof(LetheChatSettings.AllowedToolsets));
+            HelptoolTip.SetToolTip(btToolSettings, "Edit settings exposed by the selected tool library. This is available even when the toolset is disabled.");
             HelpTool.ApplyTooltip<LetheChatSettings>(HelptoolTip, ckAllowtools, nameof(LetheChatSettings.ToolCallsAllowed));
             HelpTool.ApplyTooltip<LetheChatSettings>(HelptoolTip, numToolLimit, nameof(LetheChatSettings.ToolCallLimit));
             HelpTool.ApplyTooltip<LetheChatSettings>(HelptoolTip, numToolMemory, nameof(LetheChatSettings.ToolCallChainLimit));
@@ -163,6 +165,8 @@ namespace LetheChat.Forms
 
             // Load tools
             cklToolsets.Items.Clear();
+            btToolSettings.Enabled = false;
+            edToolinfo.Clear();
             var avail = LLMEngine.ToolManager.GetRegisteredToolListIds();
             foreach (var toolset in avail)
             {
@@ -525,14 +529,6 @@ namespace LetheChat.Forms
                 skillSave.MaxContentLength = (int)numSkillMaxContent.Value;
                 skillSave.MaxSkillCount = (int)numSkillMaxCount.Value;
 
-                var str = JsonConvert.SerializeObject(Program.Settings, Formatting.Indented);
-                File.WriteAllText("settings.json", str);
-                // Context plugin settings
-                Program.ApplyContextPluginSettings();
-                // Apply RAG settings
-                LLMEngine.Bot.Brain.ReloadMemories();
-                LLMEngine.Client?.UpdateSearchProvider();
-
                 // audio settings
                 Program.Settings.AudioSettings.Language = SpeechRecognizerSettings.AvailableLanguages.FirstOrDefault(x => x.Value == cb_audiolanguage.SelectedItem?.ToString()).Key ?? "auto";
                 Program.Settings.AudioSettings.DynamicLoadModel = ck_audiodynamic.Checked;
@@ -553,6 +549,15 @@ namespace LetheChat.Forms
                 Program.Settings.DeepResearch.SynthesisWindow = (int)numDeepSearchSynthesis.Value;
                 Program.Settings.DeepResearch.MaxDuration = TimeSpan.FromMinutes((double)numDeepSearchRuntime.Value);
 
+                // Persist only after every control has been copied into the live settings object.
+                var str = JsonConvert.SerializeObject(Program.Settings, Formatting.Indented);
+                File.WriteAllText("settings.json", str);
+
+                // Context plugin settings
+                Program.ApplyContextPluginSettings();
+                // Apply RAG settings
+                LLMEngine.Bot.Brain.ReloadMemories();
+                LLMEngine.Client?.UpdateSearchProvider();
             }
             catch (Exception ex)
             {
@@ -569,8 +574,7 @@ namespace LetheChat.Forms
             ofd.CheckFileExists = true;
             if (ofd.ShowDialog() == DialogResult.OK)
             {
-                // Set the selected file path to the appropriate setting
-                Program.Settings.PathToLlamaCppServer = ofd.FileName;
+                // SaveSettings copies the text into Program.Settings, so Escape still cancels the edit.
                 edLlamaPath.Text = ofd.FileName;
             }
         }
@@ -709,16 +713,45 @@ namespace LetheChat.Forms
         private void cklToolsets_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (cklToolsets.SelectedItem == null)
+            {
+                btToolSettings.Enabled = false;
                 return;
+            }
             edToolinfo.Clear();
             var toolsetId = cklToolsets.SelectedItem.ToString();
             if (toolsetId == null)
+            {
+                btToolSettings.Enabled = false;
                 return;
+            }
+            var registeredToolset = LLMEngine.ToolManager.GetRegisteredToolset(toolsetId);
+            btToolSettings.Enabled = registeredToolset is IConfigurableToolList;
             var toolList = LLMEngine.ToolManager.GetToolsForIds(toolsetId);
             edToolinfo.Text = $"Tools in {toolsetId}:" + Environment.NewLine + Environment.NewLine;
             foreach (var tool in toolList)
             {
                 edToolinfo.Text += $"- {tool.Function?.Name ?? "Unknown"}: {tool.Function?.Description ?? "No description"}" + Environment.NewLine + Environment.NewLine;
+            }
+        }
+
+        private void btToolSettings_Click(object sender, EventArgs e)
+        {
+            var toolsetId = cklToolsets.SelectedItem?.ToString();
+            if (toolsetId is null)
+                return;
+            var toolset = LLMEngine.ToolManager.GetRegisteredToolset(toolsetId);
+            if (toolset is not IConfigurableToolList configurable)
+                return;
+
+            try
+            {
+                using var editor = new ToolSettingsForm(configurable.Settings);
+                if (editor.ShowDialog(this) == DialogResult.OK)
+                    cklToolsets_SelectedIndexChanged(cklToolsets, EventArgs.Empty);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, $"Unable to open tool settings: {ex.Message}", "Tool Settings", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

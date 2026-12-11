@@ -50,8 +50,24 @@ namespace LetheChat.Plugins
     /// All paths are workspace-relative and strictly contained by <see cref="TryResolvePath"/>.
     /// Settings come from <c>FileTools.json</c> beside the executable (see <see cref="FileToolsSettings"/>).
     /// </summary>
-    internal class FileTools : IToolList
+    internal class FileTools : IToolList, IConfigurableToolList
     {
+        private static readonly FileToolsSettingsProvider ToolSettings = new();
+
+        public FileTools()
+        {
+            try
+            {
+                ToolSettings.Load();
+            }
+            catch (Exception ex)
+            {
+                LLMEngine.Logger?.LogError(ex, "Failed to load FileTools.json. File Tools will use its defaults until the file is fixed.");
+            }
+        }
+
+        public IToolSettingsProvider Settings => ToolSettings;
+
         public string Id => "File Tools";
 
         public string Description =>
@@ -107,10 +123,10 @@ namespace LetheChat.Plugins
         {
             root = string.Empty;
             error = string.Empty;
-            var folder = Program.Settings.WorkspaceFolder?.Trim() ?? string.Empty;
+            var folder = ToolSettings.WorkspaceFolder?.Trim() ?? string.Empty;
             if (folder.Length == 0)
             {
-                error = "No workspace folder is configured. Tell the user to set 'WorkspaceFolder' in settings (beside the app executable) and restart the app.";
+                error = "No workspace folder is configured. Tell the user to configure File Tools in the app's Tools settings.";
                 return false;
             }
             try
@@ -225,7 +241,7 @@ namespace LetheChat.Plugins
             try
             {
                 using var fs = File.OpenRead(path);
-                var buf = new byte[Math.Min(Program.Settings.FileTools.BinarySniffBytes, fs.Length)];
+                var buf = new byte[Math.Min(ToolSettings.Current.BinarySniffBytes, fs.Length)];
                 if (buf.Length == 0)
                     return false;
                 fs.ReadExactly(buf);
@@ -346,7 +362,7 @@ namespace LetheChat.Plugins
             if (all.Count == 0)
                 return "The folder is empty.";
             var sb = new StringBuilder();
-            var shown = Math.Min(all.Count, Program.Settings.FileTools.MaxListEntries);
+            var shown = Math.Min(all.Count, ToolSettings.Current.MaxListEntries);
             sb.AppendJoin("\n", all.Take(shown));
             if (all.Count > shown)
                 sb.Append($"\n(and {all.Count - shown} more entries not shown)");
@@ -364,7 +380,7 @@ namespace LetheChat.Plugins
                 return err;
             if (!Directory.Exists(full))
                 return $"Folder not found: {path}";
-            var depth = Math.Clamp(maxDepth, 1, Program.Settings.FileTools.MaxTreeDepth);
+            var depth = Math.Clamp(maxDepth, 1, ToolSettings.Current.MaxTreeDepth);
 
             var sb = new StringBuilder();
             var truncated = false;
@@ -432,15 +448,15 @@ namespace LetheChat.Plugins
                 if (matcher.IsMatch(rel))
                 {
                     matches.Add(Path.GetRelativePath(root, file).Replace('\\', '/'));
-                    if (matches.Count >= Program.Settings.FileTools.MaxGlobResults)
+                    if (matches.Count >= ToolSettings.Current.MaxGlobResults)
                         break;
                 }
             }
             if (matches.Count == 0)
                 return $"No files match '{pattern}'.";
             matches.Sort(StringComparer.OrdinalIgnoreCase);
-            return matches.Count >= Program.Settings.FileTools.MaxGlobResults
-                ? string.Join("\n", matches) + $"\n(results capped at {Program.Settings.FileTools.MaxGlobResults}; refine the pattern)"
+            return matches.Count >= ToolSettings.Current.MaxGlobResults
+                ? string.Join("\n", matches) + $"\n(results capped at {ToolSettings.Current.MaxGlobResults}; refine the pattern)"
                 : string.Join("\n", matches);
         }
 
@@ -503,13 +519,13 @@ namespace LetheChat.Plugins
                     if (!matched)
                         continue;
                 }
-                if (++scanned > Program.Settings.FileTools.MaxGrepFiles)
+                if (++scanned > ToolSettings.Current.MaxGrepFiles)
                 {
-                    sb.Append($"\n(stopped after scanning {Program.Settings.FileTools.MaxGrepFiles} files; narrow the search)");
+                    sb.Append($"\n(stopped after scanning {ToolSettings.Current.MaxGrepFiles} files; narrow the search)");
                     break;
                 }
                 var fi = new FileInfo(file);
-                if (fi.Length == 0 || fi.Length > Program.Settings.FileTools.MaxGrepFileBytes || LooksBinary(file))
+                if (fi.Length == 0 || fi.Length > ToolSettings.Current.MaxGrepFileBytes || LooksBinary(file))
                 {
                     skippedBinary++;
                     continue;
@@ -544,9 +560,9 @@ namespace LetheChat.Plugins
                     if (snippet.Length > 200)
                         snippet = snippet[..200] + "...";
                     sb.AppendLine($"{relResult}:{i + 1}: {snippet}");
-                    if (++matchCount >= Program.Settings.FileTools.MaxGrepMatches)
+                    if (++matchCount >= ToolSettings.Current.MaxGrepMatches)
                     {
-                        sb.Append($"(results capped at {Program.Settings.FileTools.MaxGrepMatches}; refine the search)");
+                        sb.Append($"(results capped at {ToolSettings.Current.MaxGrepMatches}; refine the search)");
                         hitCap = true;
                         break;
                     }
@@ -574,8 +590,8 @@ namespace LetheChat.Plugins
             if (!File.Exists(full))
                 return $"File not found: {path}";
             var fi = new FileInfo(full);
-            if (fi.Length > Program.Settings.FileTools.MaxTextFileBytes)
-                return $"File '{path}' is {FormatSize(fi.Length)}, too large to read (limit {FormatSize(Program.Settings.FileTools.MaxTextFileBytes)}).";
+            if (fi.Length > ToolSettings.Current.MaxTextFileBytes)
+                return $"File '{path}' is {FormatSize(fi.Length)}, too large to read (limit {FormatSize(ToolSettings.Current.MaxTextFileBytes)}).";
             if (LooksBinary(full))
                 return $"File '{path}' appears to be binary and cannot be shown as text.";
 
@@ -584,14 +600,14 @@ namespace LetheChat.Plugins
             if (total == 0)
                 return $"File '{path}' exists but is empty.";
             var start = Math.Clamp(startLine, 0, total - 1);
-            var count = Math.Clamp(maxLines, 1, Program.Settings.FileTools.MaxReadLines);
+            var count = Math.Clamp(maxLines, 1, ToolSettings.Current.MaxReadLines);
             var sb = new StringBuilder();
             var emitted = 0;
             var charTruncated = false;
             for (var i = start; i < total && emitted < count; i++, emitted++)
             {
                 var line = lines[i];
-                if (sb.Length + line.Length > Program.Settings.FileTools.MaxReadChars)
+                if (sb.Length + line.Length > ToolSettings.Current.MaxReadChars)
                 {
                     charTruncated = true;
                     break;
@@ -653,8 +669,8 @@ namespace LetheChat.Plugins
             if (string.IsNullOrEmpty(find))
                 return "The text to find must not be empty.";
             var fi = new FileInfo(full);
-            if (fi.Length > Program.Settings.FileTools.MaxTextFileBytes)
-                return $"File '{path}' is {FormatSize(fi.Length)}, too large to edit (limit {FormatSize(Program.Settings.FileTools.MaxTextFileBytes)}).";
+            if (fi.Length > ToolSettings.Current.MaxTextFileBytes)
+                return $"File '{path}' is {FormatSize(fi.Length)}, too large to edit (limit {FormatSize(ToolSettings.Current.MaxTextFileBytes)}).";
 
             var content = File.ReadAllText(full);
             var count = Regex.Count(content, Regex.Escape(find));
