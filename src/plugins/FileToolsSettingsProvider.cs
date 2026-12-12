@@ -39,7 +39,7 @@ namespace LetheChat.Plugins
 
         public FileToolsSettings Current { get; } = new();
 
-        public string WorkspaceFolder { get; private set; } = "S:\\";
+        public string WorkspaceFolder { get; private set; } = "C:\\";
 
         public override IReadOnlyList<ToolSettingDefinition> GetSchema() => Schema;
 
