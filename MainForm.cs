@@ -841,6 +841,11 @@ namespace LetheChat
 
             if (impersonating)
                 InvokeUI(() => ed_input.Text = string.Empty);
+            else if (_forcereload)
+            {
+                _forcereload = false;
+                await webUI.ReloadFullChat();
+            }
             else if (live != Guid.Empty)
                 await webUI.RemoveMessage(live);
 
@@ -1101,6 +1106,10 @@ namespace LetheChat
                 _impersonatemode = false;
                 _postdate = DateTime.Now;
                 statusbar.Items[1].Text = "Analyzing...";
+                // The engine also drops the hidden tool chain behind the rerolled answer. With hidden messages shown
+                // that chain has its own row, which removing the last row leaves behind: rebuild once the turn ends.
+                if (Program.Settings.ShowHiddenMessages)
+                    _forcereload = true;
                 await webUI.RemoveLastMessage();
                 await webUI.SendMessageToUI(new SingleMessage(AuthorRole.Assistant, "*" + LLMEngine.Bot.GetIdentifier() + " is reading your message...*"), live: true);
                 PrepareResponse();
@@ -1108,6 +1117,7 @@ namespace LetheChat
                 {
                     // Refused: the history is untouched, so rebuilding the page brings the old message back.
                     statusbar.Items[1].Text = "The model is busy, try again once it has finished.";
+                    _forcereload = false;
                     await webUI.ReloadFullChat();
                 }
             }

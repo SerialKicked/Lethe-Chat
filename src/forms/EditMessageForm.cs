@@ -115,7 +115,19 @@ namespace LetheChat.Forms
             }
             else
             {
-                LLMEngine.History.CurrentSession.Messages.Remove(Message);
+                var messages = LLMEngine.History.CurrentSession.Messages;
+                var index = messages.IndexOf(Message);
+                if (index >= 0)
+                {
+                    messages.RemoveAt(index);
+                    // An assistant tool-call message owns the Tool result messages that follow it (they render as
+                    // cards inside its row): remove them too, or they would be left without their calls.
+                    if (Message.Role == AuthorRole.Assistant && Message.ToolCalls.Count > 0)
+                    {
+                        while (index < messages.Count && messages[index].Role == AuthorRole.Tool)
+                            messages.RemoveAt(index);
+                    }
+                }
                 DialogResult = DialogResult.OK;
                 Close();
             }
