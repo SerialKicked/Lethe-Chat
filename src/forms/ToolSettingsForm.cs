@@ -1,3 +1,4 @@
+using LetheAISharp;
 using LetheAISharp.Agent.Tools;
 using LetheChat.Controls;
 using Newtonsoft.Json.Linq;
@@ -208,7 +209,7 @@ namespace LetheChat.Forms
                         ScrollBars = field.Editor == ToolSettingEditor.MultilineText ? ScrollBars.Vertical : ScrollBars.None,
                         UseSystemPasswordChar = field.Editor == ToolSettingEditor.Password,
                         Margin = new Padding(4),
-                        Text = GetValue(field)?.Value<string>() ?? string.Empty
+                        Text = GetValue(field)?.Value<string>()?.ToWinFormat() ?? string.Empty
                     };
             }
         }
@@ -313,7 +314,7 @@ namespace LetheChat.Forms
                         values[field.Key] = new JValue(editor.Controls.OfType<TextBox>().First().Text);
                         break;
                     default:
-                        values[field.Key] = new JValue(((TextBox)editor).Text);
+                        values[field.Key] = new JValue(((TextBox)editor).Text.ToLinuxFormat());
                         break;
                 }
             }

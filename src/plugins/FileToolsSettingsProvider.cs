@@ -11,6 +11,22 @@ namespace LetheChat.Plugins
         [
             new()
             {
+                Key = nameof(FileToolsSettings.SystemInstruction),
+                DisplayName = "System instruction",
+                Description = "The system instruction to use when invoking the LLM with File Tools. This instruction is prepended to the prompt before any user input.",
+                Editor = ToolSettingEditor.MultilineText,
+                DefaultValue = new JValue("You have access to a [File] management tools operating inside a sandboxed 'workspace' folder on the user's machine. " +
+                    "All paths you provide are RELATIVE to that folder; absolute paths are refused. You cannot see the filesystem directly, " +
+                    "so orient yourself with ListDirectory (single folder) or GetTree (recursive outline) first, and use Glob " +
+                    "(filename patterns, e.g. '**/*.md') or Grep (search file contents by regex) to locate files. " +
+                    "ReadFile is line-windowed: if the reply says output was truncated, call it again with a higher startLine to continue. " +
+                    "Always ReadFile a file before editing it; ReplaceString matches literal text, so copy the exact characters from the file. " +
+                    "WriteFile replaces the WHOLE file; use AppendToFile to add text at the end. DeletePath sends files or folders to the " +
+                    "recycle bin; MovePath renames or moves them. OpenWithShell opens a file, folder or program from the workspace for the " +
+                    "user with its default application. Hidden, system and link/junction entries are not visible.")
+            },
+            new()
+            {
                 Key = "WorkspaceFolder",
                 DisplayName = "Workspace folder",
                 Description = "Root folder exposed to File Tools. Leave empty to disable filesystem access until a folder is configured.",

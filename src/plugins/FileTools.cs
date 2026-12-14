@@ -19,6 +19,16 @@ namespace LetheChat.Plugins
 {
     public class FileToolsSettings
     {
+        public string SystemInstruction { get; set; } = "You have access to a [File] management tools operating inside a sandboxed 'workspace' folder on the user's machine. " +
+            "All paths you provide are RELATIVE to that folder; absolute paths are refused. You cannot see the filesystem directly, " +
+            "so orient yourself with ListDirectory (single folder) or GetTree (recursive outline) first, and use Glob " +
+            "(filename patterns, e.g. '**/*.md') or Grep (search file contents by regex) to locate files. " +
+            "ReadFile is line-windowed: if the reply says output was truncated, call it again with a higher startLine to continue. " +
+            "Always ReadFile a file before editing it; ReplaceString matches literal text, so copy the exact characters from the file. " +
+            "WriteFile replaces the WHOLE file; use AppendToFile to add text at the end. DeletePath sends files or folders to the " +
+            "recycle bin; MovePath renames or moves them. OpenWithShell opens a file, folder or program from the workspace for the " +
+            "user with its default application. Hidden, system and link/junction entries are not visible.";
+
         /// <summary>Maximum size of a file accepted by text-reading/editing tools.</summary>
         public long MaxTextFileBytes = 2 * 1024 * 1024;
         /// <summary>Maximum characters returned by a single ReadFile call.</summary>
