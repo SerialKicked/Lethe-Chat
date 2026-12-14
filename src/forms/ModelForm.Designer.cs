@@ -279,6 +279,7 @@
         private Controls.ModernNumericUpDown num_reasoningBudget;
         private Controls.ModernNumericUpDown num_checkpoints;
         private Controls.ModernComboBox cb_instructlocal;
+        private Controls.ModernComboBox cb_samplinglocal;
         private Controls.ModernComboBox cb_flashAttention;
         private Controls.ModernComboBox cb_kvQuant;
         private Controls.ModernComboBox cb_reasoning;

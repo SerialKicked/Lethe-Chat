@@ -226,6 +226,14 @@ namespace LetheChat.Files
             "In chat-completion mode, this will ensure better token estimation count and will handle thinking messages properly. In text-completion mode, it is required for the model to work at all.")]
         public string LocalInstructTemplateID { get; set;  } = string.Empty;
 
+        /// <summary>
+        /// Default sampling setting UniqueID (filename without extension) to use for selected local models. 
+        /// </summary>
+        /// <remarks>In chat-completion mode, this will ensure better token estimation count and will handle thinking messages properly. In text-completion mode, it is required for the model to work at all.</remarks>
+        [Description("Default sampling setting to use for selected local models. \n\n" +
+            "If selected, will apply this sampling settings to the model on load.")]
+        public string LocalDefaultSamplingSettingID { get; set; } = string.Empty;
+
         public string GetArgsForDirectory(string modelPath)
         {
             var model = string.Empty;

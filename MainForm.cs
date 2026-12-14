@@ -1661,6 +1661,16 @@ namespace LetheChat
             }
         }
 
+        public void SetSampler(string sampler)
+        {
+            if (!string.IsNullOrEmpty(sampler) && DataFiles.Inference.TryGetValue(sampler, out var samplerData))
+            {
+                LLMEngine.Sampler = samplerData;
+                cb_infer.SelectedIndex = cb_infer.Items.IndexOf(sampler);
+                num_temperature.Value = (decimal)LLMEngine.Sampler.Temperature;
+            }
+        }
+
         private void cb_infer_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (cb_infer.SelectedItem is string key && !string.IsNullOrEmpty(key))

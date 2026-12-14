@@ -144,6 +144,16 @@ namespace LetheChat.Forms
             AddRow("Instruct Template", cb_instructlocal, HelpTool.Tip<LlamaCppSettings>(nameof(LlamaCppSettings.LocalInstructTemplateID)));
 
 
+            cb_samplinglocal = new ModernComboBox
+            {
+                MaxDropDownItems = 20
+            };
+            // add all DataFiles.Inference id to combo box
+            cb_samplinglocal.Items.Add("None");
+            foreach (var sampler in DataFiles.Inference)
+                cb_samplinglocal.Items.Add(sampler.Key);
+            AddRow("Sampling Setting", cb_samplinglocal, HelpTool.Tip<LlamaCppSettings>(nameof(LlamaCppSettings.LocalDefaultSamplingSettingID)));
+
             num_gpuLayers = new ModernNumericUpDown { Minimum = 0, Maximum = 9999 };
             AddRow("GPU Layers", num_gpuLayers, HelpTool.Tip<LlamaCppSettings>(nameof(LlamaCppSettings.GpuLayers)));
 
@@ -308,6 +318,10 @@ namespace LetheChat.Forms
                 !string.IsNullOrEmpty(s.LocalInstructTemplateID) && DataFiles.Instruct.ContainsKey(s.LocalInstructTemplateID)
                     ? s.LocalInstructTemplateID
                     : "None";
+            cb_samplinglocal.SelectedItem =
+                !string.IsNullOrEmpty(s.LocalDefaultSamplingSettingID) && DataFiles.Inference.ContainsKey(s.LocalDefaultSamplingSettingID)
+                    ? s.LocalDefaultSamplingSettingID
+                    : "None";
             num_reasoningBudget.Value = s.ReasoningBudget;
             num_checkpoints.Value = s.CheckpointCount;
             ck_props.Checked = s.Props;
@@ -340,6 +354,9 @@ namespace LetheChat.Forms
             s.Reasoning = cb_reasoning.SelectedIndex switch { 1 => (bool?)true, 2 => false, _ => null };
             s.LocalInstructTemplateID = !string.IsNullOrEmpty(cb_instructlocal.SelectedText) && cb_instructlocal.SelectedText != "None"
                 ? cb_instructlocal.SelectedText
+                : "";
+            s.LocalDefaultSamplingSettingID = !string.IsNullOrEmpty(cb_samplinglocal.SelectedText) && cb_samplinglocal.SelectedText != "None"
+                ? cb_samplinglocal.SelectedText
                 : "";
             s.ReasoningBudget = (int)num_reasoningBudget.Value;
             s.CheckpointCount = (int)num_checkpoints.Value;
@@ -456,6 +473,7 @@ namespace LetheChat.Forms
                     DialogResult = DialogResult.OK;
                     await Program.BigForm!.RefreshConnectionState();
                     Program.BigForm!.SetInstruct(model.Settings.LocalInstructTemplateID);
+                    Program.BigForm!.SetSampler(model.Settings.LocalDefaultSamplingSettingID);
                     Close();
                 }
                 catch (Exception ex)
