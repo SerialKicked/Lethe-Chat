@@ -100,6 +100,10 @@
             num_imgEmbed = new LetheChat.Controls.ModernNumericUpDown();
             label19 = new Label();
             collapsibleGroupBox1 = new LetheChat.Controls.CollapsibleGroupBox();
+            panel36 = new Panel();
+            num_preservethinkingcount = new LetheChat.Controls.ModernNumericUpDown();
+            label55 = new Label();
+            ck_preservethinking = new LetheChat.Controls.ModernCheckBox();
             ckMergeSysMessages = new LetheChat.Controls.ModernCheckBox();
             ckForceInternalGram = new LetheChat.Controls.ModernCheckBox();
             ckNoPastInserts = new LetheChat.Controls.ModernCheckBox();
@@ -136,13 +140,13 @@
             num_ragmaxretrieve = new LetheChat.Controls.ModernNumericUpDown();
             label27 = new Label();
             collapsibleGroupBox6 = new LetheChat.Controls.CollapsibleGroupBox();
-            panel35 = new Panel();
-            num_longterm = new LetheChat.Controls.ModernNumericUpDown();
-            label54 = new Label();
             ckDetailedSum = new LetheChat.Controls.ModernCheckBox();
             mck_cutmiddle = new LetheChat.Controls.ModernCheckBox();
             cb_pastsession = new LetheChat.Controls.ModernComboBox();
             label65 = new Label();
+            panel35 = new Panel();
+            num_longterm = new LetheChat.Controls.ModernNumericUpDown();
+            label54 = new Label();
             panel18 = new Panel();
             num_memtokens = new LetheChat.Controls.ModernNumericUpDown();
             label32 = new Label();
@@ -335,6 +339,7 @@
             panel14.SuspendLayout();
             panel9.SuspendLayout();
             collapsibleGroupBox1.SuspendLayout();
+            panel36.SuspendLayout();
             tabMemory.SuspendLayout();
             collapsibleGroupBox9.SuspendLayout();
             panel13.SuspendLayout();
@@ -1071,7 +1076,7 @@
             collapsibleGroupBox16.CanCollapse = false;
             collapsibleGroupBox16.Controls.Add(panel31);
             collapsibleGroupBox16.Font = new Font("Segoe UI", 9F);
-            collapsibleGroupBox16.Location = new Point(6, 361);
+            collapsibleGroupBox16.Location = new Point(6, 403);
             collapsibleGroupBox16.Name = "collapsibleGroupBox16";
             collapsibleGroupBox16.Padding = new Padding(12, 32, 12, 10);
             collapsibleGroupBox16.Size = new Size(780, 84);
@@ -1123,10 +1128,10 @@
             collapsibleGroupBox10.Controls.Add(panel14);
             collapsibleGroupBox10.Controls.Add(panel9);
             collapsibleGroupBox10.Font = new Font("Segoe UI", 9F);
-            collapsibleGroupBox10.Location = new Point(6, 182);
+            collapsibleGroupBox10.Location = new Point(6, 249);
             collapsibleGroupBox10.Name = "collapsibleGroupBox10";
             collapsibleGroupBox10.Padding = new Padding(12, 32, 12, 10);
-            collapsibleGroupBox10.Size = new Size(780, 164);
+            collapsibleGroupBox10.Size = new Size(780, 148);
             collapsibleGroupBox10.TabIndex = 42;
             collapsibleGroupBox10.Text = "Image Processing";
             // 
@@ -1240,6 +1245,8 @@
             // 
             collapsibleGroupBox1.BackColor = Color.FromArgb(37, 38, 42);
             collapsibleGroupBox1.CanCollapse = false;
+            collapsibleGroupBox1.Controls.Add(panel36);
+            collapsibleGroupBox1.Controls.Add(ck_preservethinking);
             collapsibleGroupBox1.Controls.Add(ckMergeSysMessages);
             collapsibleGroupBox1.Controls.Add(ckForceInternalGram);
             collapsibleGroupBox1.Controls.Add(ckNoPastInserts);
@@ -1249,9 +1256,54 @@
             collapsibleGroupBox1.Location = new Point(6, 6);
             collapsibleGroupBox1.Name = "collapsibleGroupBox1";
             collapsibleGroupBox1.Padding = new Padding(12, 32, 12, 10);
-            collapsibleGroupBox1.Size = new Size(780, 165);
+            collapsibleGroupBox1.Size = new Size(780, 235);
             collapsibleGroupBox1.TabIndex = 34;
             collapsibleGroupBox1.Text = "LLM Core Settings";
+            // 
+            // panel36
+            // 
+            panel36.Controls.Add(num_preservethinkingcount);
+            panel36.Controls.Add(label55);
+            panel36.Dock = DockStyle.Top;
+            panel36.Location = new Point(12, 188);
+            panel36.Margin = new Padding(8);
+            panel36.Name = "panel36";
+            panel36.Padding = new Padding(8);
+            panel36.Size = new Size(756, 36);
+            panel36.TabIndex = 58;
+            // 
+            // num_preservethinkingcount
+            // 
+            num_preservethinkingcount.BackColor = Color.FromArgb(64, 64, 64);
+            num_preservethinkingcount.Font = new Font("Segoe UI", 9F);
+            num_preservethinkingcount.Location = new Point(11, 6);
+            num_preservethinkingcount.Maximum = new decimal(new int[] { 1000, 0, 0, 0 });
+            num_preservethinkingcount.Name = "num_preservethinkingcount";
+            num_preservethinkingcount.Padding = new Padding(1);
+            num_preservethinkingcount.Size = new Size(117, 23);
+            num_preservethinkingcount.TabIndex = 27;
+            num_preservethinkingcount.Value = new decimal(new int[] { 5, 0, 0, 0 });
+            // 
+            // label55
+            // 
+            label55.AutoSize = true;
+            label55.Font = new Font("Segoe UI", 9F);
+            label55.Location = new Point(134, 10);
+            label55.Name = "label55";
+            label55.Size = new Size(260, 15);
+            label55.TabIndex = 28;
+            label55.Text = "Maximum preserved reasoning blocks (0 = max)";
+            // 
+            // ck_preservethinking
+            // 
+            ck_preservethinking.Dock = DockStyle.Top;
+            ck_preservethinking.Font = new Font("Segoe UI", 9F);
+            ck_preservethinking.Location = new Point(12, 162);
+            ck_preservethinking.Name = "ck_preservethinking";
+            ck_preservethinking.Size = new Size(756, 26);
+            ck_preservethinking.TabIndex = 59;
+            ck_preservethinking.Text = "Preserve past reasoning in chat completion mode for the models supporting it";
+            ck_preservethinking.UseVisualStyleBackColor = true;
             // 
             // ckMergeSysMessages
             // 
@@ -1691,11 +1743,11 @@
             // 
             collapsibleGroupBox6.BackColor = Color.FromArgb(37, 38, 42);
             collapsibleGroupBox6.CanCollapse = false;
-            collapsibleGroupBox6.Controls.Add(panel35);
             collapsibleGroupBox6.Controls.Add(ckDetailedSum);
             collapsibleGroupBox6.Controls.Add(mck_cutmiddle);
             collapsibleGroupBox6.Controls.Add(cb_pastsession);
             collapsibleGroupBox6.Controls.Add(label65);
+            collapsibleGroupBox6.Controls.Add(panel35);
             collapsibleGroupBox6.Controls.Add(panel18);
             collapsibleGroupBox6.Controls.Add(ck_sessionmemory);
             collapsibleGroupBox6.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
@@ -1706,12 +1758,59 @@
             collapsibleGroupBox6.TabIndex = 36;
             collapsibleGroupBox6.Text = "Session Memory System";
             // 
+            // ckDetailedSum
+            // 
+            ckDetailedSum.Dock = DockStyle.Top;
+            ckDetailedSum.Font = new Font("Segoe UI", 9F);
+            ckDetailedSum.Location = new Point(12, 199);
+            ckDetailedSum.Name = "ckDetailedSum";
+            ckDetailedSum.Size = new Size(374, 26);
+            ckDetailedSum.TabIndex = 57;
+            ckDetailedSum.Text = "Use Detailed Summaries";
+            ckDetailedSum.UseVisualStyleBackColor = true;
+            // 
+            // mck_cutmiddle
+            // 
+            mck_cutmiddle.Dock = DockStyle.Top;
+            mck_cutmiddle.Font = new Font("Segoe UI", 9F);
+            mck_cutmiddle.Location = new Point(12, 173);
+            mck_cutmiddle.Name = "mck_cutmiddle";
+            mck_cutmiddle.Size = new Size(374, 26);
+            mck_cutmiddle.TabIndex = 35;
+            mck_cutmiddle.Text = "Middle-cut text overflow during summarization";
+            mck_cutmiddle.UseVisualStyleBackColor = true;
+            // 
+            // cb_pastsession
+            // 
+            cb_pastsession.BackColor = Color.FromArgb(64, 64, 64);
+            cb_pastsession.Dock = DockStyle.Top;
+            cb_pastsession.DropDownHeight = 180;
+            cb_pastsession.Font = new Font("Segoe UI", 9F);
+            cb_pastsession.Items.AddRange(new object[] { "Current session only", "Fit as much as possible, including previous sessions" });
+            cb_pastsession.Location = new Point(12, 150);
+            cb_pastsession.MaxDropDownItems = 10;
+            cb_pastsession.Name = "cb_pastsession";
+            cb_pastsession.Padding = new Padding(1);
+            cb_pastsession.Size = new Size(374, 23);
+            cb_pastsession.TabIndex = 33;
+            // 
+            // label65
+            // 
+            label65.Dock = DockStyle.Top;
+            label65.Font = new Font("Segoe UI", 9F);
+            label65.Location = new Point(12, 130);
+            label65.Name = "label65";
+            label65.Size = new Size(374, 20);
+            label65.TabIndex = 34;
+            label65.Text = "Handling of chat history";
+            label65.TextAlign = ContentAlignment.MiddleLeft;
+            // 
             // panel35
             // 
             panel35.Controls.Add(num_longterm);
             panel35.Controls.Add(label54);
             panel35.Dock = DockStyle.Top;
-            panel35.Location = new Point(12, 184);
+            panel35.Location = new Point(12, 94);
             panel35.Margin = new Padding(8);
             panel35.Name = "panel35";
             panel35.Padding = new Padding(8);
@@ -1740,53 +1839,6 @@
             label54.Size = new Size(165, 15);
             label54.TabIndex = 28;
             label54.Text = "Tokens for long term memory";
-            // 
-            // ckDetailedSum
-            // 
-            ckDetailedSum.Dock = DockStyle.Top;
-            ckDetailedSum.Font = new Font("Segoe UI", 9F);
-            ckDetailedSum.Location = new Point(12, 158);
-            ckDetailedSum.Name = "ckDetailedSum";
-            ckDetailedSum.Size = new Size(374, 26);
-            ckDetailedSum.TabIndex = 57;
-            ckDetailedSum.Text = "Use Detailed Summaries";
-            ckDetailedSum.UseVisualStyleBackColor = true;
-            // 
-            // mck_cutmiddle
-            // 
-            mck_cutmiddle.Dock = DockStyle.Top;
-            mck_cutmiddle.Font = new Font("Segoe UI", 9F);
-            mck_cutmiddle.Location = new Point(12, 132);
-            mck_cutmiddle.Name = "mck_cutmiddle";
-            mck_cutmiddle.Size = new Size(374, 26);
-            mck_cutmiddle.TabIndex = 35;
-            mck_cutmiddle.Text = "Middle-cut text overflow during summarization";
-            mck_cutmiddle.UseVisualStyleBackColor = true;
-            // 
-            // cb_pastsession
-            // 
-            cb_pastsession.BackColor = Color.FromArgb(64, 64, 64);
-            cb_pastsession.Dock = DockStyle.Top;
-            cb_pastsession.DropDownHeight = 180;
-            cb_pastsession.Font = new Font("Segoe UI", 9F);
-            cb_pastsession.Items.AddRange(new object[] { "Current session only", "Fit as much as possible, including previous sessions" });
-            cb_pastsession.Location = new Point(12, 109);
-            cb_pastsession.MaxDropDownItems = 10;
-            cb_pastsession.Name = "cb_pastsession";
-            cb_pastsession.Padding = new Padding(1);
-            cb_pastsession.Size = new Size(374, 23);
-            cb_pastsession.TabIndex = 33;
-            // 
-            // label65
-            // 
-            label65.AutoSize = true;
-            label65.Dock = DockStyle.Top;
-            label65.Font = new Font("Segoe UI", 9F);
-            label65.Location = new Point(12, 94);
-            label65.Name = "label65";
-            label65.Size = new Size(135, 15);
-            label65.TabIndex = 34;
-            label65.Text = "Handling of chat history";
             // 
             // panel18
             // 
@@ -1820,9 +1872,9 @@
             label32.Font = new Font("Segoe UI", 9F);
             label32.Location = new Point(134, 8);
             label32.Name = "label32";
-            label32.Size = new Size(94, 15);
+            label32.Size = new Size(146, 15);
             label32.TabIndex = 28;
-            label32.Text = "Reserved Tokens";
+            label32.Text = "Tokens for recent chatlogs";
             // 
             // ck_sessionmemory
             // 
@@ -2900,7 +2952,7 @@
             tabTools.Text = "Tools";
             // 
             // btToolSettings
-            //
+            // 
             btToolSettings.Enabled = false;
             btToolSettings.FlatStyle = FlatStyle.Flat;
             btToolSettings.Font = new Font("Segoe UI", 9F);
@@ -2911,7 +2963,7 @@
             btToolSettings.Text = "Configure...";
             btToolSettings.UseVisualStyleBackColor = true;
             btToolSettings.Click += btToolSettings_Click;
-            //
+            // 
             // edToolinfo
             // 
             edToolinfo.BackColor = SystemColors.GrayText;
@@ -3938,6 +3990,8 @@
             panel9.ResumeLayout(false);
             panel9.PerformLayout();
             collapsibleGroupBox1.ResumeLayout(false);
+            panel36.ResumeLayout(false);
+            panel36.PerformLayout();
             tabMemory.ResumeLayout(false);
             collapsibleGroupBox9.ResumeLayout(false);
             panel13.ResumeLayout(false);
@@ -3951,7 +4005,6 @@
             collapsibleGroupBox5.ResumeLayout(false);
             collapsibleGroupBox5.PerformLayout();
             collapsibleGroupBox6.ResumeLayout(false);
-            collapsibleGroupBox6.PerformLayout();
             panel35.ResumeLayout(false);
             panel35.PerformLayout();
             panel18.ResumeLayout(false);
@@ -4309,5 +4362,9 @@
         private Panel panel35;
         private Controls.ModernNumericUpDown num_longterm;
         private Label label54;
+        private Panel panel36;
+        private Controls.ModernNumericUpDown num_preservethinkingcount;
+        private Label label55;
+        private Controls.ModernCheckBox ck_preservethinking;
     }
 }

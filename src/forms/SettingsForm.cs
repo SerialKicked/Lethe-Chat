@@ -248,6 +248,8 @@ namespace LetheChat.Forms
             ckFactRoleplay.Checked = Program.Settings.RecordFactsDuringRoleplay;
             numWebSearchDetailedMaxLength.Value = (decimal)Program.Settings.WebSearchDetailedMaxLength;
             num_longterm.Value = Program.Settings.PeriodSummaryReservedTokens;
+            ck_preservethinking.Checked = Program.Settings.PreserveThinking is not null && (bool)Program.Settings.PreserveThinking;
+            num_preservethinkingcount.Value = Program.Settings.PreserveThinkingCount;
 
             ckManagedLlama.Checked = Program.Settings.ManagedLlama;
             edLlamaPath.Text = Program.Settings.PathToLlamaCppServer;
@@ -445,6 +447,8 @@ namespace LetheChat.Forms
                 Program.Settings.ToolCallsAlwaysManualConfirm = ckToolAlwaysAsk.Checked;
                 Program.Settings.BackgroundAgentMinInactivityTime = TimeSpan.FromHours((double)numAFKDelay.Value);
                 Program.Settings.MergeSystemMessageInUserMessage = ckMergeSysMessages.Checked;
+                Program.Settings.PreserveThinking = ck_preservethinking.Checked;
+                Program.Settings.PreserveThinkingCount = (int)num_preservethinkingcount.Value;
 
                 Program.Settings.BackendParallelToolCalls = cbParallel.SelectedIndex switch
                 {
