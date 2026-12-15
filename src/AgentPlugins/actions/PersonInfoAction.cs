@@ -56,7 +56,7 @@ namespace LetheChat.AgentPlugins
 
             if (founddata.Count == 0)
                 return null;
-            var responseln = string.IsNullOrEmpty(LLMEngine.Instruct.ThinkingStart) ? 2048 : 3000;
+            var responseln = (LLMEngine.SupportsThinking && !LLMEngine.Settings.DisableThinking) ? 3000 : 2048;
 
             var content = new List<string>();
 
@@ -117,7 +117,7 @@ namespace LetheChat.AgentPlugins
         private static IPromptBuilder? GetPrompt(string searchstring, MemoryUnit data)
         {
             var promptbuild = LLMEngine.GetPromptBuilder();
-            var responseln = string.IsNullOrEmpty(LLMEngine.Instruct.ThinkingStart) ? 2048 : 3000;
+            var responseln = (LLMEngine.SupportsThinking && !LLMEngine.Settings.DisableThinking) ? 3000 : 2048;
 
             var request = "Based on the information provided in the system prompt write down all the information about the following person or topic: " + searchstring + LLMEngine.NewLine + LLMEngine.NewLine + "Provide the information in a detailed manner, including any relevant context or background information. If the data provided contains no information about the topic or person, answer: No data found.";
 
