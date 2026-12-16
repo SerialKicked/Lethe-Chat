@@ -133,6 +133,9 @@ namespace LetheChat.Forms
             cb_completion.SelectedIndex = 0;
             AddRow("Completion Type", cb_completion, HelpTool.Tip<LlamaCppSettings>(nameof(LLMEngine.Settings.DefaultCompletionType)));
 
+            num_gpuLayers = new ModernNumericUpDown { Minimum = 0, Maximum = 9999 };
+            AddRow("GPU Layers", num_gpuLayers, HelpTool.Tip<LlamaCppSettings>(nameof(LlamaCppSettings.GpuLayers)));
+
             cb_instructlocal = new ModernComboBox
             {
                 MaxDropDownItems = 20
@@ -154,8 +157,14 @@ namespace LetheChat.Forms
                 cb_samplinglocal.Items.Add(sampler.Key);
             AddRow("Sampling Setting", cb_samplinglocal, HelpTool.Tip<LlamaCppSettings>(nameof(LlamaCppSettings.LocalDefaultSamplingSettingID)));
 
-            num_gpuLayers = new ModernNumericUpDown { Minimum = 0, Maximum = 9999 };
-            AddRow("GPU Layers", num_gpuLayers, HelpTool.Tip<LlamaCppSettings>(nameof(LlamaCppSettings.GpuLayers)));
+            cb_reasoning = new ModernComboBox();
+            cb_reasoning.Items.AddRange(["Auto", "On", "Off"]);
+            cb_reasoning.SelectedIndex = 0;
+            AddRow("Reasoning (-rea)", cb_reasoning, HelpTool.Tip<LlamaCppSettings>(nameof(LlamaCppSettings.Reasoning)));
+
+            num_reasoningBudget = new ModernNumericUpDown { Minimum = -1, Maximum = 1000000 };
+            AddRow("Reasoning Budget", num_reasoningBudget, HelpTool.Tip<LlamaCppSettings>(nameof(LlamaCppSettings.ReasoningBudget)));
+
 
             num_contextSize = new ModernNumericUpDown { Minimum = 512, Maximum = 1048576, Increment = 512 };
             AddRow("Context Size", num_contextSize, HelpTool.Tip<LlamaCppSettings>(nameof(LlamaCppSettings.ContextSize)));
@@ -169,14 +178,6 @@ namespace LetheChat.Forms
             cb_flashAttention.Items.AddRange(["Auto", "On", "Off"]);
             cb_flashAttention.SelectedIndex = 0;
             AddRow("Flash Attention", cb_flashAttention, HelpTool.Tip<LlamaCppSettings>(nameof(LlamaCppSettings.FlashAttention)));
-
-            cb_reasoning = new ModernComboBox();
-            cb_reasoning.Items.AddRange(["Auto", "On", "Off"]);
-            cb_reasoning.SelectedIndex = 0;
-            AddRow("Reasoning (-rea)", cb_reasoning, HelpTool.Tip<LlamaCppSettings>(nameof(LlamaCppSettings.Reasoning)));
-
-            num_reasoningBudget = new ModernNumericUpDown { Minimum = -1, Maximum = 1000000 };
-            AddRow("Reasoning Budget", num_reasoningBudget, HelpTool.Tip<LlamaCppSettings>(nameof(LlamaCppSettings.ReasoningBudget)));
 
             num_checkpoints = new ModernNumericUpDown
             {

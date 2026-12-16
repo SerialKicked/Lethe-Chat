@@ -1130,6 +1130,10 @@ namespace LetheChat
         private async void bt_connectClick(object sender, EventArgs e)
         {
             await RefreshConnectionState();
+            if (LLMEngine.Status == SystemStatus.Ready)
+                await webUI.ReloadFullChat();
+            UpdateUIState();
+
         }
 
         public async Task RefreshConnectionState()
