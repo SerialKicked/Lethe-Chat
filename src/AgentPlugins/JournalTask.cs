@@ -18,6 +18,7 @@ namespace LetheChat.AgentPlugins
     {
         public string Id => "JournalTask";
         public string Ability => "Write journal entries";
+        public string Description => "This task monitors the persona's interactions and writes entries in their private journal based on recent events and interactions. Journal entries are stored in the persona's brain, and can be retrieved when relevant via RAG.";
 
         public async Task<bool> Observe(BasePersona owner, AgentTaskSetting cfg, CancellationToken ct)
         {

@@ -4,6 +4,7 @@ using LetheAISharp.Files;
 using LetheAISharp.LLM;
 using LetheAISharp.Memory;
 using LetheAISharp.Moods;
+using LetheChat.Files;
 using LetheChat.Plugins;
 using Microsoft.VisualBasic.ApplicationServices;
 using System;
@@ -17,7 +18,7 @@ using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using LetheChat.Files;
+using static LetheChat.Controls.ModernCheckedListBox;
 
 namespace LetheChat.Forms
 {
@@ -25,12 +26,14 @@ namespace LetheChat.Forms
     {
         private Character SelectedCharacter = new();
         private readonly ToolTip _toolTip = new() { AutoPopDelay = 12000, InitialDelay = 400, ReshowDelay = 200 };
+        private readonly Dictionary<string, string> _taskDescriptions = new(StringComparer.Ordinal);
 
         public CharEditForm()
         {
             InitializeComponent();
             KeyPreview = true;
             SetupTooltips();
+            listAgentTasks.HoveredIndexChanged += listAgentTasks_HoveredIndexChanged;
         }
 
         private static string Desc<T>(string propertyName) =>
@@ -60,7 +63,8 @@ namespace LetheChat.Forms
 
             // Agent tab
             _toolTip.SetToolTip(ckAgent,           Desc<BasePersona>(nameof(BasePersona.AgentMode)));
-            _toolTip.SetToolTip(listAgentTasks,    Desc<BasePersona>(nameof(BasePersona.AgentTasks)));
+            listAgentTasks.SetToolTipText(_toolTip, Desc<BasePersona>(nameof(BasePersona.AgentTasks)));
+            _toolTip.SetToolTip(btTaskSettings,    "Edit stored settings for the selected background task on this character. Available even when the task is disabled.");
             _toolTip.SetToolTip(ckAllowEurekas,    Desc<Brain>(nameof(Brain.DisableEurekas)));
             _toolTip.SetToolTip(numEurekaMinMess,  Desc<Brain>(nameof(Brain.MinMessageDelay)));
             _toolTip.SetToolTip(numEurekaMinTime,  Desc<Brain>(nameof(Brain.MinInsertDelay)));
@@ -251,10 +255,15 @@ namespace LetheChat.Forms
             }
 
             listAgentTasks.Items.Clear();
+            _taskDescriptions.Clear();
+            btTaskSettings.Enabled = false;
             var tasks = AgentRuntime.GetRegisteredPluginIds();
             foreach (var item in tasks)
             {
                 listAgentTasks.Items.Add(item, selectedCharacter.AgentTasks.Contains(item));
+                var desc = AgentRuntime.GetRegisteredPlugin(item)?.Description;
+                if (!string.IsNullOrWhiteSpace(desc))
+                    _taskDescriptions[item] = desc;
             }
 
             // set cb_icon item index to the one that matches the selected character icon
@@ -411,6 +420,55 @@ namespace LetheChat.Forms
         private void ckPassword_CheckedChanged(object sender, EventArgs e)
         {
             SelectedCharacter.Protected = ckPassword.Checked;
+        }
+
+        private void listAgentTasks_HoveredIndexChanged(object? sender, int index)
+        {
+            if (index >= 0 && index < listAgentTasks.Items.Count)
+            {
+                var taskId = listAgentTasks.Items[index].Item?.ToString();
+                if (!string.IsNullOrWhiteSpace(taskId) && _taskDescriptions.TryGetValue(taskId, out var desc))
+                {
+                    listAgentTasks.SetToolTipText(_toolTip, $"{taskId}{Environment.NewLine}{desc}");
+                    return;
+                }
+            }
+            listAgentTasks.SetToolTipText(_toolTip, Desc<BasePersona>(nameof(BasePersona.AgentTasks)));
+        }
+
+        private void listAgentTasks_SelectedIndexChanged(object? sender, EventArgs e)
+        {
+            btTaskSettings.Enabled = listAgentTasks.SelectedItem is string taskId && !string.IsNullOrWhiteSpace(taskId);
+        }
+
+        private void btTaskSettings_Click(object? sender, EventArgs e)
+        {
+            var taskId = listAgentTasks.SelectedItem?.ToString();
+            if (string.IsNullOrWhiteSpace(taskId))
+                return;
+
+            var uniqueName = !string.IsNullOrWhiteSpace(SelectedCharacter.UniqueName)
+                ? SelectedCharacter.UniqueName
+                : edFilename.Text.Trim();
+            if (string.IsNullOrWhiteSpace(uniqueName))
+            {
+                MessageBox.Show(this, "Please set a filename for this character before configuring task settings.", "Task Settings", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            var displayName = !string.IsNullOrWhiteSpace(SelectedCharacter.Name)
+                ? SelectedCharacter.Name
+                : uniqueName;
+
+            try
+            {
+                using var editor = new AgentTaskSettingsForm(uniqueName, displayName, taskId);
+                editor.ShowDialog(this);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, $"Unable to open task settings: {ex.Message}", "Task Settings", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void CharEditForm_KeyDown(object sender, KeyEventArgs e)

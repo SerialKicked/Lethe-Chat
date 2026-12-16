@@ -91,6 +91,7 @@ namespace LetheChat.Forms
             ckAllowEurekas = new ModernCheckBox();
             ckAgent = new ModernCheckBox();
             collapsibleGroupBox5 = new CollapsibleGroupBox();
+            btTaskSettings = new Button();
             listAgentTasks = new ModernCheckedListBox();
             tbSettings = new TabPage();
             collapsibleGroupBox11 = new CollapsibleGroupBox();
@@ -849,6 +850,7 @@ namespace LetheChat.Forms
             // 
             collapsibleGroupBox5.BackColor = Color.FromArgb(37, 38, 42);
             collapsibleGroupBox5.CanCollapse = false;
+            collapsibleGroupBox5.Controls.Add(btTaskSettings);
             collapsibleGroupBox5.Controls.Add(listAgentTasks);
             collapsibleGroupBox5.Controls.Add(label18);
             collapsibleGroupBox5.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
@@ -859,15 +861,30 @@ namespace LetheChat.Forms
             collapsibleGroupBox5.TabIndex = 0;
             collapsibleGroupBox5.Text = "Background Tasks";
             // 
+            // btTaskSettings
+            // 
+            btTaskSettings.Enabled = false;
+            btTaskSettings.FlatStyle = FlatStyle.Flat;
+            btTaskSettings.Font = new Font("Segoe UI", 9F);
+            btTaskSettings.Location = new Point(15, 547);
+            btTaskSettings.Name = "btTaskSettings";
+            btTaskSettings.Size = new Size(410, 34);
+            btTaskSettings.TabIndex = 2;
+            btTaskSettings.Text = "Configure Task...";
+            btTaskSettings.UseVisualStyleBackColor = true;
+            btTaskSettings.Click += btTaskSettings_Click;
+            // 
             // listAgentTasks
             // 
             listAgentTasks.BackColor = Color.FromArgb(64, 64, 64);
             listAgentTasks.Font = new Font("Segoe UI", 9.25F);
+            listAgentTasks.IntegralHeight = false;
             listAgentTasks.Location = new Point(15, 67);
             listAgentTasks.Name = "listAgentTasks";
             listAgentTasks.Padding = new Padding(1);
-            listAgentTasks.Size = new Size(410, 514);
+            listAgentTasks.Size = new Size(410, 470);
             listAgentTasks.TabIndex = 1;
+            listAgentTasks.SelectedIndexChanged += listAgentTasks_SelectedIndexChanged;
             // 
             // tbSettings
             // 
@@ -1438,6 +1455,7 @@ namespace LetheChat.Forms
         private Panel panel3;
         private Panel panel4;
         private Controls.ModernCheckedListBox listAgentTasks;
+        private Button btTaskSettings;
         private Controls.ModernCheckedListBox listTools;
         private Controls.ModernCheckedListBox ckl_worldinfo;
         private CheckBox ckNoGuidance;

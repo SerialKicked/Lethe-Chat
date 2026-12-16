@@ -17,6 +17,7 @@ namespace LetheChat.AgentPlugins
     {
         public string Id => "GoalDesignerTask";
         public string Ability => "Set goals";
+        public string Description => "Allows the persona to design and set goals based on session history and user interactions. This allows the persona to prioritize and focus on important topics and steer conversation in follow-up chat sessions.";
 
         public async Task<bool> Observe(BasePersona owner, AgentTaskSetting cfg, CancellationToken ct)
         {
@@ -192,8 +193,7 @@ namespace LetheChat.AgentPlugins
             {
                 return null;
             }
-            if (goallist != null)
-                goallist.Goals ??= [];
+            goallist?.Goals ??= [];
             return goallist;
         }
 

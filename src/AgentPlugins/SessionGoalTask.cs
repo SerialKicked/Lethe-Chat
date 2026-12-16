@@ -20,6 +20,7 @@ namespace LetheChat.AgentPlugins
     {
         public string Id => "SessionGoalTask";
         public string Ability => "Set goals";
+        public string Description => "This task scans previous session's goals and expands upon them, adding details and plans of action that will trigger in the next session.";
 
         public async Task<bool> Observe(BasePersona owner, AgentTaskSetting cfg, CancellationToken ct)
         {

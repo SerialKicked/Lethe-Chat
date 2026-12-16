@@ -19,6 +19,8 @@ namespace LetheChat.AgentPlugins
         public string Id => "CustomGoalTask";
         public string Ability => "Set goals";
 
+        public string Description => "Allows you to give the persona specific goals to reflect upon (using chat history and brain data as context) that they might mention in follow up chat sessions.";
+
         public async Task<bool> Observe(BasePersona owner, AgentTaskSetting cfg, CancellationToken ct)
         {
             // Just a small delay so i don't have to remove async and do Task.ResultFrom everywhere. It's not like we're on a timer anyway.
@@ -168,8 +170,7 @@ namespace LetheChat.AgentPlugins
             {
                 return null;
             }
-            if (goallist != null)
-                goallist.Goals ??= [];
+            goallist?.Goals ??= [];
             return goallist;
         }
 

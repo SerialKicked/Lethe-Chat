@@ -254,8 +254,15 @@ namespace LetheChat.Controls
         [Localizable(true)]
         public CheckedListBoxItemCollection Items { get; }
 
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public int HoveredIndex => _hoverIndex;
+
         [Category("Behavior")]
         public event EventHandler? SelectedIndexChanged;
+
+        [Category("Behavior")]
+        public event EventHandler<int>? HoveredIndexChanged;
 
         [Category("Behavior")]
         public event ItemCheckEventHandler? ItemCheck;
@@ -265,9 +272,28 @@ namespace LetheChat.Controls
             SelectedIndexChanged?.Invoke(this, e);
         }
 
+        protected virtual void OnHoveredIndexChanged(int index)
+        {
+            HoveredIndexChanged?.Invoke(this, index);
+        }
+
         protected virtual void OnItemCheck(ItemCheckEventArgs e)
         {
             ItemCheck?.Invoke(this, e);
+        }
+
+        /// <summary>
+        /// Sets the tooltip shown over the inner item area, resetting any active tooltip
+        /// so moving between rows repositions and refreshes cleanly.
+        /// </summary>
+        public void SetToolTipText(ToolTip toolTip, string? text)
+        {
+            var next = text ?? string.Empty;
+            if (string.Equals(toolTip.GetToolTip(_itemPanel), next, StringComparison.Ordinal))
+                return;
+
+            toolTip.Hide(_itemPanel);
+            toolTip.SetToolTip(_itemPanel, string.IsNullOrEmpty(next) ? null : next);
         }
 
         public bool GetItemChecked(int index)
@@ -383,6 +409,16 @@ namespace LetheChat.Controls
 
             _scrollOffset = Math.Max(0, Math.Min(_scrollBarMaxValue, newOffset));
             CalculateScrollThumbRect();
+
+            int oldHover = _hoverIndex;
+            int newHover = GetItemIndexAtPoint(_itemPanel.PointToClient(Cursor.Position));
+            if (newHover != oldHover)
+            {
+                _hoverIndex = newHover;
+                _hoverCheckIndex = -1;
+                OnHoveredIndexChanged(_hoverIndex);
+            }
+
             _itemPanel.Invalidate();
             _scrollPanel.Invalidate();
         }
@@ -398,6 +434,7 @@ namespace LetheChat.Controls
             if (newHoverIndex == _hoverIndex && newHoverCheckIndex == _hoverCheckIndex)
                 return;
 
+            int oldHoverIndex = _hoverIndex;
             var oldItemRect = GetItemRect(_hoverIndex);
             var newItemRect = GetItemRect(newHoverIndex);
 
@@ -406,6 +443,9 @@ namespace LetheChat.Controls
 
             if (!oldItemRect.IsEmpty) _itemPanel.Invalidate(oldItemRect);
             if (!newItemRect.IsEmpty) _itemPanel.Invalidate(newItemRect);
+
+            if (oldHoverIndex != _hoverIndex)
+                OnHoveredIndexChanged(_hoverIndex);
         }
 
         private Rectangle GetItemRect(int index)
@@ -419,11 +459,15 @@ namespace LetheChat.Controls
         {
             if (_hoverIndex != -1 || _hoverCheckIndex != -1)
             {
+                int oldHoverIndex = _hoverIndex;
                 var old = GetItemRect(_hoverIndex);
                 _hoverIndex = -1;
                 _hoverCheckIndex = -1;
                 if (!old.IsEmpty) _itemPanel.Invalidate(old);
                 else _itemPanel.Invalidate();
+
+                if (oldHoverIndex != -1)
+                    OnHoveredIndexChanged(-1);
             }
         }
 
@@ -864,12 +908,15 @@ namespace LetheChat.Controls
 
             public void Clear()
             {
+                bool hadHover = _owner._hoverIndex != -1;
                 _items.Clear();
                 _owner._selectedIndex = -1;
                 _owner._hoverIndex = -1;
                 _owner._scrollOffset = 0;
                 _owner.UpdateScrollBar();
                 _owner._itemPanel.Invalidate();
+                if (hadHover)
+                    _owner.OnHoveredIndexChanged(-1);
             }
 
             public bool Contains(object? item)
