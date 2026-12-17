@@ -532,7 +532,10 @@ namespace LetheChat
                 var (tokens, duration) = await Task.Run(() => LLMEngine.History.GetCurrentChatSessionInfo());
                 if (request != _sessionInfoRequest || IsDisposed)
                     return;
-                statusbar.Items[0].Text = $"Current Session: {duration.TotalDays:F2} days ({tokens} tokens)";
+                if (LLMEngine.LastGenTotalTokens > 0)
+                    statusbar.Items[0].Text = $"Session: {duration.TotalDays:F2} days ({tokens} tokens) | Total tokens: {LLMEngine.LastGenTotalTokens}";
+                else
+                    statusbar.Items[0].Text = $"Session: {duration.TotalDays:F2} days ({tokens} tokens)";
                 statusbar.Items[0].ForeColor = tokens > LLMEngine.MaxContextLength * 0.9 ? Color.Red :
                     tokens > LLMEngine.MaxContextLength * 0.8 ? Color.Orange :
                     Color.Green;

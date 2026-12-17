@@ -35,8 +35,8 @@ namespace LetheChat
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
             HelptoolTip = new ToolTip(components);
             statusbar = new StatusStrip();
-            toolStripStatusLabel1 = new ToolStripStatusLabel();
-            toolStripStatusLabel2 = new ToolStripStatusLabel();
+            ToolstripSessionInfo = new ToolStripStatusLabel();
+            ToolstripGeneration = new ToolStripStatusLabel();
             AutoTalkTimer = new System.Windows.Forms.Timer(components);
             btChatHistory = new Button();
             btSysPrompt = new Button();
@@ -155,30 +155,30 @@ namespace LetheChat
             // 
             // statusbar
             // 
-            statusbar.Items.AddRange(new ToolStripItem[] { toolStripStatusLabel1, toolStripStatusLabel2 });
+            statusbar.Items.AddRange(new ToolStripItem[] { ToolstripSessionInfo, ToolstripGeneration });
             statusbar.Location = new Point(0, 994);
             statusbar.Name = "statusbar";
             statusbar.Size = new Size(1282, 22);
             statusbar.TabIndex = 2;
             statusbar.Text = "statusStrip1";
             // 
-            // toolStripStatusLabel1
+            // ToolstripSessionInfo
             // 
-            toolStripStatusLabel1.AutoSize = false;
-            toolStripStatusLabel1.Name = "toolStripStatusLabel1";
-            toolStripStatusLabel1.Size = new Size(300, 17);
-            toolStripStatusLabel1.Text = "Session Info";
-            toolStripStatusLabel1.TextAlign = ContentAlignment.MiddleLeft;
+            ToolstripSessionInfo.AutoSize = false;
+            ToolstripSessionInfo.Name = "ToolstripSessionInfo";
+            ToolstripSessionInfo.Size = new Size(350, 17);
+            ToolstripSessionInfo.Text = "Session Info";
+            ToolstripSessionInfo.TextAlign = ContentAlignment.MiddleLeft;
             // 
-            // toolStripStatusLabel2
+            // ToolstripGeneration
             // 
-            toolStripStatusLabel2.DisplayStyle = ToolStripItemDisplayStyle.Text;
-            toolStripStatusLabel2.Name = "toolStripStatusLabel2";
-            toolStripStatusLabel2.Overflow = ToolStripItemOverflow.Never;
-            toolStripStatusLabel2.Size = new Size(967, 17);
-            toolStripStatusLabel2.Spring = true;
-            toolStripStatusLabel2.Text = "Generation Time";
-            toolStripStatusLabel2.TextAlign = ContentAlignment.MiddleLeft;
+            ToolstripGeneration.DisplayStyle = ToolStripItemDisplayStyle.Text;
+            ToolstripGeneration.Name = "ToolstripGeneration";
+            ToolstripGeneration.Overflow = ToolStripItemOverflow.Never;
+            ToolstripGeneration.Size = new Size(886, 17);
+            ToolstripGeneration.Spring = true;
+            ToolstripGeneration.Text = "Generation Time";
+            ToolstripGeneration.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // AutoTalkTimer
             // 
@@ -1432,8 +1432,8 @@ namespace LetheChat
         #endregion
         private ToolTip HelptoolTip;
         private StatusStrip statusbar;
-        private ToolStripStatusLabel toolStripStatusLabel1;
-        private ToolStripStatusLabel toolStripStatusLabel2;
+        private ToolStripStatusLabel ToolstripSessionInfo;
+        private ToolStripStatusLabel ToolstripGeneration;
         internal System.Windows.Forms.Timer AutoTalkTimer;
         private Button bt_impersonate;
         private Microsoft.Web.WebView2.WinForms.WebView2 web_chat;
