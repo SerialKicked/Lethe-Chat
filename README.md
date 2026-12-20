@@ -44,9 +44,9 @@ An LLM forgets everything that falls out of its context window. Lethe Chat fixes
 - **Last week** — a clear summary of each recent session, like a running diary.
 - **Months ago** — broad strokes, automatically condensed into week, month and quarter summaries.
 - **You** — stable facts (your job, your cat's name, your preferences) are simply *known*, all the time, deduplicated and updated as they change.
-- **Everything else** — a searchable memory vault that surfaces exactly when it becomes relevant, through local embeddings and keyword triggers working together.
+- **Everything else** — a searchable memory vault that searches **coherent session summaries** (not noisy raw chat fragments) paired with a fact two-hop lookup and keyword triggers, surfacing whole past conversations right when they become relevant.
 
-The result: a character that says *"back in spring, when you were stressed about your exams..."* — and means it.
+Instead of silently re-compressing one endless chat thread over and over at 80% context, Lethe Chat archives clean **sessions** once and rolls them up across calendar boundaries. The result: a character that says *"back in spring, when you were stressed about your exams..."* — and means it.
 
 [**Read how the memory works →**](docs/memory-system.md)
 
@@ -57,7 +57,7 @@ The result: a character that says *"back in spring, when you were stressed about
 
 ## 🌙 Alive while you're away
 
-Close the app, and your persona doesn't just stop. When you've been inactive for a while, the **background agent** wakes up — only when the model is idle, never while you're chatting:
+Step away from your desk, and your persona doesn't just freeze. Leave the app running while you're inactive, and the **background agent** wakes up — only when the model is idle, never while you're chatting:
 
 - **Research** — picks up topics from your conversations, searches the web, and stores what it finds as memories it will bring up later, in its own words: *"Oh, by the way, I looked into that thing you mentioned..."*
 - **Journal** — writes a daily first-person diary entry, building its own perspective on your shared history.
@@ -73,13 +73,13 @@ Come back after three days, and the greeting feels different than after twenty m
 
 Under the persona sits a complete agent harness:
 
-- **Native function calling** with parallel calls and multi-step tool loops (llama.cpp chat mode and OpenAI-compatible servers)
+- **Native function calling** with live tool-activity cards, parallel calls, and multi-step tool loops (llama.cpp chat mode and OpenAI-compatible servers)
 - **Skills** in the Claude Code / OpenCode `SKILL.md` format — reuse existing ones, or let the model draft new ones from your conversations
 - **Web search & deep research** — DuckDuckGo or Brave, plus a multi-round research window that plans, searches, synthesizes and reports
 - **Memory tools** — the model can save memories, search them, and set future-dated reminders on its own
 - **Vision** — drag images into chat; tools can return images too
-- **Reasoning models** — collapsible thinking blocks, toggleable, with budgets
-- **Safe by default** — system-affecting tools require explicit confirmation; file tools are sandboxed to a workspace folder; toolsets are assigned **per character**
+- **Reasoning models** — collapsible thinking blocks, toggleable, with budgets, reasoning effort, and Preserve Thinking
+- **Safe by default** — system-affecting tools require explicit confirmation (with optional custom denial reasons sent back to the model); file tools are sandboxed to a workspace folder; toolsets are assigned **per character**
 
 [**Read about tools and skills →**](docs/tools-and-skills.md)
 
@@ -97,9 +97,9 @@ Under the persona sits a complete agent harness:
 
 ## ⚡ One click from model file to conversation
 
-Lethe Chat **manages llama.cpp for you**. Point it at your `llama-server.exe` and your model folders once, then:
+Lethe Chat **downloads and manages llama.cpp for you**. The built-in Setup Wizard detects your GPU and fetches official Windows builds from GitHub releases (or points to your existing `llama-server.exe`), then:
 
-- Browse a **model library** with per-model launch profiles (context, GPU layers, cache quantization, reasoning, templates, custom args)
+- Browse a **model library** with per-model launch profiles (context, GPU layers, cache quantization, reasoning, templates, default sampler preset, custom args)
 - **Vision and chat templates auto-detected** — drop an `mmproj` or `.jinja` file next to the model and it's picked up
 - **Connect in one click** — the app starts the server, streams the log live, waits for readiness, and configures itself from the server's actual capabilities
 - **No orphans** — the server is tied to the app with a Windows Job Object; crash or close, and your VRAM is freed
@@ -113,7 +113,7 @@ Lethe Chat **manages llama.cpp for you**. Point it at your `llama-server.exe` an
 
 ## 🎭 Roleplay done right
 
-- **Full character editor** — bio, avatar, system prompt, style, samplers, TTS voice, lorebooks, moods, schedules, tools, background tasks, per character
+- **Full character editor** — bio, avatar, system prompt, style, TTS voice, lorebooks, moods, schedules, tools, background tasks, per character
 - **[Group chats](docs/group-chats.md)** — multiple characters in one conversation, with speaker selection by turn order, mention, or the LLM itself. Toggles on and off mid-story without losing anything
 - **SillyTavern-compatible lorebooks** — import World Info files, with And/Or/Not logic, trigger chances, durations, and optional keyword-less semantic triggering
 - **Modular mood system & daily schedules** — characters that change over time and know what time it is
@@ -159,7 +159,7 @@ A memory system you can't inspect is a black box. Lethe Chat opens it up:
 ## 🚀 Getting started
 
 1. **Download** the latest release and extract it anywhere — or [build from source](docs/getting-started.md#from-source).
-2. **Point it at a backend** — llama.cpp recommended; the app can run `llama-server.exe` for you.
+2. **Follow the Setup Wizard** — downloads official Windows `llama.cpp` builds automatically (or connects to KoboldCpp / LM Studio / any OpenAI-compatible server) and registers your `.gguf` folders.
 3. **Pick a character and chat.** Sessions, summaries and memories build up automatically. Nothing to configure.
 
 [**Full getting started guide →**](docs/getting-started.md) · [**Tutorial: build your first companion character →**](docs/tutorial-first-character.md)

@@ -9,7 +9,7 @@ Lethe Chat is designed for local deployment:
 - Embeddings for semantic memory search are computed locally (gte-large, via LLamaSharp). Nothing is sent to an external embedding service.
 - All data lives in the application's working directory. See [Getting Started](getting-started.md#where-your-data-lives).
 
-The only features that reach the network are the ones you explicitly enable and invoke: web search (DuckDuckGo, or Brave with your own API key), page fetching, and deep research. A character with no web tools assigned has no network access at all.
+The only features that reach the network are the ones you explicitly enable or trigger: web search (DuckDuckGo, or Brave with your own API key), page fetching, deep research, and the optional built-in `llama.cpp` downloader (which fetches official Windows builds from GitHub releases when requested). A character with no web tools assigned has no network access at all.
 
 ## Optional per-character encryption
 

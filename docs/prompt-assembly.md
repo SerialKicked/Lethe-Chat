@@ -1,10 +1,10 @@
 # Prompt Assembly
 
-On every turn, the library rebuilds the full prompt from scratch. Nothing is cached between turns except the memory stores themselves. In simplified order:
+If you ever open the **Full prompt viewer** and wonder why things appear in the order they do, this is the pipeline behind it. On every turn, the library rebuilds the full prompt from scratch — nothing is cached between turns except the memory stores themselves. In simplified order:
 
 1. **Context plugins** run first. They can adjust the input, add to the system prompt, or post-process output. The skills plugin and the anti-slop / formatting filters work this way.
 2. **The character's brain** decides what to bring up, such as pending insights (eureka memories) or a welcome-back message.
-3. **Retrieval** runs: semantic search, the fact two-hop lookup, keyword triggers and sticky entries. See [Topical Memory](memory-system.md#topical-memory-rag--keywords).
+3. **Retrieval** runs: semantic search over summaries and vault entries, the fact two-hop lookup, keyword triggers, and sticky entries. See [Topical Memory](memory-system.md#topical-memory-rag--keywords).
 4. **The system prompt** is built in layers:
    - base persona prompt
    - the character's personal notes
@@ -16,8 +16,8 @@ On every turn, the library rebuilds the full prompt from scratch. Nothing is cac
    - previous sessions (session summaries)
    - known facts
    - tool instructions
-5. **The chat history** is added, with the recalled memories placed in it (retrieved sessions a few messages before the end, other memories in the system prompt or just above the latest message).
-6. **A final trim** removes the oldest messages until everything fits. On llama.cpp, this uses **exact token counts** from the server rather than estimates. Old tool-call chains and old images are also pruned to save space.
+5. **The chat history** is added, with recalled memories placed in it (retrieved sessions a few dialog turns before the end, other memories in the system prompt or just above the latest message). Insertion depth counts real dialog turns only, so memories are never injected between an assistant tool call and its tool results. In chat completion mode, recent assistant thinking blocks can also be kept when **Preserve Thinking** is enabled and supported by the model.
+6. **A final trim** removes the oldest messages until everything fits. On llama.cpp, this uses **exact token counts** from the server (falling back to local estimates if the endpoint is unavailable). Old tool-call chains and old images are also pruned to save space.
 
 ## Budgets
 

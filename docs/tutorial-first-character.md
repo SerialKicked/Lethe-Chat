@@ -18,7 +18,7 @@ You need a running model. If you haven't done that yet, follow [Getting Started]
 
 ## Step 1: Set up your user persona
 
-The memory system learns facts about *you*, so give yourself a proper identity first.
+The memory system learns facts about *you*, so give yourself a proper identity first. (If you already filled in your name and bio during the first-run Setup Wizard, you can skip straight to Step 2 or refine it here.)
 
 1. In the main window, select the **User** persona in the character dropdown and click **Editor**.
 2. Set the **Name** to what you want characters to call you.
@@ -56,7 +56,6 @@ Keep it honest and brief. Three to five sentences is plenty; the character will 
 
 - **Writing Guidance**: a few lines on how she writes. For example: `{{char}} uses italics for actions, keeps replies under three paragraphs unless storytelling, and never speaks for {{user}}.`
 - **Lorebooks**: attach any world info entries she should know. Skip this for a contemporary companion; it shines for fantasy settings.
-- **Favorite Inference Settings**: pick a sampler preset if you have one you like. If not, the global default is fine.
 
 ## Step 4: System Prompt tab (optional)
 
@@ -68,7 +67,7 @@ This is where she stops being a chatbot.
 
 1. Under **Tool-calling Abilities**, leave standard access on, or check **Override Standard Tool Access** and enable at least **WebSearch** and **Memory Tools**. Web search lets her look things up mid-conversation; Memory Tools let her decide on her own that something is worth remembering or set reminders.
 2. Check **Allow the character to run as an agent**.
-3. Under **Background Tasks**, enable the **Research** task and the **Journal** task. Research makes her investigate topics from your conversations while you're away; the journal gives her a private, first-person take on your shared history.
+3. Under **Background Tasks**, enable the **Research** task and the **Journal** task. Research makes her investigate topics from your conversations while you're away; the journal gives her a private, first-person take on your shared history. You can select any task and click **Configure Task...** if you want to adjust its options later.
 4. Leave **Allow tasks to forcefully insert memories** checked so she can actually bring up what she found.
 
 Note: tool calling needs a chat-mode backend (llama.cpp chat mode or OpenAI-compatible). Without it, the background tasks still work, but in-conversation tools don't. See [Limitations](limitations.md).
@@ -80,9 +79,9 @@ Note: tool calling needs a chat-mode backend (llama.cpp chat mode or OpenAI-comp
 - **Mood system**: enable. Her mood will drift with the conversation over time.
 - **Password Protection**: optional. If you enable it, her chat logs and memories are encrypted with AES-GCM. Read [Privacy and Encryption](privacy-and-encryption.md) first — a lost password means lost data, permanently.
 
-## Step 7: Mood Values and Schedule tabs (optional)
+## Step 7: Mood Values and Daily Schedule tabs (optional)
 
-- **Schedule**: give her a daily routine — when she wakes up, works, winds down. It feeds into her responses and her welcome-back greetings.
+- **Daily Schedule**: give her a daily routine — when she wakes up, works, winds down. It feeds into her responses and her welcome-back greetings.
 - **Mood Values**: fine-tune the mood components. The defaults are sensible; come back here after a few days if you want to adjust her temperament.
 
 ## Step 8: Save and say hello
@@ -97,10 +96,10 @@ The interesting parts kick in over days, not minutes:
 
 - **End your first session** (start a new chat or close the app) and she'll archive it: title, summary, keywords, and the first facts about you. Watch the system log or the Memory Browser to see it happen.
 - **After a few sessions**, open the Memory Browser and look at her known facts. You'll see things like "User works night shifts" appear on their own, and update when they change.
-- **Leave for a few hours** and come back. Her greeting will reflect the time away, and if her background research found something, she may bring it up when the conversation drifts near the topic.
+- **Leave the app idle for a few hours** and come back. Her greeting will reflect the time away, and if her background research found something, she may bring it up when the conversation drifts near the topic.
 - **After a week**, the weekly period summary kicks in. Ask her about something from days ago that hasn't been on screen since — she should manage.
 
-If she seems forgetful, the usual suspects are a too-small context window or a weak model; see [Limitations](limitations.md). The `/recall` command and the Memory Browser's test search are your debugging tools — see [Transparency and Control](transparency-and-control.md).
+If she seems forgetful, the usual suspects are a too-small context window or a weak model; see [Limitations](limitations.md). The Memory Browser's **Search** tab lets you test what a sentence would recall semantically, and `/recall [memory title]` lets you pull a specific memory into chat manually — see [Transparency and Control](transparency-and-control.md).
 
 ## Macro cheat sheet
 

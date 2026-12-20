@@ -9,9 +9,9 @@ All LLM-side heavy lifting is done by the [LetheAISharp](https://github.com/Seri
 | Document | Contents |
 |----------|----------|
 | [Overview](overview.md) | What Lethe Chat is, its design philosophy, and what makes it different |
-| [Getting Started](getting-started.md) | Requirements, installation, first launch, choosing a backend |
+| [Getting Started](getting-started.md) | Requirements, installation, first-run setup wizard, choosing a backend |
 | [Tutorial: Your First Companion Character](tutorial-first-character.md) | Step-by-step walkthrough: create a character with memory, tools, and background tasks |
-| [The Memory System](memory-system.md) | The five memory tiers, topical recall (RAG + keywords + the fact two-hop), and the memory life cycle |
+| [The Memory System](memory-system.md) | Beginner overview, comparison to other systems, the five memory tiers, topical recall, and life cycle |
 | [The Background Agent](background-agent.md) | How the persona lives while you are away: research, journals, goals, welcome-back |
 | [Prompt Assembly](prompt-assembly.md) | How the full prompt is built on every turn |
 | [Tools, Skills and Agents](tools-and-skills.md) | Native tool calling, built-in toolsets, skills, deep research, vision |

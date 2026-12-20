@@ -2,10 +2,11 @@
 
 ## The problem
 
-An LLM has no memory of its own. Everything it "knows" about you has to fit in its context window, usually a few tens of thousands of tokens. Most chat programs handle this in one of two ways:
+An LLM has no memory of its own. Everything it "knows" about you has to fit in its context window, usually a few tens of thousands of tokens. Most chat programs handle this in one of three ways:
 
 - They keep the most recent messages and silently drop everything older, so the character forgets.
-- They bolt on a vector database that occasionally pastes a random old chunk of text into the prompt, often out of context and only loosely related.
+- They let one thread grow until context fills up, then repeatedly re-compress the whole history into an increasingly blurry summary blob.
+- They bolt on a vector database that searches raw chat messages ("sentence vs. sentence") and pastes random, out-of-context snippets into the prompt.
 
 Meanwhile, the front-end landscape is split in two camps:
 

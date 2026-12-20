@@ -1,10 +1,10 @@
 # The Background Agent: A Persona That Lives While You Are Away
 
-A large part of what makes a persona feel real is that things happen *between* conversations. Lethe Chat has a background agent system that only runs when you have been inactive for a while (30 minutes by default) and the model is idle, so it never competes with your chat.
+A large part of what makes a persona feel real is that things happen *between* conversations. Lethe Chat includes a background agent system that wakes up while the app and backend are left running and you have been inactive past a configurable threshold (30 minutes by default). It runs only for the currently loaded character and only while the model is idle, so it never competes with your chat.
 
 ## Background tasks
 
-Tasks are assigned **per character**, in the character editor:
+Tasks are assigned **per character**, in the character editor's **Agentic Abilities** tab. Each task includes a description explaining what it does and a **Configure Task...** dialog for per-character options:
 
 ### Research tasks
 

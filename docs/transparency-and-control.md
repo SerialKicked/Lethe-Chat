@@ -4,11 +4,11 @@ A complex memory system is only trustworthy if you can see what it does. Lethe C
 
 ## Memory Browser
 
-Browse all memories and known facts for the current character:
+Browse all memories and known facts for the current character across three tabs:
 
-- view, edit or delete any memory, whatever its origin (session summaries, lorebook entries, research results, journals, goals)
-- inspect known facts and their reference counts
-- run a **test semantic search** to see exactly what a given sentence would recall
+- **Memory Browser:** filter by category, view, add, edit, or delete any memory, whatever its origin (session summaries, lorebook entries, research results, journals, goals).
+- **Known Facts:** inspect extracted facts about you, including first-seen and last-seen dates, reference counts, and whether a fact is active or superseded, or delete unwanted facts.
+- **Search:** run a **test semantic search** (with optional third-person conversion) to see exactly what a given sentence would recall from the vault.
 
 Because everything is stored in the same `MemoryUnit` format (see [The Memory System](memory-system.md)), one browser covers the whole vault.
 
@@ -16,26 +16,29 @@ Because everything is stored in the same `MemoryUnit` format (see [The Memory Sy
 
 Browse and manage sessions:
 
-- switch back to any previous session
-- insert or delete individual sessions
-- **regenerate summaries** for a session
-- **re-embed** everything (useful after changing settings or repairing data)
+- switch back to any previous session (or move a session to the top)
+- edit session titles, summaries, roleplay flags, and keyword triggers
+- **regenerate summaries** for a session or run a mood check
+- **re-embed** a session or everything at once (useful after changing settings or repairing data)
 - **rebuild long-term period summaries** (weeks, months, quarters)
 
 ## Prompt and log inspection
 
 - **Full prompt viewer:** see the exact, complete prompt sent to the model on the last turn, with every layer described in [Prompt Assembly](prompt-assembly.md) visible.
+- **Live tool activity:** tool calls and results appear directly in the chat log as collapsible cards while they run, so you can see what tools were called and what they returned.
 - **System log:** a live, color-coded log of what the app and library are doing, including memory operations and background tasks.
-- **Status bar:** shows how full the context window is at all times.
+- **Status bar:** shows context window usage at all times (using exact token counts on llama.cpp).
 
 ## Slash commands
 
-Useful commands include:
+Type `/help` in chat to list every available command. Common built-in commands include:
 
-- `/recall` — check what the memory system would recall for a query
-- `/sys` — inject a system note into the conversation
-- `/skill` — skill management
+- `/help` — list all registered slash commands
+- `/recall [memory title]` — find memories matching a title and insert them into the conversation as a system message
+- `/sys [message]` — inject a system note into the conversation
+- `/charlist` — list available characters and their mini bios
+- `/skill [list | show <name> | load <name> | create [focus] | edit [name]]` — browse, load, draft, or edit skills from chat
 
 ## Tool confirmation
 
-Every tool that can affect your system asks before acting. The confirmation dialog shows the tool name and its exact arguments, and you can require confirmation for all tool calls if you prefer. See [Tools, Skills and Agents](tools-and-skills.md).
+Every tool that can affect your system asks before acting. The confirmation dialog shows the tool name and its exact arguments, lets you **Allow** or **Deny** — with an optional custom **denial reason** sent back to the model when denied — and you can require confirmation for all tool calls if you prefer. See [Tools, Skills and Agents](tools-and-skills.md).

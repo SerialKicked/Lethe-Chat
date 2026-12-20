@@ -5,12 +5,13 @@ The persona focus does not come at the expense of capability. When the model and
 ## Native function calling
 
 - Uses the backend's **native tool calling** (llama.cpp in chat mode, or any OpenAI-compatible server), not a fragile text-based imitation.
+- **Live tool activity:** tool calls and results appear in real time in the chat log as collapsible cards (with execution timing) while the model works, so you can follow multi-step chains as they happen.
 - **Parallel tool calls:** the model can request several tools in a single turn when the backend and model support it.
-- **Multi-step tool loops:** the model can call tools, read the results and call more, up to a configurable limit (10 rounds by default). It is then asked to give its final answer.
-- **Robust handling:** a tool call cut off mid-generation is retried instead of being executed half-written, and old tool chains are pruned from context automatically.
+- **Multi-step tool loops:** the model can call tools, read the results, and call more, up to a configurable limit (10 rounds by default). It is then asked to give its final answer.
+- **Robust handling:** a tool call cut off mid-generation is retried instead of being executed half-written, malformed tool chains are validated/repaired, and old tool chains are pruned from context automatically.
 - **Tools can return images** to vision models (for example, "look at this file").
-- **Confirmation:** tools that can affect your system require explicit approval. A dialog shows the tool name and its arguments, and you choose Allow or Deny. You can also require confirmation for every tool call.
-- **Per-character toolsets:** each character can have its own set of allowed tools, so your roleplay companion doesn't need file access and your assistant doesn't need a lock timer.
+- **Confirmation with optional denial reasons:** tools that can affect your system require explicit approval. A dialog shows the tool name and its arguments, and you choose Allow or Deny — and if you deny a call, you can type a short reason that is sent back to the model so it knows why and can adjust course. You can also require confirmation for every tool call.
+- **Per-character toolsets and per-tool configuration:** each character can have its own set of allowed tools, configurable tool libraries expose a dedicated Settings dialog (such as workspace folders for File Tools and Drawing Tools), and toolset system instructions can be customized.
 
 ## Built-in toolsets
 
@@ -25,10 +26,11 @@ The persona focus does not come at the expense of capability. When the model and
 
 Lethe Chat supports **skills** in the same `skill-name/SKILL.md` format used by Claude Code and OpenCode, so existing skills can be reused.
 
+- Skills can be toggled on or off independently of other tools and plugins.
 - Skills are found by a mix of keyword and semantic search.
 - With tool calling, the model can **search and load** skills on demand. It can also create or update them, if you allow it, with confirmation.
 - Without tool calling, matching skills can be suggested or injected into the context automatically.
-- A skill editor is included, and it can **draft a new skill from the current conversation**.
+- A skill editor is included, and it can **draft a new skill from the current conversation** (also reachable via `/skill create`).
 - Imported skills start disabled until you review them.
 
 ## Deep research
@@ -46,8 +48,8 @@ A dedicated Deep Search window runs a multi-round research process: plan, search
 Reasoning ("thinking") models are fully supported:
 
 - Their reasoning is shown in collapsible blocks in the chat log.
-- Thinking can be turned on or off per model.
-- A reasoning budget can be set.
+- Thinking can be turned on or off per model, with a configurable **reasoning budget** and **reasoning effort** (in chat completion mode).
+- **Preserve Thinking** (optional, auto-detected on llama.cpp) keeps recent assistant thinking blocks in context across turns for models designed to use them, with a configurable cap on how many recent turns to preserve.
 
 ## Backend requirements
 

@@ -21,9 +21,13 @@ Lethe Chat is ambitious, and it is fair to be clear about where the edges are.
 - **Text-to-speech is KoboldCpp-only.**
 - **Exact token counting is llama.cpp-only.** Other backends use estimates for context management.
 
+## Workflow
+
+- **Sessions are manual by design.** Rather than silently compressing one endless chat thread at 80%+ context, Lethe Chat expects you to end a sitting and start a new session from time to time. It is a small habit shift, though *FitAll* mode keeps recent context flowing smoothly across sessions; see [The Memory System](memory-system.md#how-this-compares-to-other-systems) for why this trade-off pays off.
+
 ## Setup
 
-- **Model settings are yours to choose.** The app does not download models or pick GPU layers and context size automatically. You set them once per model, and the app takes care of the rest. See [llama.cpp Management](llamacpp-management.md).
+- **Models and hardware tuning are yours to choose.** The built-in Setup Wizard and Settings can download official Windows `llama.cpp` builds for you, but the app does not download `.gguf` models or guess GPU layers and context size automatically. You set a launch profile once per model, and the app takes care of the rest. See [llama.cpp Management](llamacpp-management.md).
 
 ## Platform
 

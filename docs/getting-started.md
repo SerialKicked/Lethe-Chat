@@ -33,25 +33,28 @@ The executable is produced at `bin/Debug|Release/net10.0-windows10.0.17763.0/Let
 
 ## First launch
 
-On first start, the app creates `settings.json` in its working directory and loads the bundled content from `data/` (characters, instruction formats, sampler presets, worlds, system prompts, and more).
+On first start, Lethe Chat creates `settings.json` in its working directory, loads the bundled content from `data/` (characters, instruction formats, sampler presets, worlds, system prompts, and more), and opens the **Setup Wizard**.
 
-A sensible first-run order:
+The wizard walks you through getting up and running in a few steps (and can be re-opened anytime from Settings):
 
-1. **Pick a backend** in the settings and point the app at it.
-2. **Load a model** (or let the app launch llama-server for you; see [llama.cpp Management](llamacpp-management.md)).
-3. **Pick or create a character.** The bundled characters are usable starting points; the character editor is documented in [Characters and Roleplay](characters-and-roleplay.md). For a guided walkthrough, see [Tutorial: Your First Companion Character](tutorial-first-character.md).
-4. **Chat.** Sessions, summaries and memories build up automatically as you go. Nothing needs to be configured for the memory system to start working.
+1. **Choose a setup mode:**
+   - **Managed llama.cpp (recommended):** Lethe Chat detects your GPU, can automatically download and install the latest official Windows `llama.cpp` release for you (or point to an existing `llama-server.exe` / `ik_llama.cpp` binary), and lets you add your `.gguf` model folders.
+   - **External backend:** Configure KoboldCpp, an OpenAI-compatible server (LM Studio, Text Generation WebUI, etc.), or the internal backend, with a built-in connection test.
+2. **Set up your profile and theme:** Give yourself a user name and short bio (so characters know who you are from turn one) and pick Dark or Light mode.
+3. **Launch a model and chat:** Open the Model Launcher (in managed mode) to pick a `.gguf` model and connect, or head straight to the main window.
+
+Once connected, pick one of the bundled characters — or follow [Tutorial: Your First Companion Character](tutorial-first-character.md) to build your own — and start talking. Sessions, summaries, and memories work out of the box with no extra setup.
 
 ## Choosing a backend
 
 | Backend | Mode | Notes |
 |---------|------|-------|
-| **llama.cpp** (recommended) | Chat/Text | Strongest feature set: exact token counts, native tool calling, vision, advanced samplers, grammars. The app can manage `llama-server.exe` for you; see [llama.cpp Management](llamacpp-management.md). ik_llama.cpp is also supported. |
+| **llama.cpp** (recommended) | Chat/Text | Strongest feature set: exact token counts, native tool calling, vision, advanced samplers, grammars, and automatic reasoning detection. Lethe Chat can download and manage `llama-server.exe` for you; see [llama.cpp Management](llamacpp-management.md). `ik_llama.cpp` is also supported. |
 | **KoboldCpp** | Text | The only backend with text-to-speech support. No tool calling. |
 | **OpenAI-compatible** | Chat | LM Studio, Text Generation WebUI, and similar servers. Token counts are estimated rather than exact. |
 | **Internal** | Text | Runs a GGUF model directly inside the app via LLamaSharp, no separate server. Some features are unavailable. |
 
-Whichever backend you choose, it must run locally or on your LAN. Lethe Chat does not target cloud APIs.
+Whichever backend you choose, it is expected to run locally or on your LAN. Lethe Chat does not target cloud APIs.
 
 ## Model recommendations
 
