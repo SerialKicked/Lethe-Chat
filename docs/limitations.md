@@ -4,8 +4,8 @@ Lethe Chat is ambitious, and it is fair to be clear about where the edges are.
 
 ## Model and context requirements
 
-- **Model quality matters a lot.** The memory system relies on the model for summaries, fact extraction and following instructions. Small models (8B parameters or less) or weak instruction followers will produce noticeably worse memories.
-- **Context size matters.** At least 10K tokens of context is needed for the memory tiers to work, and 16K or more is strongly recommended.
+- **Model generation and size matter a lot.** The memory system relies on the model for structured summaries, fact extraction, long-context recall, and tool calling. Pre-mid-2025 models (like Llama 2 or older fine-tunes) and tiny "nano" models (1B–4B) will produce noticeably poor results. Aim for modern mid-to-large models (e.g., Gemma 4 31B or Qwen 3+); see [Models, Context & Token Budgets](models-and-context.md).
+- **Memory and tools eat real context.** With default budgets, the system prompt and memory tiers already consume **6K+ tokens** before live chat even starts, and enabling tool calling adds several thousand more. **16K** is the realistic floor for solo chat without tools, and **24K–32K+** is strongly recommended with tools, reasoning, or group chats (below 12K requires trimming the memory budgets in Settings).
 
 ## Performance
 

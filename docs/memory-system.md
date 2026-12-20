@@ -255,8 +255,10 @@ Combined with the Memory Tools toolset (see [Tools, Skills and Agents](tools-and
 
 ## Token budgets
 
-Every tier has its own **token budget**, configurable in the settings. This is the guarantee that a long history never pushes the conversation itself out of context: each layer can only spend what it was given, and the final trim only ever touches the chat log. You can rebalance the tiers to taste — more room for recent sessions, or more room for long-term facts.
+Every tier has its own **token budget**, configurable in the settings (`2,048` for recent sessions, `2,048` for period summaries, and `512` for known facts by default). This is the guarantee that a long history never pushes the conversation itself out of context: each layer can only spend what it was given, and the final trim only ever touches the chat log. You can rebalance the tiers to taste — more room for recent sessions, or more room for long-term facts.
+
+Note that those defaults add up to **6K+ tokens** before live chat or tools even begin. For a full breakdown of context costs, recommended context sizes, and VRAM/model guidance, see [Models, Context & Token Budgets](models-and-context.md).
 
 ## What this costs
 
-Archiving a session triggers several LLM passes (summary, fact extraction, and occasionally a period summary). This takes from seconds to minutes depending on your hardware, and the first period-summary pass on a long existing history can take a while. The quality of these passes also depends on the model — small or weak instruction-following models produce noticeably worse memories. See [Limitations](limitations.md).
+Archiving a session triggers several LLM passes (summary, fact extraction, and occasionally a period summary). This takes from seconds to minutes depending on your hardware, and the first period-summary pass on a long existing history can take a while. The quality of these passes also depends heavily on the model — modern mid-to-large instruction followers produce far better memories than older or tiny models. See [Models, Context & Token Budgets](models-and-context.md) and [Limitations](limitations.md).

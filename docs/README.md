@@ -10,6 +10,7 @@ All LLM-side heavy lifting is done by the [LetheAISharp](https://github.com/Seri
 |----------|----------|
 | [Overview](overview.md) | What Lethe Chat is, its design philosophy, and what makes it different |
 | [Getting Started](getting-started.md) | Requirements, installation, first-run setup wizard, choosing a backend |
+| [Models, Context & Token Budgets](models-and-context.md) | Real token costs (6K+ baseline before tools), context sizing, recommended modern models, and VRAM tuning |
 | [Tutorial: Your First Companion Character](tutorial-first-character.md) | Step-by-step walkthrough: create a character with memory, tools, and background tasks |
 | [The Memory System](memory-system.md) | Beginner overview, comparison to other systems, the five memory tiers, topical recall, and life cycle |
 | [The Background Agent](background-agent.md) | How the persona lives while you are away: research, journals, goals, welcome-back |

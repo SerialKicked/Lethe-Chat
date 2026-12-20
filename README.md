@@ -175,18 +175,19 @@ A memory system you can't inspect is a black box. Lethe Chat opens it up:
 
 ## 🔎 Requirements and honest limits
 
-- Windows 10+, a local or LAN backend, and a model with **at least 10K context** (16K+ strongly recommended)
-- The memory system leans on the model: small (≤8B) or weak instruction-following models produce noticeably worse memories
+- Windows 10+, a local or LAN backend, and enough context for the memory system (**6K+ tokens** used at baseline before live chat or tools): plan for **16K** for solo chat, or **24K–32K+** with tools, reasoning, or group chats
+- The memory system leans heavily on the model: skip pre-mid-2025 or tiny "nano" models — modern models like **Gemma 4 31B** or **Qwen 3+** are the kind of baseline you want
 - Tool calling needs a chat-mode backend; TTS is KoboldCpp-only; embeddings are English-oriented
 
-[**Full limitations list →**](docs/limitations.md) — and a list of recommended models lives in the author's [Hugging Face collections](https://huggingface.co/SerialKicked/collections).
+[**Models, context & token budgets →**](docs/models-and-context.md) · [**Full limitations list →**](docs/limitations.md) · [**Recommended models (Hugging Face collections) →**](https://huggingface.co/SerialKicked/collections)
 
 ## 📖 Documentation
 
 The full documentation lives in [`docs/`](docs/README.md):
 
-**Memory** — [The Memory System](docs/memory-system.md) (five tiers, topical recall, life cycle — the flagship doc) · [Prompt Assembly](docs/prompt-assembly.md)
-**The Persona** — [Background Agent](docs/background-agent.md) · [Characters & Roleplay](docs/characters-and-roleplay.md)
+**Start Here** — [Getting Started](docs/getting-started.md) · [Models, Context & Token Budgets](docs/models-and-context.md) · [First Companion Tutorial](docs/tutorial-first-character.md)
+**Memory** — [The Memory System](docs/memory-system.md) (overview, comparison, five tiers, topical recall, life cycle) · [Prompt Assembly](docs/prompt-assembly.md)
+**The Persona** — [Background Agent](docs/background-agent.md) · [Characters & Roleplay](docs/characters-and-roleplay.md) · [Group Chats](docs/group-chats.md)
 **The Harness** — [Tools, Skills & Agents](docs/tools-and-skills.md) · [llama.cpp Management](docs/llamacpp-management.md)
 **The Fine Print** — [Privacy & Encryption](docs/privacy-and-encryption.md) · [Transparency & Control](docs/transparency-and-control.md) · [Limitations](docs/limitations.md)
 

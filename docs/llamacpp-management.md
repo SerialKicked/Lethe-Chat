@@ -19,7 +19,7 @@ You do not even have to fetch `llama.cpp` by hand:
 Add one or more folders, and Lethe Chat scans them for `.gguf` models and builds a model library. Each model keeps **its own launch profile**:
 
 - context size, GPU layers, threads, port, and KV cache GPU offload
-- KV cache quantization, flash attention, checkpoints, and mlock / mmap
+- KV cache quantization (`Q8_0` / `Q5_0` / `Q4_0`), flash attention, checkpoints, and mlock / mmap — see [Models, Context & Token Budgets](models-and-context.md) for sizing context and fitting 24K–32K+ into VRAM
 - reasoning on/off and reasoning budget
 - the matching instruct template and **default sampler preset** (applied automatically when the model loads)
 - any extra command-line arguments for advanced use

@@ -17,7 +17,7 @@ If you already know all this, skip straight to [Requirements](#requirements).
 
 - **Windows 10 or later.** Lethe Chat is a Windows desktop application (WinForms + WPF hybrid, .NET 10).
 - **A backend to run models.** The easiest path is **Managed llama.cpp**, which the Setup Wizard downloads for you automatically. See [Choosing a backend](#choosing-a-backend) below.
-- **A model with enough context.** At least 10K tokens of context is needed for the memory tiers to work; **16K or more** is strongly recommended. See [Model recommendations](#model-recommendations) and [Limitations](limitations.md).
+- **A model with enough context.** Default memory tiers alone use **6K+ tokens** before live chat or tools: aim for **16K context** for solo chat without tools, and **24K–32K+** if you enable tool calling, reasoning, or group chats. See [Models, Context & Token Budgets](models-and-context.md).
 
 ## Installation
 
@@ -92,14 +92,14 @@ Whichever backend you choose, it is expected to run locally or on your LAN. Leth
 
 ## Model recommendations
 
-The memory system leans on the model for summaries, fact extraction, and instruction following. As a rule of thumb:
+The memory system leans hard on the model for summaries, fact extraction, long-context recall, and tool calling. In short:
 
-- **Size:** Models above roughly **8B parameters** with decent instruction following work well; larger models (12B–32B+) produce noticeably sharper summaries and better personality.
-- **Context:** Configure at least **16K context** if your VRAM allows (10K is the practical floor).
-- **Format:** Look for `.gguf` quantizations (commonly `Q4_K_M`, `Q5_K_M`, or `Q6_K` depending on your VRAM).
-- **Where to find tested picks:** A curated list of recommended models is maintained in the author's [Hugging Face collections](https://huggingface.co/SerialKicked/collections).
+- **Pick a modern model (mid-2025 or newer):** Skip old models (Llama 2, early fine-tunes) and tiny "nano" models (1B–4B). Look for strong modern 12B–32B+ models (or comparable MoEs) — for example, **Gemma 4 31B** (or derivatives) or the **Qwen 3 / 3.5+** family.
+- **Give it real context:** Plan for **16K** for solo chat without tools, and **24K–32K+** once you enable tool calling, reasoning, or group chats (the default memory system alone already uses ~6K+ tokens before chat starts).
+- **Quantization:** Look for `.gguf` files around `Q4_K_M`–`Q6_K`.
+- **Curated picks:** A maintained list of recommended models lives in the author's [Hugging Face collections](https://huggingface.co/SerialKicked/collections) (linking to original model authors — click **Quantizations** on any model page or search the model name + `GGUF` to grab a `.gguf` file).
 
-Very small models or weak instruction followers will produce noticeably worse memories. See [Limitations](limitations.md).
+For the full token-budget breakdown, VRAM/KV-cache tips, and tuning advice, see [Models, Context & Token Budgets](models-and-context.md).
 
 ## Where your data lives
 

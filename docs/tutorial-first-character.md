@@ -14,7 +14,7 @@ A character with:
 
 ## Before you start
 
-You need a running model. If you haven't done that yet, follow [Getting Started](getting-started.md) or, for the smoothest experience, [llama.cpp Management](llamacpp-management.md). Any model with 10K+ context will do; 16K+ is recommended.
+You need a running model. If you haven't done that yet, follow [Getting Started](getting-started.md) or, for the smoothest experience, [llama.cpp Management](llamacpp-management.md). Plan for **16K context** for chat alone, or **24K–32K+** since this tutorial turns on web search and memory tools; see [Models, Context & Token Budgets](models-and-context.md).
 
 ## Step 1: Set up your user persona
 
