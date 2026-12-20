@@ -2064,9 +2064,12 @@ namespace LetheChat
             LLMEngine.InvalidatePromptCache();
             UpdateUIState();
 
-            if (res == DialogResult.OK && wizard.OpenModelLauncherOnClose)
+            if (res == DialogResult.OK)
             {
-                OpenModelLauncher();
+                if (wizard.OpenModelLauncherOnClose)
+                    OpenModelLauncher();
+                else if (wizard.OpenSettingsOnClose)
+                    btMainSettings_Click(this, EventArgs.Empty);
             }
         }
 

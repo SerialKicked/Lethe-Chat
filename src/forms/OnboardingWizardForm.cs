@@ -133,17 +133,27 @@ namespace LetheChat.Forms
         private Label _lblTourHeading = null!;
         private readonly List<Panel> _tourCards = [];
 
+        public const string DocsUrl = "https://github.com/SerialKicked/Lethe-Chat/tree/master/docs";
+
         // Step 5: Finish
         private Panel _pageFinish = null!;
         private Panel _cardSummary = null!;
         private Panel _cardNextStep = null!;
         private Label _lblNextStepBody = null!;
+        private Button _btFinishOpenSettings = null!;
+        private Button _btOpenDocs = null!;
+        private LinkLabel _lnkSidebarDocs = null!;
         private readonly List<(string Label, string Detail, bool IsReady)> _summaryItems = [];
 
         /// <summary>
-        /// True when the user clicked "Finish & Open Model Launcher".
+        /// True when the user clicked "Finish &amp; Open Model Launcher".
         /// </summary>
         public bool OpenModelLauncherOnClose { get; private set; }
+
+        /// <summary>
+        /// True when the user clicked "Finish &amp; Open Full Settings".
+        /// </summary>
+        public bool OpenSettingsOnClose { get; private set; }
 
         public OnboardingWizardForm(bool isFirstRun)
         {
@@ -254,6 +264,18 @@ namespace LetheChat.Forms
                 Width = 224,
                 Tag = "no-theme"
             };
+
+            _lnkSidebarDocs = new LinkLabel
+            {
+                Text = "Online Documentation",
+                AutoSize = true,
+                Font = new Font("Segoe UI Semibold", 8.5F),
+                Location = new Point(18, 444),
+                Tag = "no-theme"
+            };
+            _lnkSidebarDocs.LinkClicked += (_, _) => OpenUrl(DocsUrl);
+            _sidebar.Controls.Add(_lnkSidebarDocs);
+            _sidebar.Resize += (_, _) => _lnkSidebarDocs.Location = new Point(18, _sidebar.Height - 98);
 
             _footer = new Panel
             {
@@ -524,6 +546,7 @@ namespace LetheChat.Forms
 
             StyleLink(_lnkReleases, p);
             StyleLink(_lnkHuggingFace, p);
+            StyleLink(_lnkSidebarDocs, p);
 
             if (_btDownloadLlama != null) StyleDownloadButton();
             if (_btCancelDownload != null) StyleSecondaryButton(_btCancelDownload, p);
@@ -535,6 +558,8 @@ namespace LetheChat.Forms
             if (_btAddFolder != null) StylePrimaryButton(_btAddFolder, p.Success);
             if (_btCreateDefaultFolder != null) StyleSecondaryButton(_btCreateDefaultFolder, p);
             if (_btRemoveFolder != null) StyleSecondaryButton(_btRemoveFolder, p);
+            if (_btFinishOpenSettings != null) StylePrimaryButton(_btFinishOpenSettings, p.Accent);
+            if (_btOpenDocs != null) StyleSecondaryButton(_btOpenDocs, p);
 
             if (_edInstallDir != null) StyleInput(_edInstallDir, p);
             if (_edManualLlamaPath != null) StyleInput(_edManualLlamaPath, p);
@@ -1421,10 +1446,10 @@ namespace LetheChat.Forms
         {
             _pageFinish = new Panel { Tag = "no-theme" };
 
-            _cardSummary = CreateCardPanel(new Rectangle(0, 0, 600, 260));
+            _cardSummary = CreateCardPanel(new Rectangle(0, 0, 600, 248));
             _cardSummary.Paint += CardSummary_Paint;
 
-            _cardNextStep = CreateCardPanel(new Rectangle(0, 276, 600, 126));
+            _cardNextStep = CreateCardPanel(new Rectangle(0, 262, 600, 184));
 
             var lblNextTitle = new Label
             {
@@ -1437,13 +1462,48 @@ namespace LetheChat.Forms
 
             _lblNextStepBody = new Label
             {
-                Location = new Point(18, 42),
-                Size = new Size(564, 70),
+                Location = new Point(18, 40),
+                Size = new Size(564, 54),
                 Font = new Font("Segoe UI", 9.25F),
                 Tag = "no-theme-primary"
             };
 
-            _cardNextStep.Controls.AddRange([lblNextTitle, _lblNextStepBody]);
+            _btFinishOpenSettings = new Button
+            {
+                Text = "Finish && Open Full Settings",
+                Location = new Point(18, 102),
+                Size = new Size(204, 32),
+                FlatStyle = FlatStyle.Flat,
+                Font = new Font("Segoe UI Semibold", 9F),
+                Tag = "no-theme"
+            };
+            _btFinishOpenSettings.Click += (_, _) =>
+            {
+                if (!_isDownloading)
+                    CompleteWizard(openModelLauncher: false, openSettings: true);
+            };
+
+            _btOpenDocs = new Button
+            {
+                Text = "Open Documentation",
+                Location = new Point(234, 102),
+                Size = new Size(168, 32),
+                FlatStyle = FlatStyle.Flat,
+                Font = new Font("Segoe UI Semibold", 9F),
+                Tag = "no-theme"
+            };
+            _btOpenDocs.Click += (_, _) => OpenUrl(DocsUrl);
+
+            var lblDocsHint = new Label
+            {
+                Text = "Guides for Memory, Characters, Tools & llama.cpp: github.com/SerialKicked/Lethe-Chat/tree/master/docs",
+                Location = new Point(18, 146),
+                Size = new Size(564, 22),
+                Font = new Font("Segoe UI", 8.25F),
+                Tag = "no-theme-muted"
+            };
+
+            _cardNextStep.Controls.AddRange([lblNextTitle, _lblNextStepBody, _btFinishOpenSettings, _btOpenDocs, lblDocsHint]);
             _pageFinish.Controls.AddRange([_cardSummary, _cardNextStep]);
         }
 
@@ -2028,7 +2088,7 @@ namespace LetheChat.Forms
 
         #region Persist & Close
 
-        private void CompleteWizard(bool openModelLauncher)
+        private void CompleteWizard(bool openModelLauncher, bool openSettings = false)
         {
             try
             {
@@ -2082,6 +2142,7 @@ namespace LetheChat.Forms
                 File.WriteAllText("settings.json", JsonConvert.SerializeObject(Program.Settings, Formatting.Indented));
 
                 OpenModelLauncherOnClose = openModelLauncher && _useManagedLlama && IsLlamaPathValid();
+                OpenSettingsOnClose = openSettings;
                 DialogResult = DialogResult.OK;
                 Close();
             }
