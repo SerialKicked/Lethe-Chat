@@ -123,6 +123,17 @@ namespace LetheChat
                 await webUI.InitializeWebViewAsync();
                 cb_bot_SelectedIndexChanged(cb_bot, new EventArgs());
                 await webUI.LoadHistoryToUI();
+                if (!Program.Settings.OnboardingCompleted)
+                {
+                    // Post to the WinForms message loop so EnsureCoreWebView2Async's COM callback
+                    // unwinds completely before ShowDialog() enters a modal loop (blocking a WebView2
+                    // callback triggers EmbeddedBrowserWebView.dll's 30s 0x80000003 fail-fast).
+                    BeginInvoke(new Action(() =>
+                    {
+                        if (!IsDisposed && !Program.Settings.OnboardingCompleted)
+                            RunOnboardingWizard(isFirstRun: true);
+                    }));
+                }
             };
 
             ed_input.SpellCheckLanguage = "en-US";
@@ -427,7 +438,7 @@ namespace LetheChat
             bt_scenario.ForeColor = string.IsNullOrWhiteSpace(LLMEngine.Settings.ScenarioOverride) ? Color.Black : Color.DarkGreen;
             if (LLMEngine.Status == SystemStatus.Ready)
             {
-                bt_llama.Enabled = Program.LlamaCppProcess.IsManaged;
+                bt_llama.Enabled = Program.Settings.ManagedLlama;
                 bt_delete.Enabled = true;
                 bt_refresh.Enabled = true;
                 bt_send.Enabled = true;
@@ -466,7 +477,7 @@ namespace LetheChat
             }
             else if (LLMEngine.Status == SystemStatus.NotInit)
             {
-                bt_llama.Enabled = Program.LlamaCppProcess.IsManaged;
+                bt_llama.Enabled = Program.Settings.ManagedLlama;
                 bt_delete.Enabled = false;
                 bt_refresh.Enabled = false;
                 bt_send.Enabled = false;
@@ -2038,11 +2049,51 @@ namespace LetheChat
             LLMEngine.InvalidatePromptCache();
         }
 
-        private void bt_llama_Click(object sender, EventArgs e)
+        public void RunOnboardingWizard(bool isFirstRun)
+        {
+            using var wizard = new OnboardingWizardForm(isFirstRun);
+            var res = wizard.ShowDialog(this);
+
+            if (Program.Settings.Skin == "Light")
+                ThemeManager.ApplyLight();
+            else
+                ThemeManager.ApplyDark();
+            ThemeManager.ReapplyTheme(this);
+            _ = webUI.ApplyTheme();
+
+            LLMEngine.InvalidatePromptCache();
+            UpdateUIState();
+
+            if (res == DialogResult.OK && wizard.OpenModelLauncherOnClose)
+            {
+                OpenModelLauncher();
+            }
+        }
+
+        public void OpenModelLauncher()
         {
             using var modelForm = new ModelForm();
             ThemeManager.ApplyToForm(modelForm);
             modelForm.ShowDialog(this);
+        }
+
+        private void bt_llama_Click(object sender, EventArgs e)
+        {
+            if (!Program.LlamaCppProcess.IsManaged)
+            {
+                var choice = MessageBox.Show(
+                    this,
+                    "llama-server.exe is not configured yet (or the saved path could not be found).\n\nWould you like to open the Setup Wizard to download or locate llama.cpp?",
+                    "llama.cpp Setup Required",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Information);
+
+                if (choice == DialogResult.Yes)
+                    RunOnboardingWizard(isFirstRun: false);
+                return;
+            }
+
+            OpenModelLauncher();
         }
 
         private void cbMemStyle_SelectedIndexChanged(object sender, EventArgs e)

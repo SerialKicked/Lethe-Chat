@@ -130,16 +130,117 @@ namespace LetheChat.Forms
 
             HelptoolTip.ToolTipIcon = ToolTipIcon.Info;
             HelptoolTip.ToolTipTitle = "Settings";
+            if (_btDownloadLlama != null)
+                HelptoolTip.SetToolTip(_btDownloadLlama, "Download or update the latest official Windows llama.cpp binaries directly from GitHub.");
+            if (_btRunSetupWizard != null)
+                HelptoolTip.SetToolTip(_btRunSetupWizard, "Re-run the guided first-start setup wizard to configure llama.cpp, model folders, backend mode, or your user profile.");
         }
+
+        private Button? _btDownloadLlama;
+        private Button? _btRunSetupWizard;
 
         public SettingsForm()
         {
             InitializeComponent();
+            AddOnboardingAndDownloadControls();
             KeyPreview = true;
             MainTab.ShowTabs = false;
             ThemeManager.ApplyToForm(this);
             LoadToolTips();
             LoadSettings();
+        }
+
+        private void AddOnboardingAndDownloadControls()
+        {
+            // Place a "Download / Update..." button beside "Select Models' Folders" in Managed Llama.cpp.
+            btModelFolders.Size = new Size(184, 27);
+            btModelFolders.Text = "Model Folders...";
+
+            _btDownloadLlama = new Button
+            {
+                Name = "btDownloadLlama",
+                Text = "Download / Update...",
+                Location = new Point(207, 148),
+                Size = new Size(185, 27),
+                BackColor = Color.FromArgb(46, 125, 50),
+                ForeColor = Color.White,
+                FlatStyle = FlatStyle.Flat,
+                Font = new Font("Segoe UI", 9F, FontStyle.Bold),
+                Tag = "no-theme",
+                UseVisualStyleBackColor = false
+            };
+            _btDownloadLlama.FlatAppearance.BorderColor = Color.Black;
+            _btDownloadLlama.Click += btDownloadLlama_Click;
+            collapsibleGroupBox3.Controls.Add(_btDownloadLlama);
+
+            // Add "Setup & Onboarding" box below "Import Files" on the Application tab.
+            var setupBox = new CollapsibleGroupBox
+            {
+                Name = "collapsibleGroupBoxSetup",
+                Text = "Setup & Onboarding",
+                CanCollapse = false,
+                Font = new Font("Segoe UI", 9F, FontStyle.Bold),
+                Location = new Point(545, 148),
+                Padding = new Padding(12, 32, 12, 10),
+                Size = new Size(241, 88)
+            };
+
+            _btRunSetupWizard = new Button
+            {
+                Name = "btRunSetupWizard",
+                Text = "Run Setup Wizard...",
+                Location = new Point(15, 42),
+                Size = new Size(209, 28),
+                BackColor = Color.PaleGoldenrod,
+                ForeColor = Color.Black,
+                FlatStyle = FlatStyle.Flat,
+                Font = new Font("Segoe UI", 9F, FontStyle.Bold),
+                Tag = "no-theme",
+                UseVisualStyleBackColor = false
+            };
+            _btRunSetupWizard.FlatAppearance.BorderColor = Color.Black;
+            _btRunSetupWizard.Click += btRunSetupWizard_Click;
+
+            setupBox.Controls.Add(_btRunSetupWizard);
+            tabApp.Controls.Add(setupBox);
+        }
+
+        private void btDownloadLlama_Click(object? sender, EventArgs e)
+        {
+            using var dlg = new LlamaCppDownloadDialog(edLlamaPath.Text);
+            if (dlg.ShowDialog(this) != DialogResult.OK || string.IsNullOrWhiteSpace(dlg.InstalledServerPath))
+                return;
+
+            edLlamaPath.Text = dlg.InstalledServerPath;
+            ckManagedLlama.Checked = true;
+            ckUseIkLlama.Checked = false;
+            SaveSettings();
+        }
+
+        private void btRunSetupWizard_Click(object? sender, EventArgs e)
+        {
+            SaveSettings();
+            using var wizard = new OnboardingWizardForm(isFirstRun: false);
+            var res = wizard.ShowDialog(this);
+
+            if (Program.Settings.Skin == "Light")
+                ThemeManager.ApplyLight();
+            else
+                ThemeManager.ApplyDark();
+            ThemeManager.ReapplyTheme(this);
+            if (Program.BigForm != null)
+                ThemeManager.ReapplyTheme(Program.BigForm);
+
+            if (res == DialogResult.OK)
+            {
+                LoadSettings();
+                if (wizard.OpenModelLauncherOnClose)
+                {
+                    DialogResult = DialogResult.OK;
+                    Close();
+                    Program.BigForm?.OpenModelLauncher();
+                }
+            }
         }
 
         private void LoadSettings()

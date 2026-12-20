@@ -54,8 +54,13 @@ namespace LetheChat.Files
         [Description("In group chat, determines the maximum numbers of turn the characters can chat before the user takes their turn.")]
         public int GroupChatAutoResponseLimit { get; set; } = 2;
 
+        /// <summary>
+        /// Tracks whether the user has completed (or dismissed) the initial onboarding setup wizard.
+        /// </summary>
+        public bool OnboardingCompleted { get; set; } = false;
+
         [Description("If checked and the path to llama-server.exe is correct, it allows the app to manage llama.cpp (or ik_llama) by itself.")]
-        public bool ManagedLlama { get; set; } = false;
+        public bool ManagedLlama { get; set; } = true;
 
         /// <summary>
         /// Full path (including filename) to the llama.cpp server executable. This is used to launch the server when using the Llama.cpp plugin.

@@ -83,8 +83,8 @@ namespace LetheChat
 
             await KillAsync();
 
-            var exe = Program.Settings.PathToLlamaCppServer;
-            var modelDir = Path.GetDirectoryName(model.ModelFile) ?? string.Empty;
+            var exe = Path.GetFullPath(Program.Settings.PathToLlamaCppServer);
+            var exeDir = Path.GetDirectoryName(exe) ?? string.Empty;
             var args = model.GetLlamaCppArguments();
 
             if (string.IsNullOrEmpty(args))
@@ -93,6 +93,7 @@ namespace LetheChat
             var psi = new ProcessStartInfo
             {
                 FileName = exe,
+                WorkingDirectory = exeDir,
                 Arguments = args,
                 UseShellExecute = false,
                 RedirectStandardOutput = true,

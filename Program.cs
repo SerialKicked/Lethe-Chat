@@ -22,13 +22,26 @@ namespace LetheChat
         static void Main()
         {
 
-            if (!File.Exists("settings.json"))
+            bool settingsExisted = File.Exists("settings.json");
+            if (!settingsExisted)
             {
                 Settings = new LetheChatSettings();
                 File.WriteAllText("settings.json", JsonConvert.SerializeObject(Settings, Formatting.Indented));
             }
             var str = File.ReadAllText("settings.json");
             Settings = JsonConvert.DeserializeObject<LetheChatSettings>(str)!;
+
+            // Existing installs from before onboarding was introduced already have a configured backend;
+            // auto-mark onboarding complete so returning users aren't interrupted on upgrade.
+            if (settingsExisted && !Settings.OnboardingCompleted &&
+                (!string.IsNullOrWhiteSpace(Settings.PathToLlamaCppServer) ||
+                 Settings.ModelDirectories.Count > 0 ||
+                 !Settings.ManagedLlama))
+            {
+                Settings.OnboardingCompleted = true;
+                File.WriteAllText("settings.json", JsonConvert.SerializeObject(Settings, Formatting.Indented));
+            }
+
             LLMEngine.Settings = Settings;
 
             if (File.Exists("data/banlist.json"))
