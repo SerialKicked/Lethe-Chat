@@ -24,14 +24,14 @@ Before getting into the technical details, it helps to understand the three buil
 
 ### Sessions: chapters instead of one endless chat
 
-In Lethe Chat, conversations are split into **sessions** — roughly one sitting, one day, or one distinct topic. When you are done with a sitting, you end the session and start a new one.
+In Lethe Chat, conversations are split into **sessions** — roughly one sitting, one day, or one distinct topic. When you are done with a sitting, you click the green **`Start New Session`** button in the sidebar. (Closing the app simply saves where you left off so you can resume the same session later; archiving happens when you click **`Start New Session`**.)
 
 Ending a session does two things:
 
 1. It archives that conversation and asks the LLM to distill it into clean, structured memory (a summary, key topics, and facts learned about you).
 2. It starts a fresh sitting — **without** giving the character amnesia. In the default *FitAll* mode, the app still keeps as much of your previous session(s) verbatim in the live context as will fit, so the conversation picks up smoothly right where you left off.
 
-You do have to make the conscious choice to start a new session from time to time rather than chatting in one infinite thread forever. As explained in [How this compares to other systems](#how-this-compares-to-other-systems) below, that small habit is what keeps the entire memory architecture sharp over months instead of degrading into mush.
+You do have to make the conscious choice to click **`Start New Session`** from time to time rather than chatting in one infinite thread forever. The status bar at the bottom of the main window helps you time it: its session progress bar measures the raw chat tokens in your current session against your model's context limit, shifting from green to orange (>80%) and red (>90%) when it is time to archive so nothing gets left out of the summary. As explained in [How this compares to other systems](#how-this-compares-to-other-systems) below, that small habit is what keeps the entire memory architecture sharp over months instead of degrading into mush.
 
 ### Multi-tier memory: an example over six months
 
@@ -208,6 +208,9 @@ Recalled memories are placed carefully so they don't break the flow:
 ### Seeing it work
 
 The **Search** tab in the Memory Browser lets you type any sentence (with optional third-person conversion) and see exactly what the semantic search would recall. In chat, the `/recall [memory title]` slash command lets you manually pull a specific memory into the conversation by title. See [Transparency and Control](transparency-and-control.md).
+
+<!-- SCREENSHOT: Memory Browser showing memories, facts, or test search results. Save as docs/screenshots/memory-browser.png -->
+<p align="center"><img src="screenshots/memory-browser.png" alt="Memory Browser" width="800"/></p>
 
 ---
 

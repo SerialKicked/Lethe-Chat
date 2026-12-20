@@ -1,6 +1,9 @@
 # llama.cpp Management
 
-llama.cpp is the recommended backend, and Lethe Chat **fully manages it** from the frontend. Once the server path and your model folders are set up, you never have to touch a command line or batch file again.
+If you are new to local AI, think of `llama.cpp` as the engine and a `.gguf` file as the model's brain. `llama.cpp` is the recommended backend, and Lethe Chat **downloads and manages it** directly from the frontend. Once you run the Setup Wizard (or point it at your server and model folders), you never have to touch a command line or batch file again.
+
+<!-- SCREENSHOT: Model Library / llama.cpp launch profile window, ideally with green mmproj/jinja indicators visible. Save as docs/screenshots/model-library.png -->
+<p align="center"><img src="screenshots/model-library.png" alt="llama.cpp Model Library" width="800"/></p>
 
 ## Setup
 

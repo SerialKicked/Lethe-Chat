@@ -29,6 +29,9 @@ Keep it honest and brief. Three to five sentences is plenty; the character will 
 
 ## Step 2: Create the character
 
+<!-- SCREENSHOT: Character Editor window. Save as docs/screenshots/character-editor.png -->
+<p align="center"><img src="screenshots/character-editor.png" alt="Character Editor" width="800"/></p>
+
 1. Open the character editor with the **Editor** button next to the character dropdown.
 2. Set a **Name**. Saving with a name that doesn't exist yet creates a new character, so pick something new — we'll use *Mira* for this tutorial.
 3. Write the **Biography / Description**. This is the core of the personality. Example:
@@ -94,7 +97,7 @@ Note: tool calling needs a chat-mode backend (llama.cpp chat mode or OpenAI-comp
 
 The interesting parts kick in over days, not minutes:
 
-- **End your first session** (start a new chat or close the app) and she'll archive it: title, summary, keywords, and the first facts about you. Watch the system log or the Memory Browser to see it happen.
+- **End your first session** by clicking the green **`Start New Session`** button in the sidebar (closing the app just saves your place — it does not archive the session). She'll archive it into a title, summary, keywords, and the first facts about you. Watch the system log or the Memory Browser to see it happen.
 - **After a few sessions**, open the Memory Browser and look at her known facts. You'll see things like "User works night shifts" appear on their own, and update when they change.
 - **Leave the app idle for a few hours** and come back. Her greeting will reflect the time away, and if her background research found something, she may bring it up when the conversation drifts near the topic.
 - **After a week**, the weekly period summary kicks in. Ask her about something from days ago that hasn't been on screen since — she should manage.

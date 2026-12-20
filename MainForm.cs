@@ -58,6 +58,7 @@ namespace LetheChat
         public static ICharacter? User => LLMEngine.User as ICharacter;
 
         public WebUI webUI = null!;
+        private SessionStatusBar _statusBar = null!;
 
         /// <summary>
         /// Intercepts app level mouse/keyboard activity to check if user active or not
@@ -113,6 +114,11 @@ namespace LetheChat
             // this prevents exceptions and stale WPF state that blank the designer surface.
             if (LicenseManager.UsageMode == LicenseUsageMode.Designtime)
                 return;
+
+            // Replace the legacy StatusStrip visually with the themed SessionStatusBar
+            statusbar.Visible = false;
+            _statusBar = new SessionStatusBar();
+            Controls.Add(_statusBar);
 
             webUI = new WebUI(this, web_chat);
 
@@ -232,6 +238,10 @@ namespace LetheChat
             HelpTool.ApplyTooltip(HelptoolTip, cb_user, "Select the user profile you want to use. User profiles are used to store information about you that the model can use to personalize its responses, such as your name, preferences, or background information." + Environment.NewLine +
                 "This is mostly useful for characters that have a more complex system prompt that takes into account the user's information, but it can be used with any character.");
             HelpTool.ApplyTooltip(HelptoolTip, cbGroupSwitch, "When talking to a character group, you can select which character in the group you want to talk next. This dropdown allows you to do that.");
+            HelpTool.ApplyTooltip(HelptoolTip, _statusBar,
+                "Session bar: shows how long the current session has been running and how many tokens the raw chat messages in this session take compared to your model's context limit." + Environment.NewLine +
+                "When it turns orange (>80%) or red (>90%), it is time to click Start New Session — otherwise older messages in the session will not fit when it is summarized." + Environment.NewLine + Environment.NewLine +
+                "Last prompt: total tokens sent on the last turn (system prompt, memories, tools, and live chat combined).");
         }
 
         private static void EnsureLLMLoggerConnected()
@@ -254,7 +264,7 @@ namespace LetheChat
             var text = entry.Message.RemoveNewLines().CleanupAndTrim();
             if (text.Length > 500)
                 text = text[..500] + "...";
-            BeginInvoke(() => statusbar.Items[1].Text = text);
+            BeginInvoke(() => _statusBar.StatusText = text);
         }
 
         /// <summary>
@@ -435,6 +445,7 @@ namespace LetheChat
         private void UpdateUIState()
         {
             _activityTimer?.Reset();
+            _statusBar.IsBusy = LLMEngine.Status == SystemStatus.Busy;
             bt_scenario.ForeColor = string.IsNullOrWhiteSpace(LLMEngine.Settings.ScenarioOverride) ? Color.Black : Color.DarkGreen;
             if (LLMEngine.Status == SystemStatus.Ready)
             {
@@ -543,13 +554,7 @@ namespace LetheChat
                 var (tokens, duration) = await Task.Run(() => LLMEngine.History.GetCurrentChatSessionInfo());
                 if (request != _sessionInfoRequest || IsDisposed)
                     return;
-                if (LLMEngine.LastGenTotalTokens > 0)
-                    statusbar.Items[0].Text = $"Session: {duration.TotalDays:F2} days ({tokens} tokens) | Total tokens: {LLMEngine.LastGenTotalTokens}";
-                else
-                    statusbar.Items[0].Text = $"Session: {duration.TotalDays:F2} days ({tokens} tokens)";
-                statusbar.Items[0].ForeColor = tokens > LLMEngine.MaxContextLength * 0.9 ? Color.Red :
-                    tokens > LLMEngine.MaxContextLength * 0.8 ? Color.Orange :
-                    Color.Green;
+                _statusBar.UpdateSession(tokens, duration, LLMEngine.MaxContextLength, LLMEngine.LastGenTotalTokens);
             }
             catch (Exception ex)
             {
@@ -687,7 +692,7 @@ namespace LetheChat
                 _currentgenerationtokencount = 0;
                 if (!_impersonatemode)
                 {
-                    InvokeUI(() => statusbar.Items[1].Text = $"Generation: {_responselength.TotalSeconds:F2}s");
+                    InvokeUI(() => _statusBar.StatusText = $"Generation: {_responselength.TotalSeconds:F2}s");
                     if (live == Guid.Empty)
                         return;
                     var stringfix = _currentgeneration.ToString().StripThinkTags();
@@ -707,7 +712,7 @@ namespace LetheChat
                 {
                     InvokeUI(() =>
                     {
-                        statusbar.Items[1].Text = $"Generation: {_responselength.TotalSeconds:F2}s";
+                        _statusBar.StatusText = $"Generation: {_responselength.TotalSeconds:F2}s";
                         ed_input.Text = _currentgenerationThink.ToString() + _currentgeneration.ToString();
                     });
                 }
@@ -756,7 +761,7 @@ namespace LetheChat
                 InvokeUI(() =>
                 {
                     ed_input.Text = (inferenceResults.ThinkingContent?.ToWinFormat() ?? string.Empty) + inferenceResults.Response.ToWinFormat();
-                    statusbar.Items[1].Text = $"Generation: {_responselength.TotalSeconds:F2}s";
+                    _statusBar.StatusText = $"Generation: {_responselength.TotalSeconds:F2}s";
                 });
                 LLMEngine.InvalidatePromptCache();
             }
@@ -817,7 +822,7 @@ namespace LetheChat
                     _forcereload = false;
                     await webUI.ReloadFullChat();
                 }
-                InvokeUI(() => statusbar.Items[1].Text = $"Generation: {_responselength.TotalSeconds:F2}s");
+                InvokeUI(() => _statusBar.StatusText = $"Generation: {_responselength.TotalSeconds:F2}s");
                 if (Program.Settings.UseTTS && !string.IsNullOrEmpty(Bot?.TTSVoice) && LLMEngine.Client?.SupportsTTS == true)
                 {
                     try
@@ -863,7 +868,7 @@ namespace LetheChat
             else if (live != Guid.Empty)
                 await webUI.RemoveMessage(live);
 
-            InvokeUI(() => statusbar.Items[1].Text = "Generation cancelled");
+            InvokeUI(() => _statusBar.StatusText = "Generation cancelled");
             LLMEngine.Logger?.LogInformation("[InferenceCompleted] Generation cancelled by the user.");
             Bot?.SaveChatHistory();
         }
@@ -885,7 +890,7 @@ namespace LetheChat
             else if (_afkmessagecount == 1)
                 message += " You've already sent a message.";
             message = LLMEngine.Bot.ReplaceMacros(message);
-            statusbar.Items[1].Text = "Analyzing...";
+            _statusBar.StatusText = "Analyzing...";
             var response = "no"; //  await LLMEngine.QuickInferenceForSystemPrompt(message, false);
             response = response.RemoveThinkingBlocks().Trim();
 
@@ -973,7 +978,7 @@ namespace LetheChat
             _activityTimer?.Reset();
             if (LLMEngine.Status == SystemStatus.Busy || _startingTurn)
                 return;
-            statusbar.Items[1].Text = "Analyzing...";
+            _statusBar.StatusText = "Analyzing...";
             _postdate = DateTime.Now;
             _impersonatemode = true;
             PrepareResponse();
@@ -981,7 +986,7 @@ namespace LetheChat
             if (!await RunTurnAsync(LLMEngine.ImpersonateUser))
             {
                 _impersonatemode = false;
-                statusbar.Items[1].Text = "The model is busy, try again once it has finished.";
+                _statusBar.StatusText = "The model is busy, try again once it has finished.";
             }
         }
 
@@ -993,14 +998,14 @@ namespace LetheChat
         private async Task CancelCurrentWork()
         {
             _cancelEpoch++;
-            statusbar.Items[1].Text = "Cancelling...";
+            _statusBar.StatusText = "Cancelling...";
             LLMEngine.Bot.AgentSystem?.CancelWork();
             if (LLMEngine.Bot is GroupChar mygroup)
                 mygroup.ClearResponseQueue();
             // Some backends need an HTTP round trip to abort, and continuations of the cancelled call may run on this thread.
             await Task.Run(() => LLMEngine.CancelGeneration());
             // A cancelled chat turn will also report through HandleCancelledGeneration; a cancelled background query will not.
-            statusbar.Items[1].Text = "Generation cancelled";
+            _statusBar.StatusText = "Generation cancelled";
         }
 
         private async void SendMessage(object sender, EventArgs e)
@@ -1022,7 +1027,7 @@ namespace LetheChat
             {
                 _impersonatemode = false;
                 _postdate = DateTime.Now;
-                statusbar.Items[1].Text = "Analyzing...";
+                _statusBar.StatusText = "Analyzing...";
 
                 if (string.IsNullOrEmpty(ed_input.Text))
                 {
@@ -1033,7 +1038,7 @@ namespace LetheChat
                     ed_input.Text = string.Empty;
                     if (!await RunTurnAsync(LLMEngine.AddBotMessage))
                     {
-                        statusbar.Items[1].Text = "The model is busy, try again once it has finished.";
+                        _statusBar.StatusText = "The model is busy, try again once it has finished.";
                         await webUI.RemoveMessage(thinking.Guid);
                     }
                     return;
@@ -1094,7 +1099,7 @@ namespace LetheChat
                     {
                         // Refused (something grabbed the engine in the meantime): nothing was sent. Give the text back
                         // and rebuild the page from the history, which does not know about this message.
-                        statusbar.Items[1].Text = "The model is busy, the message was not sent.";
+                        _statusBar.StatusText = "The model is busy, the message was not sent.";
                         ed_input.Text = msgtxt;
                         await webUI.ReloadFullChat();
                     }
@@ -1119,7 +1124,7 @@ namespace LetheChat
                 _activityTimer?.Reset();
                 _impersonatemode = false;
                 _postdate = DateTime.Now;
-                statusbar.Items[1].Text = "Analyzing...";
+                _statusBar.StatusText = "Analyzing...";
                 // The engine also drops the hidden tool chain behind the rerolled answer. With hidden messages shown
                 // that chain has its own row, which removing the last row leaves behind: rebuild once the turn ends.
                 if (Program.Settings.ShowHiddenMessages)
@@ -1130,7 +1135,7 @@ namespace LetheChat
                 if (!await RunTurnAsync(LLMEngine.RerollLastMessage))
                 {
                     // Refused: the history is untouched, so rebuilding the page brings the old message back.
-                    statusbar.Items[1].Text = "The model is busy, try again once it has finished.";
+                    _statusBar.StatusText = "The model is busy, try again once it has finished.";
                     _forcereload = false;
                     await webUI.ReloadFullChat();
                 }
@@ -1291,7 +1296,7 @@ namespace LetheChat
                     removedHidden++;
                 }
                 LLMEngine.InvalidatePromptCache();
-                statusbar.Items[1].Text = $"Removed {removedHidden} tool message{(removedHidden > 1 ? "s" : "")} left by an unfinished turn.";
+                _statusBar.StatusText = $"Removed {removedHidden} tool message{(removedHidden > 1 ? "s" : "")} left by an unfinished turn.";
                 return;
             }
 
@@ -1620,7 +1625,7 @@ namespace LetheChat
 
                     if (!await RunTurnAsync(LLMEngine.AddBotMessage))
                     {
-                        statusbar.Items[1].Text = "The model is busy, the group chain was interrupted.";
+                        _statusBar.StatusText = "The model is busy, the group chain was interrupted.";
                         await webUI.RemoveMessage(placeholder.Guid);
                     }
                 }
@@ -1935,8 +1940,8 @@ namespace LetheChat
             if (_skillDraftRunning)
                 return;
             _skillDraftRunning = true;
-            var oldStatus = statusbar.Items[1].Text;
-            statusbar.Items[1].Text = "Writing skill...";
+            var oldStatus = _statusBar.StatusText;
+            _statusBar.StatusText = "Writing skill...";
             try
             {
                 var result = await new SkillDraftAction().Execute(new SkillDraftParams { Request = request }, CancellationToken.None);
@@ -1949,7 +1954,7 @@ namespace LetheChat
             }
             finally
             {
-                statusbar.Items[1].Text = oldStatus;
+                _statusBar.StatusText = oldStatus;
                 _skillDraftRunning = false;
             }
         }

@@ -27,7 +27,7 @@ Browse and manage sessions:
 - **Full prompt viewer:** see the exact, complete prompt sent to the model on the last turn, with every layer described in [Prompt Assembly](prompt-assembly.md) visible.
 - **Live tool activity:** tool calls and results appear directly in the chat log as collapsible cards while they run, so you can see what tools were called and what they returned.
 - **System log:** a live, color-coded log of what the app and library are doing, including memory operations and background tasks.
-- **Status bar:** shows context window usage at all times (using exact token counts on llama.cpp).
+- **Status bar:** shows the current session's age and a color-coded progress bar of its raw chat tokens against your context limit (green, then orange above 80% and red above 90% as a cue to start a new session before anything gets missed during summarization), alongside the last turn's total prompt tokens (exact on llama.cpp) and live activity/generation status.
 
 ## Slash commands
 

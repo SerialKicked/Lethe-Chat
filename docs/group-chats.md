@@ -2,6 +2,9 @@
 
 Group chat puts several characters in one conversation — with you, and with each other. It is built around a simple idea: **one main chat, with guests**. You can turn it on and off at will, and the main character's story continues either way.
 
+<!-- SCREENSHOT: Group chat in action with multiple characters participating. Save as docs/screenshots/group-chat.png -->
+<p align="center"><img src="screenshots/group-chat.png" alt="Group chat in Lethe Chat" width="800"/></p>
+
 ## How it works: one main chat, guests welcome
 
 A group is not a separate entity. It is your current character's chat, with other characters invited in:

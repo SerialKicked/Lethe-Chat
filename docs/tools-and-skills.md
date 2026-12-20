@@ -13,6 +13,9 @@ The persona focus does not come at the expense of capability. When the model and
 - **Confirmation with optional denial reasons:** tools that can affect your system require explicit approval. A dialog shows the tool name and its arguments, and you choose Allow or Deny — and if you deny a call, you can type a short reason that is sent back to the model so it knows why and can adjust course. You can also require confirmation for every tool call.
 - **Per-character toolsets and per-tool configuration:** each character can have its own set of allowed tools, configurable tool libraries expose a dedicated Settings dialog (such as workspace folders for File Tools and Drawing Tools), and toolset system instructions can be customized.
 
+<!-- SCREENSHOT: Tool confirmation dialog showing tool name, arguments, and optional denial reason field. Save as docs/screenshots/tool-confirm.png -->
+<p align="center"><img src="screenshots/tool-confirm.png" alt="Tool call confirmation dialog" width="640"/></p>
+
 ## Built-in toolsets
 
 - **Web Search:** web search (DuckDuckGo, or Brave with an API key), full page extraction, current date.
@@ -36,6 +39,9 @@ Lethe Chat supports **skills** in the same `skill-name/SKILL.md` format used by 
 ## Deep research
 
 A dedicated Deep Search window runs a multi-round research process: plan, search, collect findings, synthesize, decide whether more rounds are needed, and write a final report. This is separate from the per-character background research tasks described in [The Background Agent](background-agent.md); it is an interactive, on-demand tool.
+
+<!-- SCREENSHOT: Deep Search window with a finished report. Save as docs/screenshots/deep-research.png -->
+<p align="center"><img src="screenshots/deep-research.png" alt="Deep Research window" width="800"/></p>
 
 ## Vision
 

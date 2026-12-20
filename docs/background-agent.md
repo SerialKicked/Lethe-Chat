@@ -29,6 +29,9 @@ When you come back after a longer absence (4 hours by default), the character ge
 
 A greeting after three days apart can then feel different from one after twenty minutes.
 
+<!-- SCREENSHOT: A "welcome back" greeting after a longer absence, or a character naturally bringing up a background research memory. Save as docs/screenshots/welcome-back.png -->
+<p align="center"><img src="screenshots/welcome-back.png" alt="Welcome back greeting" width="800"/></p>
+
 ## Moods, schedules and personal notes
 
 - **Mood system (optional):** moods are modular. Each mood is its own component, and they all work together to shape the character's behavior over time. Because moods are a plugin point rather than a fixed list, plugins can add new ones.
