@@ -20,7 +20,7 @@ namespace LetheChat.GBNF
         [Description("Decide if you want to write in your journal today (true or false)")]
         public bool WriteInJournal { get; set; } = true;
 
-        [Description("This is the topic you wish to write about today (if you pick true). Just enter a short description.")]
+        [Description("This is the topic you wish to write about today (if you pick true; leave as an empty string if false). Just enter a short description.")]
         public string Topic { get; set; } = string.Empty;
 
         public override async Task<string> GetGrammar()

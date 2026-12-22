@@ -24,10 +24,10 @@ namespace LetheChat.GBNF
         [Description("A very detailed description of the image, including characters, pose, age, background, and other visual elements.")]
         public string Description { get; set; } = string.Empty;
 
-        [Description("If the image features text, write it here.")]
+        [Description("If the image features text, write it here (leave as an empty string if there is no text).")]
         public string ImageText { get; set; } = string.Empty;
 
-        [Description("If the image features any notable messaging or themes, describe them here.")]
+        [Description("If the image features any notable messaging or themes, describe them here (leave as an empty string if none).")]
         public string Interpretation { get; set; } = string.Empty;
 
         public override async Task<string> GetGrammar()

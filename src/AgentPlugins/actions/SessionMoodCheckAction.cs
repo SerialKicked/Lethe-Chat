@@ -47,13 +47,20 @@ namespace LetheChat.AgentPlugins
             }
 
             var moodformat = new DynamicMoodAnalysis(moodlsts);
-            var request = "Based on the transcript of the session, update your mood and feelings." + moodformat.GetQuery() + LLMEngine.NewLine + "The values are as follows:\n 0: High reduction\n 1: Small reduction\n 2: No change\n 3: Small increase\n 4: High increase \n\n Only answer with the JSON, nothing else.";
+            var request = "Based on the transcript of the session, update your mood and feelings. " + moodformat.GetQuery() + LLMEngine.NewLine +
+                "Allowed values for each mood:\n" +
+                "- \"HighReduction\": High reduction\n" +
+                "- \"SmallReduction\": Small reduction\n" +
+                "- \"None\": No change\n" +
+                "- \"SmallIncrease\": Small increase\n" +
+                "- \"HighIncrease\": High increase\n\n" +
+                "Only answer with the JSON, nothing else.";
 
             var prompt = GetSystemPromt(param.Session, request);
             await prompt.SetStructuredOutput(moodformat).ConfigureAwait(false);
-            var fullprompt = prompt.PromptToQuery(AuthorRole.Assistant, LLMEngine.Sampler.Temperature, 1024);
+            var fullprompt = prompt.PromptToQuery(AuthorRole.Assistant, (LLMEngine.Sampler.Temperature > 0.5) ? 0.5 : LLMEngine.Sampler.Temperature, 1024);
             var response = await LLMEngine.SimpleQuery(fullprompt, ct).ConfigureAwait(false);
-            response = response.RemoveThinkingBlocks();
+            response = response.RemoveThinkingBlocks().ExtractJsonObject();
 
             Dictionary<string, Modifier>? result = null;
             try
@@ -72,7 +79,7 @@ namespace LetheChat.AgentPlugins
             var promptbuild = LLMEngine.GetPromptBuilder();
 
             var str = new StringBuilder();
-            var tokenleft = LLMEngine.MaxContextLength - 1024; // leave some space for response + mix
+            var tokenleft = LLMEngine.MaxContextLength - 1024 - 256; // leave space for response + template overhead
             str.AppendLinuxLine("You are {{mchar}} and you are meant to reflect on this session with {{user}}.").AppendLinuxLine();
 
             str.AppendLinuxLine("## {{mchar}} (this is you)").AppendLinuxLine();

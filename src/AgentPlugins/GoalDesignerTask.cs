@@ -4,6 +4,7 @@ using LetheAISharp.API;
 using LetheAISharp.Files;
 using LetheAISharp.LLM;
 using LetheAISharp.Memory;
+using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
 using System.Collections.Generic;
 using System.Text;
@@ -67,14 +68,14 @@ namespace LetheChat.AgentPlugins
 
             // add personal goals
             var req = "Based on the information provided, write a list of personal goals you want to set for yourself as {{mchar}}. Those have to be goals, or topics of research for you directly. They must be of interest to you, independently of {{user}}'s own goals.";
-            var goallist = await GetGoalList(mainPrompt, req).ConfigureAwait(false) ?? new();
+            var goallist = await GetGoalList(mainPrompt, req, ct).ConfigureAwait(false) ?? new();
             if (goallist.Goals.Count > 2)
                 goallist.Goals = [.. goallist.Goals.Take(2)];
             allgoals.AddRange(goallist.Goals);
 
             // add user specific goals
             req = "Based on the information provided, write a list of things that you want {{user}} to do or become for you. This can also include any personal topic where you want to question or challenge {{user}}'s perspective. Order the list from most to least important.";
-            goallist = await GetGoalList(mainPrompt, req).ConfigureAwait(false) ?? new();
+            goallist = await GetGoalList(mainPrompt, req, ct).ConfigureAwait(false) ?? new();
             if (goallist.Goals.Count > 2)
                 goallist.Goals = [.. goallist.Goals.Take(2)];
             allgoals.AddRange(goallist.Goals);
@@ -95,7 +96,7 @@ namespace LetheChat.AgentPlugins
             foreach (var item in allgoals)
             {
                 var sprompt = await GetGoalSpecificSystemPrompt(owner, rpmode, item, sessioncount * 2).ConfigureAwait(false);
-                var rec = await GetGoalDetail(sprompt, item).ConfigureAwait(false);
+                var rec = await GetGoalDetail(sprompt, item, ct).ConfigureAwait(false);
                 if (rec != null)
                     goaldetails.Add(rec);
                 // Cancellation requested?
@@ -136,7 +137,7 @@ namespace LetheChat.AgentPlugins
 
         }
 
-        private static async Task<GoalRecord?> GetGoalDetail(string systemprompt, string goalinfo)
+        private static async Task<GoalRecord?> GetGoalDetail(string systemprompt, string goalinfo, CancellationToken cancellationToken)
         {
             var goalrecord = new GoalRecord();
 
@@ -144,29 +145,30 @@ namespace LetheChat.AgentPlugins
 
             var requestedTask = "Based on the information provided in the system prompt, {{mchar}} has set the following goal for themselves: " + goalinfo + LLMEngine.NewLine + "Fill the required information about this specific goal so it can be processed. " + goalrecord.GetQuery();
 
-            var availtokens = LLMEngine.MaxContextLength - 20; // leave 2k for response and buffer
+            var availtokens = LLMEngine.MaxContextLength - 256; // leave space for response and template overhead
             availtokens -= promptbuild.GetTokenCount(AuthorRole.System, systemprompt);
             availtokens -= promptbuild.GetTokenCount(AuthorRole.User, requestedTask);
 
-            var replyln = (availtokens > 2048) ? 2048 : availtokens;
+            var replyln = Math.Clamp(availtokens, 512, 2048);
             promptbuild.AddMessage(new SingleMessage(AuthorRole.System, systemprompt));
             promptbuild.AddMessage(new SingleMessage(AuthorRole.User, requestedTask));
             await promptbuild.SetStructuredOutput(goalrecord).ConfigureAwait(false);
-            var ct = promptbuild.PromptToQuery(AuthorRole.Assistant, (LLMEngine.Sampler.Temperature > 0.75) ? 0.75 : LLMEngine.Sampler.Temperature, replyln);
-            var finalstr = await LLMEngine.SimpleQuery(ct).ConfigureAwait(false);
-            finalstr = finalstr.RemoveThinkingBlocks();
+            var query = promptbuild.PromptToQuery(AuthorRole.Assistant, (LLMEngine.Sampler.Temperature > 0.5) ? 0.5 : LLMEngine.Sampler.Temperature, replyln);
+            var finalstr = await LLMEngine.SimpleQuery(query, cancellationToken).ConfigureAwait(false);
+            finalstr = finalstr.RemoveThinkingBlocks().ExtractJsonObject();
             try
             {
                 goalrecord = JsonConvert.DeserializeObject<GoalRecord>(finalstr);
             }
-            catch (JsonException)
+            catch (JsonException ex)
             {
+                LLMEngine.Logger?.LogWarning(ex, "[GoalDesignerTask] Failed to deserialize GoalRecord JSON. Raw output: {Raw}", finalstr);
                 return null;
             }
             return goalrecord;
         }
 
-        private static async Task<GoalList?> GetGoalList(string systemprompt, string query)
+        private static async Task<GoalList?> GetGoalList(string systemprompt, string query, CancellationToken cancellationToken)
         {
             var goallist = new GoalList();
 
@@ -174,23 +176,24 @@ namespace LetheChat.AgentPlugins
 
             var requestedTask = query + LLMEngine.NewLine + goallist.GetQuery();
 
-            var availtokens = LLMEngine.MaxContextLength - 20; // leave 2k for response and buffer
+            var availtokens = LLMEngine.MaxContextLength - 256; // leave space for response and template overhead
             availtokens -= promptbuild.GetTokenCount(AuthorRole.System, systemprompt);
             availtokens -= promptbuild.GetTokenCount(AuthorRole.User, requestedTask);
 
-            var replyln = (availtokens > 2048) ? 2048 : availtokens;
+            var replyln = Math.Clamp(availtokens, 512, 2048);
             promptbuild.AddMessage(new SingleMessage(AuthorRole.System, systemprompt));
             promptbuild.AddMessage(new SingleMessage(AuthorRole.User, requestedTask));
             await promptbuild.SetStructuredOutput(goallist).ConfigureAwait(false);
-            var ct = promptbuild.PromptToQuery(AuthorRole.Assistant, (LLMEngine.Sampler.Temperature > 1.0) ? 1 : LLMEngine.Sampler.Temperature, replyln);
-            var finalstr = await LLMEngine.SimpleQuery(ct).ConfigureAwait(false);
-            finalstr = finalstr.RemoveThinkingBlocks();
+            var req = promptbuild.PromptToQuery(AuthorRole.Assistant, (LLMEngine.Sampler.Temperature > 0.5) ? 0.5 : LLMEngine.Sampler.Temperature, replyln);
+            var finalstr = await LLMEngine.SimpleQuery(req, cancellationToken).ConfigureAwait(false);
+            finalstr = finalstr.RemoveThinkingBlocks().ExtractJsonObject();
             try
             {
                 goallist = JsonConvert.DeserializeObject<GoalList>(finalstr);
             }
-            catch (JsonException)
+            catch (JsonException ex)
             {
+                LLMEngine.Logger?.LogWarning(ex, "[GoalDesignerTask] Failed to deserialize GoalList JSON. Raw output: {Raw}", finalstr);
                 return null;
             }
             goallist?.Goals ??= [];
@@ -199,7 +202,7 @@ namespace LetheChat.AgentPlugins
 
         private static string GetSystemPromptContent(RPHandling rpHandling, int maxsession)
         {
-            var availtokens = LLMEngine.MaxContextLength - 2048 - 20; 
+            var availtokens = LLMEngine.MaxContextLength - 2048 - 256; 
             var promptbuild = LLMEngine.GetPromptBuilder();
             var sysprompt = "You are {{mchar}}, an independent AI entity with your own goals, tastes, and inner world." + LLMEngine.NewLine +
                 LLMEngine.NewLine +
@@ -218,7 +221,7 @@ namespace LetheChat.AgentPlugins
 
         private static async Task<string> GetGoalSpecificSystemPrompt(BasePersona owner, RPHandling rpHandling, string goal, int maxsession)
         {
-            var availtokens = LLMEngine.MaxContextLength - 2048 - 20;
+            var availtokens = LLMEngine.MaxContextLength - 2048 - 256;
             var promptbuild = LLMEngine.GetPromptBuilder();
             var sysprompt = "You are {{mchar}}, and you're about to check to design personal goals based on the provided information." + LLMEngine.NewLine +
                 LLMEngine.NewLine +

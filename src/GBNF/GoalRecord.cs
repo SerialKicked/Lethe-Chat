@@ -19,7 +19,7 @@ namespace LetheChat.GBNF
         [Required]
         [MinLength(0)]
         [MaxLength(3)]
-        [Description("A list of goals and pursuits that {{mchar}} wants to do.")]
+        [Description("A list of 0 to 3 goals and pursuits that {{mchar}} wants to do.")]
         public List<string> Goals { get; set; } = [];
 
         public override async Task<string> GetGrammar()

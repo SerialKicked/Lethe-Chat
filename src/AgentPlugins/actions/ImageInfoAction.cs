@@ -34,9 +34,9 @@ namespace LetheChat.AgentPlugins
 
             var prompt = GetSystemPromt(param, request);
             await prompt.SetStructuredOutput(imageRecord).ConfigureAwait(false);
-            var fullprompt = prompt.PromptToQuery(AuthorRole.Assistant, LLMEngine.Sampler.Temperature, 2048);
+            var fullprompt = prompt.PromptToQuery(AuthorRole.Assistant, (LLMEngine.Sampler.Temperature > 0.5) ? 0.5 : LLMEngine.Sampler.Temperature, 2048);
             var response = await LLMEngine.SimpleQuery(fullprompt, ct).ConfigureAwait(false);
-            response = response.RemoveThinkingBlocks();
+            response = response.RemoveThinkingBlocks().ExtractJsonObject();
             try
             {
                 imageRecord = JsonConvert.DeserializeObject<ImageRecord>(response);

@@ -70,8 +70,9 @@ namespace LetheChat.AgentPlugins
             foreach (var item in goallist.Goals)
             {
                 var sprompt = await GetGoalSpecificSystemPrompt(owner, item, sessioncount * 2).ConfigureAwait(false);
-                var rec = await GetGoalDetail(sprompt, item).ConfigureAwait(false);
-                goaldetails.Add(rec);
+                var rec = await GetGoalDetail(sprompt, item, ct).ConfigureAwait(false);
+                if (rec != null)
+                    goaldetails.Add(rec);
                 // Cancellation requested?
                 if (ct.IsCancellationRequested)
                     return;
@@ -107,33 +108,41 @@ namespace LetheChat.AgentPlugins
             cfg.SetSetting("LastSessionGuid", session.Guid);
         }
 
-        private static async Task<GoalRecord> GetGoalDetail(string systemprompt, string goalinfo)
+        private static async Task<GoalRecord?> GetGoalDetail(string systemprompt, string goalinfo, CancellationToken cancellationToken)
         {
             var goalrecord = new GoalRecord();
 
             var promptbuild = LLMEngine.GetPromptBuilder();
 
-            var requestedTask = "Based on the information provided in the system prompt, {{mchar}} has set the following goal for themselves: " + goalinfo + LLMEngine.NewLine + "Fill the required information about this specific goal so it can processed. " + goalrecord.GetQuery();
+            var requestedTask = "Based on the information provided in the system prompt, {{mchar}} has set the following goal for themselves: " + goalinfo + LLMEngine.NewLine + "Fill the required information about this specific goal so it can be processed. " + goalrecord.GetQuery();
 
-            var availtokens = LLMEngine.MaxContextLength - 20; // leave 2k for response and buffer
+            var availtokens = LLMEngine.MaxContextLength - 256; // leave space for response and template overhead
             availtokens -= promptbuild.GetTokenCount(AuthorRole.System, systemprompt);
             availtokens -= promptbuild.GetTokenCount(AuthorRole.User, requestedTask);
 
-            var replyln = (availtokens > 2048) ? 2048 : availtokens;
+            var replyln = Math.Clamp(availtokens, 512, 2048);
             promptbuild.AddMessage(new SingleMessage(AuthorRole.System, systemprompt));
             promptbuild.AddMessage(new SingleMessage(AuthorRole.User, requestedTask));
             await promptbuild.SetStructuredOutput(goalrecord).ConfigureAwait(false);
-            var ct = promptbuild.PromptToQuery(AuthorRole.Assistant, (LLMEngine.Sampler.Temperature > 0.75) ? 0.75 : LLMEngine.Sampler.Temperature, replyln);
-            var finalstr = await LLMEngine.SimpleQuery(ct).ConfigureAwait(false);
-            finalstr = finalstr.RemoveThinkingBlocks();
-            goalrecord = JsonConvert.DeserializeObject<GoalRecord>(finalstr);
-            return goalrecord!;
+            var query = promptbuild.PromptToQuery(AuthorRole.Assistant, (LLMEngine.Sampler.Temperature > 0.5) ? 0.5 : LLMEngine.Sampler.Temperature, replyln);
+            var finalstr = await LLMEngine.SimpleQuery(query, cancellationToken).ConfigureAwait(false);
+            finalstr = finalstr.RemoveThinkingBlocks().ExtractJsonObject();
+            try
+            {
+                goalrecord = JsonConvert.DeserializeObject<GoalRecord>(finalstr);
+            }
+            catch (JsonException ex)
+            {
+                LLMEngine.Logger?.LogWarning(ex, "[SessionGoalTask] Failed to deserialize GoalRecord JSON. Raw output: {Raw}", finalstr);
+                return null;
+            }
+            return goalrecord;
         }
 
 
         private static async Task<string> GetGoalSpecificSystemPrompt(BasePersona owner, string goal, int maxsession)
         {
-            var availtokens = LLMEngine.MaxContextLength - 2048 - 20;
+            var availtokens = LLMEngine.MaxContextLength - 2048 - 256;
             var promptbuild = LLMEngine.GetPromptBuilder();
             var sysprompt = "You are {{mchar}}, and you're about to check to design personal goals based on the provided information." + LLMEngine.NewLine +
                 LLMEngine.NewLine +

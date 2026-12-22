@@ -2,7 +2,9 @@ using LetheAISharp;
 using LetheAISharp.LLM;
 using LetheAISharp.Moods;
 using Newtonsoft.Json;
+using OpenAI;
 using System.Text;
+using System.Text.Json.Nodes;
 
 namespace LetheChat.GBNF
 {
@@ -63,11 +65,51 @@ namespace LetheChat.GBNF
         }
 
         /// <summary>
+        /// Builds a dynamic JSON Schema for chat-completion structured output matching the loaded moodlets.
+        /// </summary>
+        public JsonSchema? GetJsonSchema()
+        {
+            var properties = new JsonObject();
+            var required = new JsonArray();
+            var modifierNames = Enum.GetNames<Modifier>();
+
+            foreach (var (key, moodlet) in _moodlets)
+            {
+                var enumArr = new JsonArray();
+                foreach (var name in modifierNames)
+                    enumArr.Add(JsonValue.Create(name));
+
+                var prop = new JsonObject
+                {
+                    ["type"] = "string",
+                    ["enum"] = enumArr
+                };
+                if (!string.IsNullOrWhiteSpace(moodlet.Description))
+                {
+                    prop["description"] = LLMEngine.Bot.ReplaceMacros(moodlet.Description);
+                }
+
+                properties[key] = prop;
+                required.Add(key);
+            }
+
+            var schema = new JsonObject
+            {
+                ["type"] = "object",
+                ["properties"] = properties,
+                ["required"] = required,
+                ["additionalProperties"] = false
+            };
+
+            return new JsonSchema(nameof(DynamicMoodAnalysis), schema);
+        }
+
+        /// <summary>
         /// Parses a JSON response string from the LLM into a mood modifier dictionary.
         /// </summary>
         public static Dictionary<string, Modifier>? ParseResponse(string json)
         {
-            return JsonConvert.DeserializeObject<Dictionary<string, Modifier>>(json);
+            return JsonConvert.DeserializeObject<Dictionary<string, Modifier>>(json.ExtractJsonObject());
         }
 
         private static string SanitizeRuleName(string name)

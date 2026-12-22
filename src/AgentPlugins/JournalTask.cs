@@ -41,7 +41,7 @@ namespace LetheChat.AgentPlugins
             var query = await GetQueryPrompt(owner);
 
             var result = await LLMEngine.SimpleQuery(query, ct).ConfigureAwait(false);
-            result = result.RemoveThinkingBlocks();
+            result = result.RemoveThinkingBlocks().ExtractJsonObject();
             JournalRecord? response;
             try
             {
@@ -202,7 +202,7 @@ namespace LetheChat.AgentPlugins
                 builder.AddMessage(new SingleMessage(AuthorRole.User, "Based on the above information, decide if you want to write a new journal entry or not. " + journal.GetQuery().CleanupAndTrim()));
             }
             await builder.SetStructuredOutput(journal);
-            return builder.PromptToQuery(AuthorRole.Assistant, -1, 1024, false);
+            return builder.PromptToQuery(AuthorRole.Assistant, (LLMEngine.Sampler.Temperature > 0.5) ? 0.5 : LLMEngine.Sampler.Temperature, 1024, false);
         }
 
         public AgentTaskSetting GetDefaultSettings()
