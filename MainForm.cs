@@ -161,6 +161,7 @@ namespace LetheChat
             LLMEngine.ToolManager.RegisterToolList(new MemoryTools());
             LLMEngine.ToolManager.RegisterToolList(new DrawingTools());
             LLMEngine.ToolManager.RegisterToolList(new FileTools());
+            LLMEngine.ToolManager.RegisterToolList(new RenpyTools());
             LLMEngine.ToolManager.RegisterToolList(new SkillTools());
             LLMEngine.ToolCallConfirmation = ConfirmToolCall;
             var pluginsDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "plugins");
