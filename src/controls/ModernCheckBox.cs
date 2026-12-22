@@ -87,9 +87,23 @@ namespace LetheChat.Controls
                     _visualStyle = value;
                     if (_visualStyle == ModernCheckVisual.Switch)
                         Height = Math.Max(Height, SwitchHeight + 4);
+                    if (AutoSize)
+                        Size = GetPreferredSize(Size.Empty);
                     Invalidate();
                 }
             }
+        }
+
+        public override Size GetPreferredSize(Size proposedSize)
+        {
+            int glyphWidth = _visualStyle == ModernCheckVisual.Switch ? SwitchWidth : BoxSize;
+            int glyphHeight = _visualStyle == ModernCheckVisual.Switch ? SwitchHeight : BoxSize;
+            var textSize = string.IsNullOrEmpty(Text)
+                ? Size.Empty
+                : TextRenderer.MeasureText(Text, Font, new Size(int.MaxValue, int.MaxValue), TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine);
+            int width = glyphWidth + (string.IsNullOrEmpty(Text) ? 2 : 8 + textSize.Width + 6);
+            int height = Math.Max(Math.Max(glyphHeight, textSize.Height) + 4, 24);
+            return new Size(width, height);
         }
 
         [Category("Behavior")]
@@ -112,7 +126,16 @@ namespace LetheChat.Controls
         public override string Text
         {
             get => base.Text;
-            set { if (base.Text != value) { base.Text = value; Invalidate(); } }
+            set
+            {
+                if (base.Text != value)
+                {
+                    base.Text = value;
+                    if (AutoSize)
+                        Size = GetPreferredSize(Size.Empty);
+                    Invalidate();
+                }
+            }
         }
 #pragma warning restore CS8765 // Nullability of type of parameter doesn't match overridden member (possibly because of nullability attributes).
 

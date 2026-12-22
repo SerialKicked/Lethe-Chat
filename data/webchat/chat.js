@@ -73,6 +73,7 @@
     // ---------- smart scrolling ----------
 
     var stickToBottom = true;
+    var hideJump = false;
 
     function nearBottom() {
         var doc = document.scrollingElement || document.documentElement;
@@ -92,7 +93,7 @@
     }
 
     function updateJumpBtn() {
-        jumpBtn.classList.toggle('is-visible', !stickToBottom);
+        jumpBtn.classList.toggle('is-visible', !hideJump && !stickToBottom);
     }
 
     window.addEventListener('scroll', function () {
@@ -268,10 +269,22 @@
 
         reset: function (cmd) {
             handlers.theme(cmd);
+            if (cmd.hideJump !== undefined) hideJump = !!cmd.hideJump;
             container.textContent = '';
             var msgs = cmd.messages || [];
-            for (var i = 0; i < msgs.length; i++) container.appendChild(buildMessage(msgs[i]));
-            scrollToBottom();
+            if (msgs.length === 0 && cmd.emptyText) {
+                container.appendChild(el('div', 'chat-empty', cmd.emptyText));
+            } else {
+                for (var i = 0; i < msgs.length; i++) container.appendChild(buildMessage(msgs[i]));
+            }
+            if (cmd.scrollToTop) {
+                var doc = document.scrollingElement || document.documentElement;
+                doc.scrollTop = 0;
+                stickToBottom = false;
+                updateJumpBtn();
+            } else {
+                scrollToBottom();
+            }
         },
 
         append: function (cmd) {

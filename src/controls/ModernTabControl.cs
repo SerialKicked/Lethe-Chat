@@ -357,6 +357,12 @@ namespace LetheChat.Controls
             }
         }
 
+        private void OnTabPageTextChanged(object? sender, EventArgs e)
+        {
+            _drawnTabRects.Clear();
+            Invalidate();
+        }
+
         protected override void OnControlAdded(ControlEventArgs e)
         {
             base.OnControlAdded(e);
@@ -365,6 +371,7 @@ namespace LetheChat.Controls
                 page.BackColor = _panel;
                 page.ForeColor = _text;
                 page.Font = Font;
+                page.TextChanged += OnTabPageTextChanged;
             }
             _drawnTabRects.Clear(); // Force recalculation
             Invalidate();
@@ -373,6 +380,8 @@ namespace LetheChat.Controls
         protected override void OnControlRemoved(ControlEventArgs e)
         {
             base.OnControlRemoved(e);
+            if (e.Control is TabPage page)
+                page.TextChanged -= OnTabPageTextChanged;
             _drawnTabRects.Clear(); // Force recalculation
             Invalidate();
         }

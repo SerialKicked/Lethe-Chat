@@ -53,8 +53,8 @@ namespace LetheChat
         {
             var (role, icon, author) = msg.Role switch
             {
-                AuthorRole.User => ("user", (msg.User as ICharacter)?.Icon ?? "gears.png", msg.User?.Name ?? "User"),
-                AuthorRole.Assistant => ("assistant", (msg.Bot as ICharacter)?.Icon ?? "gears.png", msg.Bot?.Name ?? "Assistant"),
+                AuthorRole.User => ("user", (msg.User as ICharacter)?.Icon ?? MainForm.User?.Icon ?? "gears.png", msg.User?.Name ?? MainForm.User?.Name ?? "User"),
+                AuthorRole.Assistant => ("assistant", (msg.Bot as ICharacter)?.Icon ?? MainForm.Bot?.Icon ?? "gears.png", msg.Bot?.Name ?? MainForm.Bot?.Name ?? "Assistant"),
                 AuthorRole.Tool => ("tool", "tools.png", "Tool result"),
                 _ => ("system", "gears.png", "System"),
             };
@@ -64,7 +64,7 @@ namespace LetheChat
                 Role = role,
                 Icon = icon,
                 Author = author,
-                Time = msg.Date.ToString("HH:mm"),
+                Time = msg.Date == default ? string.Empty : msg.Date.ToString("HH:mm"),
                 Html = Markdown.ToHtml(msg.Message ?? string.Empty, WebUI.CustomMarkDownPipeline),
                 ThinkHtml = string.IsNullOrEmpty(msg.ThinkBlock) ? null : Markdown.ToHtml(msg.ThinkBlock, WebUI.CustomMarkDownPipeline),
                 ThinkLabel = msg.Role == AuthorRole.Assistant ? author + "'s thinking" : null,

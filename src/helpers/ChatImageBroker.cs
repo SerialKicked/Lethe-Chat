@@ -13,100 +13,16 @@ namespace LetheChat
 {
     /// <summary>
     /// Bridges between chat message image attachments (arbitrary file paths on disk) and the
-    /// WebView2 chat renderers (MainForm chat, ChatHistoryForm). Since NavigateToString documents
-    /// cannot reference local files, thumbnails are embedded inline as small base64 JPEG data URIs,
-    /// while full-size views are served lazily through a WebResourceRequested interception on the
-    /// fake "chatimg.lethe" host. Registered tokens are deduplicated by file path and remain valid
-    /// for the lifetime of the app, so they can be shared by any number of WebView2 instances.
+    /// WebView2 chat renderers (<see cref="WebUI"/> in MainForm and ChatHistoryForm). Thumbnails
+    /// are embedded inline as small base64 JPEG data URIs, while full-size views are served lazily
+    /// through a WebResourceRequested interception on the fake "chatimg.lethe" host. Registered
+    /// tokens are deduplicated by file path and remain valid for the lifetime of the app, so they
+    /// can be shared by any number of WebView2 instances.
     /// </summary>
     internal static class ChatImageBroker
     {
         public const string HostName = "chatimg.lethe";
         public const string UrlPrefix = "https://" + HostName + "/i/";
-
-        /// <summary>
-        /// CSS rules for the thumbnail strip and the click-to-show lightbox overlay.
-        /// Embed inside a style tag of the chat page.
-        /// </summary>
-        public const string LightboxCss = @"
-                    .chat-thumbs {
-                        display: flex;
-                        flex-wrap: wrap;
-                        gap: 6px;
-                        padding: 2px 0 8px 0;
-                    }
-
-                    .chat-thumb {
-                        max-height: 80px;
-                        max-width: 128px;
-                        border: 1px solid #777;
-                        border-radius: 4px;
-                        cursor: pointer;
-                        opacity: 0.85;
-                    }
-
-                    .chat-thumb:hover {
-                        opacity: 1;
-                        border-color: gold;
-                    }
-
-                    #img-lightbox {
-                        display: none;
-                        position: fixed;
-                        top: 0;
-                        left: 0;
-                        right: 0;
-                        bottom: 0;
-                        background-color: rgba(0, 0, 0, 0.9);
-                        z-index: 9999;
-                        align-items: center;
-                        justify-content: center;
-                        cursor: zoom-out;
-                    }
-
-                    #img-lightbox img {
-                        max-width: 94vw;
-                        max-height: 94vh;
-                        border: 1px solid #888;
-                    }";
-
-        /// <summary>
-        /// Script tag implementing the click-to-show lightbox. Uses event delegation on
-        /// #chatContainer, so it also covers messages added dynamically after page load.
-        /// </summary>
-        public const string LightboxScriptTag = @"
-                <script>
-                    function showImageLightbox(url) {
-                        let lb = document.getElementById('img-lightbox');
-                        if (!lb) {
-                            lb = document.createElement('div');
-                            lb.id = 'img-lightbox';
-                            const lbImg = document.createElement('img');
-                            lb.appendChild(lbImg);
-                            lb.addEventListener('click', function () {
-                                lb.style.display = 'none';
-                                lbImg.src = '';
-                            });
-                            document.body.appendChild(lb);
-                        }
-                        lb.querySelector('img').src = url;
-                        lb.style.display = 'flex';
-                    }
-                    document.addEventListener('DOMContentLoaded', (event) =>
-                    {
-                        const chatContainer = document.getElementById('chatContainer');
-                        if (!chatContainer) return;
-                        chatContainer.addEventListener('click', (event) =>
-                        {
-                            const clicked = event.target;
-                            if (clicked && clicked.classList && clicked.classList.contains('chat-thumb'))
-                            {
-                                const url = clicked.getAttribute('data-full');
-                                if (url) { showImageLightbox(url); }
-                            }
-                        });
-                    });
-                </script>";
 
         private const int ThumbMaxSize = 128;
         private const int ThumbJpegQuality = 70;

@@ -58,7 +58,7 @@ namespace LetheChat
     /// markdown and C# never builds JS string literals. Commands sent before the page is ready are
     /// queued and flushed in order when it signals.
     /// </summary>
-    public class WebUI(MainForm form, WebView2 webview)
+    public class WebUI(Form form, WebView2 webview, bool readOnly = false)
     {
         /// <summary>
         /// Custom markdown pipeline with extensions
@@ -73,7 +73,8 @@ namespace LetheChat
         private const string PageUrl = "https://appassets.test/webchat/chat.html";
 
         private readonly WebView2 web_chat = webview;
-        private readonly MainForm mainForm = form;
+        private readonly Form ownerForm = form;
+        private readonly bool _readOnly = readOnly;
 
         /// <summary>
         /// Helper method to use Invoke with async methods
@@ -83,12 +84,22 @@ namespace LetheChat
             // Completed on the UI thread: without RunContinuationsAsynchronously, every caller awaiting this with
             // ConfigureAwait(false) (RunDom, the edit pump, engine event handlers) would continue inline on the UI thread.
             var tcs = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
-            mainForm.BeginInvoke(new Action(async () =>
+            if (ownerForm.IsDisposed || ownerForm.Disposing)
+            {
+                tcs.SetResult(false);
+                return tcs.Task;
+            }
+            ownerForm.BeginInvoke(new Action(async () =>
             {
                 try
                 {
-                    await func();
+                    if (!ownerForm.IsDisposed && !ownerForm.Disposing)
+                        await func();
                     tcs.SetResult(true);
+                }
+                catch (ObjectDisposedException)
+                {
+                    tcs.SetResult(false);
                 }
                 catch (Exception ex)
                 {
@@ -110,12 +121,16 @@ namespace LetheChat
             await _domGate.WaitAsync().ConfigureAwait(false);
             try
             {
-                if (mainForm.IsDisposed)
+                if (ownerForm.IsDisposed || ownerForm.Disposing || web_chat.IsDisposed)
                     return;
-                if (mainForm.InvokeRequired)
+                if (ownerForm.InvokeRequired)
                     await InvokeAsync(op).ConfigureAwait(false);
                 else
                     await op();
+            }
+            catch (ObjectDisposedException)
+            {
+                // Form or WebView2 was closed while an async DOM operation was in flight.
             }
             finally
             {
@@ -144,6 +159,8 @@ namespace LetheChat
         /// <summary> Runs inside the gate. Queues when the page is not up yet. </summary>
         private void SendCore(string json)
         {
+            if (web_chat.IsDisposed)
+                return;
             if (!_pageReady || web_chat.CoreWebView2 == null)
             {
                 _pendingCommands.Enqueue(json);
@@ -426,6 +443,13 @@ namespace LetheChat
         #endregion
 
         /// <summary>
+        /// Displays an arbitrary list of messages in the chat WebView (used both by <see cref="ReloadFullChat"/>
+        /// and by read-only viewers such as <see cref="ChatHistoryForm"/>).
+        /// </summary>
+        public Task DisplayMessages(IReadOnlyList<SingleMessage> messages, bool scrollToTop = false, string? emptyText = null, bool? showHidden = null)
+            => RunDom(() => DisplayMessagesCoreAsync(messages, scrollToTop, emptyText, showHidden));
+
+        /// <summary>
         /// Rebuilds the message list from the chat history. Unlike the old NavigateToString rebuild this
         /// keeps the loaded page: a placeholder being generated is dropped from the mirrored state, but the
         /// page itself (scripts, scroll position semantics, theme) persists. Runs through the DOM gate:
@@ -433,14 +457,8 @@ namespace LetheChat
         /// </summary>
         public Task ReloadFullChat() => RunDom(ReloadCoreAsync);
 
-        private async Task ReloadCoreAsync()
+        private Task ReloadCoreAsync()
         {
-            if (web_chat.CoreWebView2 == null)
-                await InitializeWebViewAsync();
-
-            // The page is rebuilt from the history: a placeholder is not part of it.
-            SetLive(Guid.Empty);
-
             var messages = LLMEngine.History.CurrentSession.Messages;
             var start = messages.Count - Program.Settings.MaxMessagesOnScreen;
             if (start < 0)
@@ -448,7 +466,26 @@ namespace LetheChat
             var window = new List<SingleMessage>(messages.Count - start);
             for (int i = start; i < messages.Count; i++)
                 window.Add(messages[i]);
-            var dtos = ChatRender.BuildView(window, Program.Settings.ShowHiddenMessages);
+            return DisplayMessagesCoreAsync(window, scrollToTop: false, emptyText: null, showHidden: null);
+        }
+
+        private async Task DisplayMessagesCoreAsync(IReadOnlyList<SingleMessage> messages, bool scrollToTop, string? emptyText, bool? showHidden)
+        {
+            if (web_chat.CoreWebView2 == null)
+                await InitializeWebViewAsync();
+
+            if (ownerForm.IsDisposed || ownerForm.Disposing || web_chat.IsDisposed)
+                return;
+
+            // The page is rebuilt from the supplied messages: a placeholder is not part of it.
+            SetLive(Guid.Empty);
+
+            var dtos = ChatRender.BuildView(messages, showHidden ?? Program.Settings.ShowHiddenMessages);
+            if (_readOnly)
+            {
+                foreach (var dto in dtos)
+                    dto.Locked = true;
+            }
 
             // Inside the gate: no PostAsync here (the gate is not reentrant).
             var json = WebChatProtocol.Serialize(new
@@ -456,20 +493,25 @@ namespace LetheChat
                 type = "reset",
                 fontSize = Program.Settings.FontSize,
                 background = Program.Settings.BackgroundFile,
-                messages = dtos
+                messages = dtos,
+                scrollToTop,
+                hideJump = _readOnly,
+                emptyText
             });
             _onScreen.Clear();
             foreach (var dto in dtos)
                 _onScreen.Add(dto.Guid);
+            if (!_pageReady)
+                _pendingCommands.Clear();
             SendCore(json);
         }
 
         private void OpenEditMessageMenu(Guid messageGuid)
         {
-            if (LLMEngine.Status == SystemStatus.Busy)
+            if (_readOnly || LLMEngine.Status == SystemStatus.Busy)
                 return;
 
-            mainForm.Enabled = false;
+            ownerForm.Enabled = false;
             using var _editMessage = new EditMessageForm(messageGuid)
             {
                 TopMost = true,
@@ -480,7 +522,7 @@ namespace LetheChat
             {
                 if (_editMessage.ShowDialog() == DialogResult.OK && _editMessage.Message != null)
                 {
-                    mainForm.BeginInvoke((System.Windows.Forms.MethodInvoker)async delegate
+                    ownerForm.BeginInvoke((System.Windows.Forms.MethodInvoker)async delegate
                     {
                         await LoadHistoryToUI();
                         LLMEngine.InvalidatePromptCache();
@@ -489,15 +531,18 @@ namespace LetheChat
             }
             finally
             {
-                mainForm.Enabled = true;
+                ownerForm.Enabled = true;
             }
         }
 
         public async Task InitializeWebViewAsync()
         {
-            if (web_chat.CoreWebView2 != null) return;
+            if (web_chat.IsDisposed || web_chat.CoreWebView2 != null) return;
+            try { web_chat.DefaultBackgroundColor = Color.FromArgb(0x1C, 0x1C, 0x20); } catch { }
             await web_chat.EnsureCoreWebView2Async();
-            web_chat.CoreWebView2!.Settings.AreDevToolsEnabled = false;
+            if (ownerForm.IsDisposed || ownerForm.Disposing || web_chat.IsDisposed || web_chat.CoreWebView2 == null)
+                return;
+            web_chat.CoreWebView2.Settings.AreDevToolsEnabled = false;
             web_chat.CoreWebView2.Settings.AreDefaultContextMenusEnabled = false;
             web_chat.CoreWebView2.SetVirtualHostNameToFolderMapping(
                 "appassets.test",
@@ -598,7 +643,7 @@ namespace LetheChat
                     return;
                 }
 
-                if (value.ToString() != "EditMessage")
+                if (_readOnly || value.ToString() != "EditMessage")
                     return;
                 if (!json.TryGetValue("guid", out object? guidObj))
                     return;
@@ -607,11 +652,11 @@ namespace LetheChat
                     return;
 
                 // Use BeginInvoke instead of Invoke to avoid potential deadlocks
-                mainForm.BeginInvoke(new Action(() =>
+                ownerForm.BeginInvoke(new Action(() =>
                 {
                     try
                     {
-                        if (!mainForm.IsDisposed && mainForm.IsHandleCreated)
+                        if (!ownerForm.IsDisposed && ownerForm.IsHandleCreated)
                         {
                             OpenEditMessageMenu(messageGuid);
                         }
