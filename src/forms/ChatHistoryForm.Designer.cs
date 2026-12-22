@@ -216,7 +216,7 @@ namespace LetheChat.Forms
             // 
             // _tblHeader
             // 
-            _tblHeader.BackColor = Color.Transparent;
+            _tblHeader.BackColor = Color.FromArgb(21, 21, 21);
             _tblHeader.ColumnCount = 3;
             _tblHeader.ColumnStyles.Add(new ColumnStyle());
             _tblHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
@@ -237,7 +237,7 @@ namespace LetheChat.Forms
             // 
             _lblFormTitle.Anchor = AnchorStyles.Left;
             _lblFormTitle.AutoSize = true;
-            _lblFormTitle.BackColor = Color.Transparent;
+            _lblFormTitle.BackColor = Color.FromArgb(21, 21, 21);
             _lblFormTitle.Font = new Font("Segoe UI Semibold", 11F, FontStyle.Bold);
             _lblFormTitle.ForeColor = Color.FromArgb(230, 230, 230);
             _lblFormTitle.Location = new Point(3, 13);
@@ -251,7 +251,7 @@ namespace LetheChat.Forms
             // 
             _lblSaveState.Anchor = AnchorStyles.Left;
             _lblSaveState.AutoSize = true;
-            _lblSaveState.BackColor = Color.Transparent;
+            _lblSaveState.BackColor = Color.FromArgb(21, 21, 21);
             _lblSaveState.ForeColor = Color.FromArgb(159, 159, 159);
             _lblSaveState.Location = new Point(112, 15);
             _lblSaveState.Margin = new Padding(12, 0, 0, 0);
@@ -264,7 +264,7 @@ namespace LetheChat.Forms
             // 
             _lblHeaderStats.Anchor = AnchorStyles.Right;
             _lblHeaderStats.AutoSize = true;
-            _lblHeaderStats.BackColor = Color.Transparent;
+            _lblHeaderStats.BackColor = Color.FromArgb(21, 21, 21);
             _lblHeaderStats.ForeColor = Color.FromArgb(159, 159, 159);
             _lblHeaderStats.Location = new Point(1250, 15);
             _lblHeaderStats.Name = "_lblHeaderStats";
@@ -1704,7 +1704,7 @@ namespace LetheChat.Forms
             // 
             // _lblPeriodDisabledNotice
             // 
-            _lblPeriodDisabledNotice.BackColor = Color.Transparent;
+            _lblPeriodDisabledNotice.BackColor = Color.FromArgb(62, 52, 24);
             _lblPeriodDisabledNotice.Dock = DockStyle.Fill;
             _lblPeriodDisabledNotice.ForeColor = Color.FromArgb(240, 216, 130);
             _lblPeriodDisabledNotice.Location = new Point(10, 0);
@@ -1733,6 +1733,7 @@ namespace LetheChat.Forms
             Text = "Chat History Manager";
             FormClosing += ChatHistoryForm_FormClosing;
             Load += ChatHistoryForm_Load;
+            Shown += ChatHistoryForm_Shown;
             KeyDown += ChatHistoryForm_KeyDown;
             _headerPanel.ResumeLayout(false);
             _tblHeader.ResumeLayout(false);

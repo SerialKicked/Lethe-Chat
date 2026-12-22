@@ -19,6 +19,7 @@ namespace LetheChat.Forms
         private bool _isLoadingFields = true;
         private bool _dirty;
         private bool _periodsLayoutInitialized;
+        private bool _formShown;
 
         // Sorting state — Sessions
         private int _sessionSortCol = 1; // Date
@@ -189,8 +190,11 @@ namespace LetheChat.Forms
             var t = ThemeManager.CurrentTheme;
 
             _headerPanel.BackColor = t.Back;
+            _tblHeader.BackColor = t.Back;
+            _lblFormTitle.BackColor = t.Back;
             _lblFormTitle.ForeColor = t.TextPrimary;
             _lblFormTitle.Font = new Font(t.Header.FontFamily, 11F, FontStyle.Bold);
+            _lblSaveState.BackColor = t.Back;
             _lblSaveState.ForeColor = _dirty ? ThemeManager.curthemeInfoColor : t.TextMuted;
             _lblSaveState.Font = t.Base;
 
@@ -199,6 +203,7 @@ namespace LetheChat.Forms
                 lbl.ForeColor = t.TextMuted;
                 lbl.Font = t.Base;
             }
+            _lblHeaderStats.BackColor = t.Back;
 
             foreach (var sc in _splitContainers)
                 sc.BackColor = t.Border;
@@ -224,11 +229,13 @@ namespace LetheChat.Forms
             }
 
             bool isDark = t.Name.Equals("Dark", StringComparison.OrdinalIgnoreCase);
-            _periodDisabledBanner.BackColor = isDark ? Color.FromArgb(62, 52, 24) : Color.FromArgb(255, 244, 214);
+            var bannerBack = isDark ? Color.FromArgb(62, 52, 24) : Color.FromArgb(255, 244, 214);
+            _periodDisabledBanner.BackColor = bannerBack;
+            _lblPeriodDisabledNotice.BackColor = bannerBack;
             _lblPeriodDisabledNotice.ForeColor = isDark ? Color.FromArgb(240, 216, 130) : Color.FromArgb(110, 78, 0);
             _lblPeriodDisabledNotice.Font = t.Base;
 
-            _headerPanel.Invalidate();
+            _headerPanel.Invalidate(true);
             _transcriptHeader.Invalidate();
             _sourcesHeader.Invalidate();
         }
@@ -323,8 +330,8 @@ namespace LetheChat.Forms
 
             _periodDisabledBanner.Visible = !LLMEngine.Settings.SessionMemorySystem || LLMEngine.Settings.PeriodSummaryReservedTokens <= 0;
 
-            LoadSessionsList(LLMEngine.History.Sessions.Count > 0 ? LLMEngine.History.CurrentSession : null);
-            LoadPeriodsList(LLMEngine.History.PeriodSummaries.OrderByDescending(p => p.PeriodStart).FirstOrDefault());
+            LoadSessionsList(LLMEngine.History.Sessions.Count > 0 ? LLMEngine.History.CurrentSession : null, updateHeaderCounts: false);
+            LoadPeriodsList(LLMEngine.History.PeriodSummaries.OrderByDescending(p => p.PeriodStart).FirstOrDefault(), updateHeaderCounts: false);
             UpdateHeaderAndTabCounts();
             UpdateSessionControlStates();
             UpdatePeriodControlStates();
@@ -332,6 +339,19 @@ namespace LetheChat.Forms
             AutoSizeSessionColumns();
             AutoSizePeriodColumns();
             AutoSizeSourceColumns();
+        }
+
+        private void ChatHistoryForm_Shown(object? sender, EventArgs e)
+        {
+            if (DesignMode)
+                return;
+
+            _formShown = true;
+            _headerPanel.Refresh();
+            if (_selectedSession != null)
+                _ = RenderSelectedSessionTranscriptAsync(_selectedSession);
+            else if (_transcriptWebUI != null)
+                _ = _transcriptWebUI.DisplayMessages([], scrollToTop: true, emptyText: "Select a session from the list to view its transcript.", showHidden: _ckShowHidden.Checked);
         }
 
         private void ChatHistoryForm_FormClosing(object? sender, FormClosingEventArgs e)
@@ -478,7 +498,7 @@ namespace LetheChat.Forms
         private void BtDeleteSession_Click(object? sender, EventArgs e) => DeleteSelectedSession();
         private async void BtRecheckRp_Click(object? sender, EventArgs e) => await RefreshRPInfo();
 
-        private void LoadSessionsList(ChatSession? selectSession = null)
+        private void LoadSessionsList(ChatSession? selectSession = null, bool updateHeaderCounts = true)
         {
             var search = _edSessionSearch.Text.Trim();
             var filter = _cbSessionFilter.SelectedItem as string ?? "All";
@@ -554,7 +574,8 @@ namespace LetheChat.Forms
             }
 
             UpdateSessionControlStates();
-            UpdateHeaderAndTabCounts();
+            if (updateHeaderCounts)
+                UpdateHeaderAndTabCounts();
         }
 
         private void ListSessions_ColumnClick(object? sender, ColumnClickEventArgs e)
@@ -611,7 +632,7 @@ namespace LetheChat.Forms
             _lblTranscriptTitle.Text = "Chat Transcript";
             _isLoadingFields = prev;
 
-            if (_transcriptWebUI != null)
+            if (_formShown && _transcriptWebUI != null)
                 _ = _transcriptWebUI.DisplayMessages([], scrollToTop: true, emptyText: "Select a session from the list to view its transcript.", showHidden: _ckShowHidden.Checked);
         }
 
@@ -648,7 +669,8 @@ namespace LetheChat.Forms
             _lblTranscriptTitle.Text = $"Chat Transcript ({session.Messages.Count} messages)";
             _isLoadingFields = prev;
 
-            _ = RenderSelectedSessionTranscriptAsync(session);
+            if (_formShown)
+                _ = RenderSelectedSessionTranscriptAsync(session);
         }
 
         private Task RenderSelectedSessionTranscriptAsync(ChatSession session)
@@ -911,7 +933,7 @@ namespace LetheChat.Forms
                         }
                     }
                 }
-                await _selectedSession.UpdateSession();
+                await _selectedSession.UpdateSession(true);
                 loadingForm.SetMessage("Finalizing...");
                 loadingForm.SetProgress(95);
                 DisplaySessionDetails(_selectedSession);
@@ -1067,7 +1089,7 @@ namespace LetheChat.Forms
         private async void BtRerollPeriod_Click(object? sender, EventArgs e) => await RerollSelectedPeriodAsync();
         private void BtDeletePeriod_Click(object? sender, EventArgs e) => DeleteSelectedPeriod();
 
-        private void LoadPeriodsList(PeriodSummary? selectPeriod = null)
+        private void LoadPeriodsList(PeriodSummary? selectPeriod = null, bool updateHeaderCounts = true)
         {
             var search = _edPeriodSearch.Text.Trim();
             var filter = _cbPeriodFilter.SelectedItem as string ?? "All";
@@ -1140,7 +1162,8 @@ namespace LetheChat.Forms
             }
 
             UpdatePeriodControlStates();
-            UpdateHeaderAndTabCounts();
+            if (updateHeaderCounts)
+                UpdateHeaderAndTabCounts();
         }
 
         private void ListPeriods_ColumnClick(object? sender, ColumnClickEventArgs e)
