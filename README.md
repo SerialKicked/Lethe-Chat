@@ -113,8 +113,9 @@ Lethe Chat **downloads and manages llama.cpp for you**. The built-in Setup Wizar
 - **[Group chats](docs/group-chats.md)** — multiple characters in one conversation, with speaker selection by turn order, mention, or the LLM itself. Toggles on and off mid-story without losing anything
 - **SillyTavern-compatible lorebooks** — import World Info files, with And/Or/Not logic, trigger chances, durations, and optional keyword-less semantic triggering
 - **Modular mood system & daily schedules** — characters that change over time and know what time it is
-- **Output filters** — anti-slop phrase lists, formatting fixes, optional emoji removal
+- **Output filters** — Slop removal, roleplay formatting, text fixes, optional emoji removal, etc.
 - **Editors for everything** — scenarios, system prompts, instruct formats, sampler presets, all with bundled content
+- **Play Games** — Your characters can play most Ren'Py visual novels (including Slay The Princess) with you
 
 [**Read about characters and roleplay →**](docs/characters-and-roleplay.md)
 
