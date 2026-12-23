@@ -57,7 +57,7 @@ Lethe Chat is noticeably harder on an LLM than a plain chat window. A good model
 
 - **Old models (pre-mid-2025):** Technically, Lethe Chat can connect to Llama 2 or early 2024 fine-tunes. Practically, you should not bother. Older architectures struggle with long structured prompts, produce weaker summaries, and have clunky or broken tool calling compared to current models.
 - **"Nano" / tiny models (1B – 4B):** Fine for quick toy tests, too small for Lethe Chat. They lose track of multi-tier context quickly, mangle structured fact extraction, and drift out of persona.
-- **Mistral Small 3.x** models can do okay in pure RP, but don't expect them to do function calling or agentic tasks properly
+- **Mistral Small 3.x** models can do okay in pure RP, but don't expect them to do proper tool-calling or agentic tasks properly
 
 ### What to aim for
 
@@ -65,7 +65,7 @@ Look for **modern (mid-2025 or newer)** models with strong instruction following
 
 - **Gemma 4** models (original or solid chat/roleplay derivatives, both dense and MoE work)
 - **Qwen 3.x and 4.0** model family (mid-to-large dense sizes or MoE variants)
-- Comparable modern **12B – 32B+ dense or MoE models** like **Muse Glimmer**, **Inkling 2**
+- Comparable modern 12B – 32B+ dense or MoE models like **Muse Glimmer** or **Inkling 2**
 
 If your hardware limits you to smaller sizes (~8B–12B), pick the newest generation you can run and keep expectations realistic on complex tool chains and very long sessions.
 
