@@ -36,15 +36,15 @@ Lethe Chat refuses to choose. It is built so a character can **live with you for
 
 ---
 
-## 🧠 A character that actually knows you
+## 🧠 Characters who actually know you
 
 An LLM forgets everything that falls out of its context window. Lethe Chat fixes that with a **five-tier memory system** that works the way a person's memory does:
 
-- **Right now** — the live conversation, in full detail.
-- **Last week** — a clear summary of each recent session, like a running diary.
+- **Right now** — the live conversation in full detail.
+- **Last weeks** — a clear summary of each recent session, like a running diary.
 - **Months ago** — broad strokes, automatically condensed into week, month and quarter summaries.
-- **You** — stable facts (your job, your cat's name, your preferences) are simply *known*, all the time, deduplicated and updated as they change.
-- **Everything else** — a searchable memory vault that searches **coherent session summaries** (not noisy raw chat fragments) paired with a fact two-hop lookup and keyword triggers, surfacing whole past conversations right when they become relevant.
+- **You** — stable facts (your job, your cat's name, your preferences) are simply *learned* with each session, deduplicated and updated as they change.
+- **Everything else** — a memory vault that searches **coherent session summaries** (not noisy raw chat fragments) paired with a fact two-hop lookup and keyword triggers, surfacing whole past conversations when they become relevant.
 
 Instead of silently re-compressing one endless chat thread over and over at 80% context, Lethe Chat archives clean **sessions** once and rolls them up across calendar boundaries. The result: a character that says *"back in spring, when you were stressed about your exams..."* — and means it.
 
@@ -63,13 +63,13 @@ Step away from your desk, and your persona doesn't just freeze. Leave the app ru
 - **Journal** — writes a daily first-person diary entry, building its own perspective on your shared history.
 - **Goals** — develops intentions for your next conversations.
 
-Come back after three days, and the greeting feels different than after twenty minutes. It knows how long you were gone.
+Come back after a few days and the greeting will feels different than after twenty minutes.
 
 [**Read about the background agent →**](docs/background-agent.md)
 
 ---
 
-## 🛠️ Not just a pretty face
+## 🛠️ Agent Harness
 
 Under the persona sits a complete agent harness:
 
@@ -85,7 +85,7 @@ Under the persona sits a complete agent harness:
 
 ---
 
-## 🔒 Local. Encrypted if you want it. Yours.
+## 🔒 100% Local, with optional encryption.
 
 - **Local by design** — llama.cpp, KoboldCpp, LM Studio, or a model loaded directly into the app. No accounts, no telemetry, no cloud. Even the memory embeddings are computed on your machine.
 - **Encrypted if you want it** — password-protect a character and its chat logs and memories are sealed with **AES-GCM**. Without the password, the data is gone. That's the point.
@@ -95,7 +95,7 @@ Under the persona sits a complete agent harness:
 
 ---
 
-## ⚡ One click from model file to conversation
+## ⚡ One unified app
 
 Lethe Chat **downloads and manages llama.cpp for you**. The built-in Setup Wizard detects your GPU and fetches official Windows builds from GitHub releases (or points to your existing `llama-server.exe`), then:
 
@@ -173,7 +173,7 @@ A memory system you can't inspect is a black box. Lethe Chat opens it up:
 | **OpenAI-compatible** | LM Studio, Text Generation WebUI, and friends. |
 | **Internal** | Run a GGUF model directly inside the app, no server needed. |
 
-## 🔎 Requirements and honest limits
+## 🔎 Requirements and limits
 
 - Windows 10+, a local or LAN backend, and enough context for the memory system (**6K+ tokens** used at baseline before live chat or tools): plan for **16K** for solo chat, or **24K–32K+** with tools, reasoning, or group chats
 - The memory system leans heavily on the model: skip pre-mid-2025 or tiny "nano" models — modern models like **Gemma 4 31B** or **Qwen 3+** are the kind of baseline you want
