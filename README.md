@@ -15,7 +15,6 @@ A persona-first chat harness for Windows: months-long memory, background agents,
 
 </div>
 
----
 
 ## Why Lethe Chat?
 
@@ -34,7 +33,8 @@ Lethe Chat refuses to choose. It is built so a character can **live with you for
 | Local-first, no accounts, no telemetry | ✅ | varies | ✅ |
 | Optional AES-GCM encrypted data | ❌ | ❌ | ✅ |
 
----
+
+
 
 ## 🧠 Characters who actually know you
 
@@ -53,7 +53,7 @@ Instead of silently re-compressing one endless chat thread over and over at 80% 
 <!-- SCREENSHOT: Memory Browser window. Save as docs/screenshots/memory-browser.png -->
 <p align="center"><img src="docs/screenshots/memory-browser.png" alt="Memory Browser" width="800"/></p>
 
----
+
 
 ## 🌙 Alive while you're away
 
@@ -67,7 +67,6 @@ Come back after a few days and the greeting will feels different than after twen
 
 [**Read about the background agent →**](docs/background-agent.md)
 
----
 
 ## 🛠️ Agent Harness
 
@@ -83,7 +82,6 @@ Under the persona sits a complete agent harness:
 
 [**Read about tools and skills →**](docs/tools-and-skills.md)
 
----
 
 ## 🔒 100% Local, with optional encryption.
 
@@ -93,7 +91,6 @@ Under the persona sits a complete agent harness:
 
 [**Read about privacy →**](docs/privacy-and-encryption.md)
 
----
 
 ## ⚡ One unified app
 
@@ -109,7 +106,6 @@ Lethe Chat **downloads and manages llama.cpp for you**. The built-in Setup Wizar
 <!-- SCREENSHOT: model library / llama.cpp management. Save as docs/screenshots/model-library.png -->
 <p align="center"><img src="docs/screenshots/model-library.png" alt="Model library" width="800"/></p>
 
----
 
 ## 🎭 Roleplay done right
 
@@ -122,7 +118,6 @@ Lethe Chat **downloads and manages llama.cpp for you**. The built-in Setup Wizar
 
 [**Read about characters and roleplay →**](docs/characters-and-roleplay.md)
 
----
 
 ## 🔍 See everything it does
 
@@ -135,7 +130,6 @@ A memory system you can't inspect is a black box. Lethe Chat opens it up:
 
 [**Read about transparency →**](docs/transparency-and-control.md)
 
----
 
 ## 📸 Gallery
 
@@ -154,7 +148,6 @@ A memory system you can't inspect is a black box. Lethe Chat opens it up:
   <img src="docs/screenshots/welcome-back.png" alt="Welcome back" width="45%"/>
 </p>
 
----
 
 ## 🚀 Getting started
 
@@ -173,6 +166,7 @@ A memory system you can't inspect is a black box. Lethe Chat opens it up:
 | **OpenAI-compatible** | LM Studio, Text Generation WebUI, and friends. |
 | **Internal** | Run a GGUF model directly inside the app, no server needed. |
 
+
 ## 🔎 Requirements and limits
 
 - Windows 10+, a local or LAN backend, and enough context for the memory system (**6K+ tokens** used at baseline before live chat or tools): plan for **16K** for solo chat, or **24K–32K+** with tools, reasoning, or group chats
@@ -180,6 +174,7 @@ A memory system you can't inspect is a black box. Lethe Chat opens it up:
 - Tool calling needs a chat-mode backend; TTS is KoboldCpp-only; embeddings are English-oriented
 
 [**Models, context & token budgets →**](docs/models-and-context.md) · [**Full limitations list →**](docs/limitations.md) · [**Recommended models (Hugging Face collections) →**](https://huggingface.co/SerialKicked/collections)
+
 
 ## 📖 Documentation
 
@@ -190,6 +185,7 @@ The full documentation lives in [`docs/`](docs/README.md):
 **The Persona** — [Background Agent](docs/background-agent.md) · [Characters & Roleplay](docs/characters-and-roleplay.md) · [Group Chats](docs/group-chats.md)
 **The Harness** — [Tools, Skills & Agents](docs/tools-and-skills.md) · [llama.cpp Management](docs/llamacpp-management.md)
 **The Fine Print** — [Privacy & Encryption](docs/privacy-and-encryption.md) · [Transparency & Control](docs/transparency-and-control.md) · [Limitations](docs/limitations.md)
+
 
 ## License
 
