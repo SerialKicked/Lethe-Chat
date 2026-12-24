@@ -36,7 +36,7 @@ namespace LetheChat.Forms
             panel3 = new Panel();
             btSave = new Button();
             panel1 = new Panel();
-            ed_editsys_prefix = new TextBox();
+            ed_header = new TextBox();
             label55 = new Label();
             ed_editsys_worldinfo = new TextBox();
             label54 = new Label();
@@ -47,10 +47,16 @@ namespace LetheChat.Forms
             ed_editsys_prompt = new TextBox();
             collapsibleGroupBox1 = new CollapsibleGroupBox();
             collapsibleGroupBox2 = new CollapsibleGroupBox();
-            ed_corefacts = new TextBox();
-            label1 = new Label();
+            ed_periodhistory = new TextBox();
+            label5 = new Label();
+            ed_recent = new TextBox();
+            label4 = new Label();
+            ed_subheader = new TextBox();
+            label3 = new Label();
             ed_selfedit = new TextBox();
             label2 = new Label();
+            ed_corefacts = new TextBox();
+            label1 = new Label();
             PanMenu.SuspendLayout();
             collapsibleGroupBox1.SuspendLayout();
             collapsibleGroupBox2.SuspendLayout();
@@ -127,22 +133,22 @@ namespace LetheChat.Forms
             panel1.Size = new Size(234, 10);
             panel1.TabIndex = 53;
             // 
-            // ed_editsys_prefix
+            // ed_header
             // 
-            ed_editsys_prefix.BorderStyle = BorderStyle.FixedSingle;
-            ed_editsys_prefix.Location = new Point(15, 196);
-            ed_editsys_prefix.Name = "ed_editsys_prefix";
-            ed_editsys_prefix.Size = new Size(339, 24);
-            ed_editsys_prefix.TabIndex = 7;
+            ed_header.BorderStyle = BorderStyle.FixedSingle;
+            ed_header.Location = new Point(15, 386);
+            ed_header.Name = "ed_header";
+            ed_header.Size = new Size(339, 24);
+            ed_header.TabIndex = 7;
             // 
             // label55
             // 
             label55.AutoSize = true;
-            label55.Location = new Point(15, 176);
+            label55.Location = new Point(15, 366);
             label55.Name = "label55";
-            label55.Size = new Size(143, 17);
+            label55.Size = new Size(97, 17);
             label55.TabIndex = 6;
-            label55.Text = "Category Section Prefix";
+            label55.Text = "Section Header";
             // 
             // ed_editsys_worldinfo
             // 
@@ -157,9 +163,9 @@ namespace LetheChat.Forms
             label54.AutoSize = true;
             label54.Location = new Point(15, 129);
             label54.Name = "label54";
-            label54.Size = new Size(143, 17);
+            label54.Size = new Size(150, 17);
             label54.TabIndex = 4;
-            label54.Text = "Memory Section Title";
+            label54.Text = "Contextual Memory Title";
             // 
             // ed_editsys_dialogs
             // 
@@ -198,11 +204,11 @@ namespace LetheChat.Forms
             // ed_editsys_prompt
             // 
             ed_editsys_prompt.BorderStyle = BorderStyle.FixedSingle;
-            ed_editsys_prompt.Location = new Point(15, 35);
+            ed_editsys_prompt.Location = new Point(15, 36);
             ed_editsys_prompt.Multiline = true;
             ed_editsys_prompt.Name = "ed_editsys_prompt";
             ed_editsys_prompt.ScrollBars = ScrollBars.Vertical;
-            ed_editsys_prompt.Size = new Size(586, 422);
+            ed_editsys_prompt.Size = new Size(586, 421);
             ed_editsys_prompt.TabIndex = 0;
             // 
             // collapsibleGroupBox1
@@ -214,7 +220,7 @@ namespace LetheChat.Forms
             collapsibleGroupBox1.Location = new Point(240, 12);
             collapsibleGroupBox1.Name = "collapsibleGroupBox1";
             collapsibleGroupBox1.Padding = new Padding(12, 32, 12, 10);
-            collapsibleGroupBox1.Size = new Size(616, 470);
+            collapsibleGroupBox1.Size = new Size(616, 471);
             collapsibleGroupBox1.TabIndex = 4;
             collapsibleGroupBox1.Text = "Main Prompt (intro, char and user bio)";
             // 
@@ -222,11 +228,17 @@ namespace LetheChat.Forms
             // 
             collapsibleGroupBox2.BackColor = Color.FromArgb(37, 37, 37);
             collapsibleGroupBox2.CanCollapse = false;
+            collapsibleGroupBox2.Controls.Add(ed_periodhistory);
+            collapsibleGroupBox2.Controls.Add(label5);
+            collapsibleGroupBox2.Controls.Add(ed_recent);
+            collapsibleGroupBox2.Controls.Add(label4);
+            collapsibleGroupBox2.Controls.Add(ed_subheader);
+            collapsibleGroupBox2.Controls.Add(label3);
             collapsibleGroupBox2.Controls.Add(ed_selfedit);
             collapsibleGroupBox2.Controls.Add(label2);
             collapsibleGroupBox2.Controls.Add(ed_corefacts);
             collapsibleGroupBox2.Controls.Add(label1);
-            collapsibleGroupBox2.Controls.Add(ed_editsys_prefix);
+            collapsibleGroupBox2.Controls.Add(ed_header);
             collapsibleGroupBox2.Controls.Add(label52);
             collapsibleGroupBox2.Controls.Add(label55);
             collapsibleGroupBox2.Controls.Add(ed_editsys_scenario);
@@ -238,26 +250,60 @@ namespace LetheChat.Forms
             collapsibleGroupBox2.Location = new Point(862, 12);
             collapsibleGroupBox2.Name = "collapsibleGroupBox2";
             collapsibleGroupBox2.Padding = new Padding(12, 32, 12, 10);
-            collapsibleGroupBox2.Size = new Size(369, 470);
+            collapsibleGroupBox2.Size = new Size(369, 471);
             collapsibleGroupBox2.TabIndex = 5;
             collapsibleGroupBox2.Text = "Section Titles";
             // 
-            // ed_corefacts
+            // ed_periodhistory
             // 
-            ed_corefacts.BorderStyle = BorderStyle.FixedSingle;
-            ed_corefacts.Location = new Point(15, 243);
-            ed_corefacts.Name = "ed_corefacts";
-            ed_corefacts.Size = new Size(339, 24);
-            ed_corefacts.TabIndex = 9;
+            ed_periodhistory.BorderStyle = BorderStyle.FixedSingle;
+            ed_periodhistory.Location = new Point(15, 339);
+            ed_periodhistory.Name = "ed_periodhistory";
+            ed_periodhistory.Size = new Size(339, 24);
+            ed_periodhistory.TabIndex = 17;
             // 
-            // label1
+            // label5
             // 
-            label1.AutoSize = true;
-            label1.Location = new Point(15, 223);
-            label1.Name = "label1";
-            label1.Size = new Size(100, 17);
-            label1.TabIndex = 8;
-            label1.Text = "Core User Facts";
+            label5.AutoSize = true;
+            label5.Location = new Point(15, 319);
+            label5.Name = "label5";
+            label5.Size = new Size(175, 17);
+            label5.TabIndex = 16;
+            label5.Text = "Long Term History (optional)";
+            // 
+            // ed_recent
+            // 
+            ed_recent.BorderStyle = BorderStyle.FixedSingle;
+            ed_recent.Location = new Point(15, 196);
+            ed_recent.Name = "ed_recent";
+            ed_recent.Size = new Size(339, 24);
+            ed_recent.TabIndex = 15;
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Location = new Point(15, 176);
+            label4.Name = "label4";
+            label4.Size = new Size(92, 17);
+            label4.TabIndex = 14;
+            label4.Text = "Recent History";
+            // 
+            // ed_subheader
+            // 
+            ed_subheader.BorderStyle = BorderStyle.FixedSingle;
+            ed_subheader.Location = new Point(15, 433);
+            ed_subheader.Name = "ed_subheader";
+            ed_subheader.Size = new Size(339, 24);
+            ed_subheader.TabIndex = 13;
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Location = new Point(15, 413);
+            label3.Name = "label3";
+            label3.Size = new Size(123, 17);
+            label3.TabIndex = 12;
+            label3.Text = "Sub-section Header";
             // 
             // ed_selfedit
             // 
@@ -275,6 +321,23 @@ namespace LetheChat.Forms
             label2.Size = new Size(155, 17);
             label2.TabIndex = 10;
             label2.Text = "Inner Thoughts (optional)";
+            // 
+            // ed_corefacts
+            // 
+            ed_corefacts.BorderStyle = BorderStyle.FixedSingle;
+            ed_corefacts.Location = new Point(15, 243);
+            ed_corefacts.Name = "ed_corefacts";
+            ed_corefacts.Size = new Size(339, 24);
+            ed_corefacts.TabIndex = 9;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(15, 223);
+            label1.Name = "label1";
+            label1.Size = new Size(160, 17);
+            label1.TabIndex = 8;
+            label1.Text = "Core User Facts (optional)";
             // 
             // SysPromptForm
             // 
@@ -309,7 +372,7 @@ namespace LetheChat.Forms
         private Button btSave;
         private TextBox edFileName;
         private Controls.ModernListBox listPrompt;
-        private TextBox ed_editsys_prefix;
+        private TextBox ed_header;
         private Label label55;
         private TextBox ed_editsys_worldinfo;
         private Label label54;
@@ -326,5 +389,11 @@ namespace LetheChat.Forms
         private Label label1;
         private TextBox ed_selfedit;
         private Label label2;
+        private TextBox ed_subheader;
+        private Label label3;
+        private TextBox ed_recent;
+        private Label label4;
+        private TextBox ed_periodhistory;
+        private Label label5;
     }
 }

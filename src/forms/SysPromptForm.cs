@@ -50,9 +50,12 @@ namespace LetheChat.Forms
             ed_editsys_worldinfo.Text = selected.WorldInfoTitle.Replace("\n", "\\n");
             ed_editsys_scenario.Text = selected.ScenarioTitle.Replace("\n", "\\n");
             ed_editsys_dialogs.Text = selected.DialogsTitle.Replace("\n", "\\n");
-            ed_editsys_prefix.Text = selected.CategorySeparator.Replace("\n", "\\n");
+            ed_header.Text = selected.CategorySeparator.Replace("\n", "\\n");
+            ed_subheader.Text = selected.SubCategorySeparator.Replace("\n", "\\n");
             ed_corefacts.Text = selected.CoreFactsTitle.Replace("\n", "\\n");
             ed_selfedit.Text = selected.SelfEditTitle.Replace("\n", "\\n");
+            ed_recent.Text = selected.SessionHistoryTitle.Replace("\n", "\\n");
+            ed_periodhistory.Text = selected.PeriodHistoryTitle.Replace("\n", "\\n");
             edFileName.Text = selected.UniqueName;
         }
 
@@ -73,9 +76,13 @@ namespace LetheChat.Forms
                 WorldInfoTitle = ed_editsys_worldinfo.Text.Replace("\\n", "\n"),
                 ScenarioTitle = ed_editsys_scenario.Text.Replace("\\n", "\n"),
                 DialogsTitle = ed_editsys_dialogs.Text.Replace("\\n", "\n"),
-                CategorySeparator = ed_editsys_prefix.Text.Replace("\\n", "\n"),
+                CategorySeparator = ed_header.Text.Replace("\\n", "\n"),
+                SessionHistoryTitle = ed_recent.Text.Replace("\\n", "\n"),
+                SubCategorySeparator = ed_subheader.Text.Replace("\\n", "\n"),
                 CoreFactsTitle = ed_corefacts.Text.Replace("\\n", "\n"),
                 SelfEditTitle = ed_selfedit.Text.Replace("\\n", "\n"),
+                PeriodHistoryTitle = ed_periodhistory.Text.Replace("\\n", "\n"),
+                
             };
         }
 
