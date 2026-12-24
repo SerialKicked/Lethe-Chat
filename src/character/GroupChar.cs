@@ -25,8 +25,6 @@ namespace LetheChat.Files
 
         [JsonIgnore] public TimedLockPlugin LockManager => PrimaryBot?.LockManager ?? throw new InvalidOperationException("No primary bot set.");
         [JsonIgnore] public ToggleMonitorSettings LockSettings { get => PrimaryBot?.LockSettings ?? throw new InvalidOperationException("No primary bot set."); set => PrimaryBot!.LockSettings = value; }
-        [JsonIgnore] public string PointSystem { get => PrimaryBot?.PointSystem ?? throw new InvalidOperationException("No primary bot set."); set => PrimaryBot!.PointSystem = value; }
-        [JsonIgnore] public int PointValue { get => PrimaryBot?.PointValue ?? throw new InvalidOperationException("No primary bot set."); set => PrimaryBot!.PointValue = value; }
 
         [JsonIgnore] public Image Portrait => GetPortrait();
         [JsonIgnore] public bool Protected { get => PrimaryBot?.Protected ?? false; set => PrimaryBot!.Protected = value; }
@@ -36,12 +34,6 @@ namespace LetheChat.Files
 
         [JsonIgnore] CharBrain ICharacter.Brain => PrimaryBot?.Brain ?? throw new InvalidOperationException("No primary bot set.");
 
-        [JsonIgnore]
-        public PointSystem MyPoints
-        {
-            get => PrimaryBot?.MyPoints ?? throw new InvalidOperationException("No primary bot set.");
-            set => PrimaryBot!.MyPoints = value;
-        }
 
         // === New helper properties for MainForm ===
         [JsonIgnore] public bool HasQueuedResponses => _responseQueue.Count > 0;
@@ -80,7 +72,6 @@ namespace LetheChat.Files
 
         public override void EndChat(bool backup = false)
         {
-            PrimaryBot?.PointValue = PrimaryBot.MyPoints.PointCount;
             base.EndChat(backup);
         }
 

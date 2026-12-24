@@ -36,9 +36,6 @@ namespace LetheChat.Forms
             num_selfedittokens = new ModernNumericUpDown();
             ed_selfedit = new TextBox();
             label12 = new Label();
-            num_ptvalue = new ModernNumericUpDown();
-            cb_pointsystems = new ModernComboBox();
-            label14 = new Label();
             ed_outetts = new TextBox();
             label11 = new Label();
             label8 = new Label();
@@ -209,41 +206,6 @@ namespace LetheChat.Forms
             label12.Size = new Size(373, 15);
             label12.TabIndex = 0;
             label12.Text = "Optional system prompt field (char allowed to edit after each session)";
-            // 
-            // num_ptvalue
-            // 
-            num_ptvalue.BackColor = Color.FromArgb(64, 64, 64);
-            num_ptvalue.BorderStyle = BorderStyle.FixedSingle;
-            num_ptvalue.Font = new Font("Segoe UI", 9F);
-            num_ptvalue.Location = new Point(305, 250);
-            num_ptvalue.Maximum = new decimal(new int[] { 10000000, 0, 0, 0 });
-            num_ptvalue.Minimum = new decimal(new int[] { 10000000, 0, 0, int.MinValue });
-            num_ptvalue.Name = "num_ptvalue";
-            num_ptvalue.Padding = new Padding(1);
-            num_ptvalue.Size = new Size(120, 23);
-            num_ptvalue.TabIndex = 4;
-            // 
-            // cb_pointsystems
-            // 
-            cb_pointsystems.BackColor = Color.FromArgb(64, 64, 64);
-            cb_pointsystems.DropDownHeight = 180;
-            cb_pointsystems.Font = new Font("Segoe UI", 9.25F);
-            cb_pointsystems.Location = new Point(15, 250);
-            cb_pointsystems.MaxDropDownItems = 10;
-            cb_pointsystems.Name = "cb_pointsystems";
-            cb_pointsystems.Padding = new Padding(1);
-            cb_pointsystems.Size = new Size(284, 23);
-            cb_pointsystems.TabIndex = 3;
-            // 
-            // label14
-            // 
-            label14.AutoSize = true;
-            label14.Font = new Font("Segoe UI", 9F);
-            label14.Location = new Point(15, 232);
-            label14.Name = "label14";
-            label14.Size = new Size(235, 15);
-            label14.TabIndex = 1;
-            label14.Text = "Optional point system (/pointhelp for help)";
             // 
             // ed_outetts
             // 
@@ -1040,11 +1002,8 @@ namespace LetheChat.Forms
             // 
             collapsibleGroupBox4.BackColor = Color.FromArgb(37, 38, 42);
             collapsibleGroupBox4.CanCollapse = false;
-            collapsibleGroupBox4.Controls.Add(num_ptvalue);
             collapsibleGroupBox4.Controls.Add(label8);
             collapsibleGroupBox4.Controls.Add(ckPassword);
-            collapsibleGroupBox4.Controls.Add(cb_pointsystems);
-            collapsibleGroupBox4.Controls.Add(label14);
             collapsibleGroupBox4.Controls.Add(num_minAFK);
             collapsibleGroupBox4.Controls.Add(ck_senseoftime);
             collapsibleGroupBox4.Controls.Add(ck_irldates);
@@ -1414,9 +1373,6 @@ namespace LetheChat.Forms
         private ModernNumericUpDown num_selfedittokens;
         private TextBox ed_selfedit;
         private Label label12;
-        private ModernComboBox cb_pointsystems;
-        private Label label14;
-        private ModernNumericUpDown num_ptvalue;
         private Button btRegenBio;
         private Panel panel1;
         private Button btSave;

@@ -21,7 +21,6 @@ namespace LetheChat
         public static Dictionary<string, WorldInfo> WorldInfos = [];
         public static Dictionary<string, SystemPrompt> SysPrompts = [];
         public static Dictionary<string, WebsiteDefinition> Websites = [];
-        public static Dictionary<string, PointSystem> Points = [];
 
         public static LocalModelDB LocalModels = new LocalModelDB();
 
@@ -73,7 +72,6 @@ namespace LetheChat
             WorldInfos = Load<WorldInfo>("data/worlds/", "*.json");
             SysPrompts = Load<SystemPrompt>("data/sysprompts/", "*.json");
             Websites = Load<WebsiteDefinition>("data/websites/", "*.json");
-            Points = Load<PointSystem>("data/pointsystems/", "*.json");
             LLMEngine.SkillManager.Load();
 
             if (File.Exists("modelDB.json"))

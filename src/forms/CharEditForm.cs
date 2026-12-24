@@ -78,8 +78,6 @@ namespace LetheChat.Forms
             _toolTip.SetToolTip(ck_senseoftime,    Desc<BasePersona>(nameof(BasePersona.SenseOfTime)));
             _toolTip.SetToolTip(ck_irldates,       Desc<BasePersona>(nameof(BasePersona.DatesInSessionSummaries)));
             _toolTip.SetToolTip(ckPassword,        Desc<Character>(nameof(Character.Protected)));
-            _toolTip.SetToolTip(cb_pointsystems,   Desc<Character>(nameof(Character.PointSystem)));
-            _toolTip.SetToolTip(num_ptvalue,       Desc<Character>(nameof(Character.PointValue)));
             _toolTip.SetToolTip(num_minAFK,        Desc<Brain>(nameof(Brain.HoursBeforeAFK)));
             _toolTip.SetToolTip(num_selfedittokens,Desc<BasePersona>(nameof(BasePersona.SelfEditTokens)));
             _toolTip.SetToolTip(ed_selfedit,       Desc<BasePersona>(nameof(BasePersona.SelfEditField)));
@@ -107,11 +105,6 @@ namespace LetheChat.Forms
             foreach (var item in DataFiles.Characters)
             {
                 cb_charlist.Items.Add(item.Value.UniqueName);
-            }
-            cb_pointsystems.Items.Clear();
-            foreach (var item in DataFiles.Points)
-            {
-                cb_pointsystems.Items.Add(item.Key);
             }
 
             var idwant = 0;
@@ -161,8 +154,6 @@ namespace LetheChat.Forms
             mychar.SelfEditField = ed_selfedit.Text.ToLinuxFormat();
             mychar.Icon = cb_icon.SelectedText ?? string.Empty;
             mychar.Worlds = [.. ckl_worldinfo.CheckedItems.Cast<string>()];
-            mychar.PointSystem = cb_pointsystems.SelectedItem?.ToString() ?? string.Empty;
-            mychar.PointValue = (int)num_ptvalue.Value;
             mychar.DatesInSessionSummaries = ck_irldates.Checked;
             mychar.Protected = ckPassword.Checked;
             mychar.UniqueName = edFilename.Text;
@@ -215,7 +206,6 @@ namespace LetheChat.Forms
             ck_senseoftime.Checked = selectedCharacter.SenseOfTime;
             num_selfedittokens.Value = selectedCharacter.SelfEditTokens;
             ed_selfedit.Text = selectedCharacter.SelfEditField.ToWinFormat();
-            num_ptvalue.Value = selectedCharacter.PointValue;
             ck_irldates.Checked = selectedCharacter.DatesInSessionSummaries;
             ckPassword.Checked = selectedCharacter.Protected;
             ckMoodSystem.Checked = selectedCharacter.Brain.MoodHandling;
@@ -268,8 +258,6 @@ namespace LetheChat.Forms
 
             // set cb_icon item index to the one that matches the selected character icon
             cb_icon.SelectedIndex = cb_icon.Items.IndexOf(selectedCharacter.Icon);
-
-            cb_pointsystems.SelectedIndex = !string.IsNullOrWhiteSpace(selectedCharacter.PointSystem) && DataFiles.Points.ContainsKey(selectedCharacter.PointSystem) ? cb_pointsystems.Items.IndexOf(selectedCharacter.PointSystem) : -1;
 
             edSchedulePrefix.Text = selectedCharacter.Brain.DailySchedulePrefix;
             edSunday.Text = selectedCharacter.Brain.DailySchedule[(int)DayOfWeek.Sunday] ?? string.Empty;

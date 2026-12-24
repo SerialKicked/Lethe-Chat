@@ -5,12 +5,12 @@
 Each character is a self-contained persona with its own configuration:
 
 - bio, mini bio (used for group chats and `/charlist`), first messages, default scenario, and avatar
-- system prompt and writing guidance
+- optional per-character system prompt and writing style guidelines
 - lorebooks
 - TTS voice (KoboldCpp only)
 - allowed tools and background tasks, with per-task configuration (see [Tools, Skills and Agents](tools-and-skills.md) and [The Background Agent](background-agent.md))
 - sense of time, IRL dates in summaries, mood system, daily schedule, and self-maintained personal notes
-- optional point system and timer plugin
+- optional timer plugin
 - password protection (see [Privacy and Encryption](privacy-and-encryption.md))
 
 Characters own their history and their memories. Switching characters switches the whole world: sessions, facts, journals, and recalled topics are all per character.

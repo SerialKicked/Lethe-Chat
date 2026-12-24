@@ -37,14 +37,6 @@ namespace LetheChat.Files
         [Description("Voice ID that will be used by text-to-speech for this character (if enabled, only available with KoboldCpp).")]
         public string TTSVoice { get; set; } = string.Empty;
 
-        /// <summary> Reference to the point system </summary>
-        [Description("Reference to the point system this character uses (optional). See documentation.")]
-        public string PointSystem { get; set; } = string.Empty;
-
-        /// <summary> Current point value </summary>
-        [Description("Current points availables. See documentation.")]
-        public int PointValue { get; set; } = 0;
-
         /// <summary> Whether this character's brain and chatlog files should be encrypted at rest </summary>
         [Description("If set to true, this character's memory (brain) and chatlog files will be strongly encrypted behind a password. You will be prompted to enter a password when starting a chat with this character. If you forget the password, you will lose access to the character's history and memories permanently: there no recovery options.")]
         public bool Protected { get; set; } = false;
@@ -52,7 +44,6 @@ namespace LetheChat.Files
         [Description("Toogle plugin. See documentation.")]
         public ToggleMonitorSettings LockSettings { get; set; } = new ToggleMonitorSettings();
 
-        [JsonIgnore] public PointSystem MyPoints { get; set; } = new();
         [JsonIgnore] private string? _password;
         [JsonIgnore] public TimedLockPlugin LockManager { get; private set; }
 
@@ -90,12 +81,6 @@ namespace LetheChat.Files
             {
                 item.Enabled = Plugins.Contains(item.PluginID);
             }
-            if (!string.IsNullOrEmpty(PointSystem))
-            {
-                if (DataFiles.Points.TryGetValue(PointSystem, out var ps))
-                    MyPoints = ps.Copy<PointSystem>()!;
-                MyPoints.PointCount = PointValue;
-            }
             // Load World Data
             MyWorlds = [.. DataFiles.WorldInfos.Values.Where(wi => Worlds.Contains(wi.UniqueName))];
         }
@@ -106,7 +91,6 @@ namespace LetheChat.Files
             {
                 return; // User cancelled, skip saving
             }
-            PointValue = MyPoints.PointCount;
             base.EndChat(backup);
             // if the setting is enabled, forget the password when switching bots (will ask each switch)
             if (Program.Settings.AlwaysForcePasswordOnBotSwitch)
