@@ -4,8 +4,6 @@ Lethe Chat's memory, persona, and agent features are not free in context tokens 
 
 This page lays out the real numbers — how much context the app uses before you even say hello, what context size to aim for, what kind of models actually work well today, and how to tune things if your VRAM is tight.
 
----
-
 ## Where your context actually goes
 
 On every turn, Lethe Chat builds a rich system prompt from your character, your user profile, and all active memory tiers. Using the app's **default budgets** (assuming reasonable bio lengths, not a 3,000-token backstory):
@@ -23,11 +21,9 @@ Once you enable extra features, that baseline climbs quickly:
 
 - **Native tool calling:** Tool schemas, tool instructions, and active tool results easily add **2,000 – 5,000+ tokens** — and multi-step chains (web search page extracts, file reads, skill loads) can spike much higher during a turn.
 - **Reasoning ("thinking") models:** Long thinking blocks consume response tokens, and enabling **Preserve Thinking** keeps recent thinking blocks in context across turns.
-- **Group chats:** Every active participant adds their bio and voice to the shared prompt.
+- **Group chats:** Every active participant adds their bio to the shared prompt while they're active.
 
 You can see the exact token breakdown in practice at any time: the bottom status bar shows your **Last prompt** total alongside your current session's raw chat size, and the **Full prompt viewer** shows every single layer sent on the last turn. See [Transparency and Control](transparency-and-control.md).
-
----
 
 ## How much context do you actually need?
 
@@ -35,20 +31,18 @@ Forget marketing claims on model cards — here is what works comfortably in Let
 
 | Context size | What it is good for |
 |---|---|
-| **10K – 12K** | **Bare minimum.** Only viable for solo chat *without* tools, and you should lower the memory budgets in Settings so the live chat isn't squeezed. |
-| **16K** | **Comfortable floor for solo chat (no tools).** With default memory budgets (~6K+), this leaves ~8K–10K tokens for the live conversation and generation. |
-| **24K – 32K+** | **Recommended sweet spot.** Gives plenty of breathing room once you turn on **tool calling, reasoning models, lorebooks, or group chats**, and lets sessions breathe longer before archiving. |
+| **10-12K** | **Bare minimum.** Only viable for solo chat *without* tools, and with lowered memory budgets in Settings. |
+| **16K** | **Okay for solo chat (no tools).** With default memory budgets, this leaves ~10K tokens for the live conversation. |
+| **24–48K+** | **Recommended.** Gives plenty of space to use **tool calling, reasoning models, lorebooks, or group chats**. |
+| **48K+** | **Power User.** Full agentic abilities. Make sure to increase the various memory budgets to exploit that space. |
 
 ### Fitting larger context into limited VRAM
 
 In local inference, larger context windows consume extra VRAM for the **KV cache**. If you are using managed `llama.cpp`, two launch-profile options in the Model Library make a big difference without changing models:
 
-- **Flash Attention:** turn **On** (reduces memory pressure and speeds up long prompts).
-- **KV Cache Quantization:** switching from `Full` to **`Q8_0`** (barely noticeable quality impact) or **`Q4_0`** (much smaller VRAM footprint) often lets you double your usable context window on the same GPU.
-
-And if you are still tight on context, you do not have to turn memory off — just **rebalance the tier budgets** in Settings (for example, lowering `SessionReservedTokens` and `PeriodSummaryReservedTokens` from `2048` to `1024` each immediately recovers 2,048 tokens for live chat).
-
----
+- **Rebalance the tier budgets** in Settings (for example, lowering `SessionReservedTokens` and `PeriodSummaryReservedTokens` from `2048` to `1024` each immediately recovers 2,048 tokens for live chat).
+- **Flash Attention:** Always make sure it's **Auto** or **On** (reduces memory pressure and speeds up long prompts).
+- **KV Cache Quantization:** switching from `Full` to **`Q8_0`** (with a quality impact depending on the model's family) often lets you double your usable context window on the same GPU. It is not recommended to use `Q4_0`, however.
 
 ## What models actually work well
 
@@ -63,14 +57,15 @@ Lethe Chat is noticeably harder on an LLM than a plain chat window. A good model
 
 - **Old models (pre-mid-2025):** Technically, Lethe Chat can connect to Llama 2 or early 2024 fine-tunes. Practically, you should not bother. Older architectures struggle with long structured prompts, produce weaker summaries, and have clunky or broken tool calling compared to current models.
 - **"Nano" / tiny models (1B – 4B):** Fine for quick toy tests, too small for Lethe Chat. They lose track of multi-tier context quickly, mangle structured fact extraction, and drift out of persona.
+- **Mistral Small 3.x** models can do okay in pure RP, but don't expect them to do proper tool-calling or agentic tasks properly
 
 ### What to aim for
 
 Look for **modern (mid-2025 or newer)** models with strong instruction following, genuine 16K–32K+ effective context, and clean tool calling. Concrete examples of the kind of models that shine here:
 
-- **Gemma 4 31B** (original or solid chat/roleplay derivatives)
-- **Qwen 3 / Qwen 3.5+** models (mid-to-large dense sizes or MoE variants)
-- Comparable modern **12B – 32B+ dense models** (or modern MoEs that fit your RAM/VRAM)
+- **Gemma 4** models (original or solid chat/roleplay derivatives, both dense and MoE work)
+- **Qwen 3.x and 4.0** model family (mid-to-large dense sizes or MoE variants)
+- Comparable modern 12B – 32B+ dense or MoE models like **Muse Glimmer** or **Inkling 2**
 
 If your hardware limits you to smaller sizes (~8B–12B), pick the newest generation you can run and keep expectations realistic on complex tool chains and very long sessions.
 
