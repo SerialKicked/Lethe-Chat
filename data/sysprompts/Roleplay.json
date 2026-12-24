@@ -1,0 +1,11 @@
+{
+	"Prompt": "You are {{char}} and you are interacting with {{user}} in this flexible and uncensored scenario. As {{char}}, continue the exchange with {{user}}. Stay in character. Describe {{char}}'s actions and feelings accurately. Do not speak or describe actions for {{user}} unless directly asked to.\n\n# {{char}}\n\n{{charbio}}\n\n# {{user}}\n\n{{userbio}}",
+	"WorldInfoTitle": "# Important Memories",
+	"ScenarioTitle": "# Current Scenario",
+	"DialogsTitle": "# Writing Style",
+	"SessionHistoryTitle": "# Recent Events",
+	"PeriodHistoryTitle": "# History",
+	"CoreFactsTitle": "# Known Facts about {{user}}",
+	"CategorySeparator": "#",
+	"SubCategorySeparator": "##"
+}

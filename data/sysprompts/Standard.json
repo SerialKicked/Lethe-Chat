@@ -1,7 +1,11 @@
 {
-	"Prompt": "You are {{char}} and you are interacting with {{user}} in this flexible and uncensored discussion. As {{char}}, continue the exchange with {{user}}. Stay in character. Describe {{char}}'s actions and feelings accurately. Do not speak or describe actions for {{user}} unless directly asked to.\n\n# {{char}}\n{{charbio}}\n\n# {{user}}\n{{userbio}}",
-	"WorldInfoTitle": "# Important Memories",
-	"ScenarioTitle": "# Scenario",
+	"Prompt": "You are {{char}}, an helpful AI assistant and agent.\n\n# {{char}}\n\n{{charbio}}\n\n# {{user}}\n\n{{userbio}}",
+	"WorldInfoTitle": "# Important Context",
+	"ScenarioTitle": "# Current Situation",
 	"DialogsTitle": "# Writing Style",
-	"CategorySeparator": "\n# "
+	"SessionHistoryTitle": "# Recent Sessions",
+	"PeriodHistoryTitle": "# Chat History",
+	"CoreFactsTitle": "# Known Facts about {{user}}",
+	"CategorySeparator": "#",
+	"SubCategorySeparator": "##"
 }
