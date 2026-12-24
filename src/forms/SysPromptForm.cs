@@ -81,8 +81,7 @@ namespace LetheChat.Forms
                 SubCategorySeparator = ed_subheader.Text.Replace("\\n", "\n"),
                 CoreFactsTitle = ed_corefacts.Text.Replace("\\n", "\n"),
                 SelfEditTitle = ed_selfedit.Text.Replace("\\n", "\n"),
-                PeriodHistoryTitle = ed_periodhistory.Text.Replace("\\n", "\n"),
-                
+                PeriodHistoryTitle = ed_periodhistory.Text.Replace("\\n", "\n")              
             };
         }
 

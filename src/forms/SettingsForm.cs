@@ -16,6 +16,7 @@ using System.Drawing;
 using System.IO;
 using System.Text;
 using System.Windows.Forms;
+using LetheAISharp;
 
 namespace LetheChat.Forms
 {
@@ -439,6 +440,7 @@ namespace LetheChat.Forms
             ckGroupCommit.Checked = Program.Settings.CommitGroupSessionToSecondaryPersonaHistory;
             numAFKDelay.Value = (decimal)Program.Settings.BackgroundAgentMinInactivityTime.TotalHours;
             ckMergeSysMessages.Checked = Program.Settings.MergeSystemMessageInUserMessage;
+            edToolInstruct.Text = Program.Settings.ToolInstructions.ToWinFormat();
 
             // Audio
 
@@ -550,6 +552,7 @@ namespace LetheChat.Forms
                 Program.Settings.MergeSystemMessageInUserMessage = ckMergeSysMessages.Checked;
                 Program.Settings.PreserveThinking = ck_preservethinking.Checked;
                 Program.Settings.PreserveThinkingCount = (int)num_preservethinkingcount.Value;
+                Program.Settings.ToolInstructions = edToolInstruct.Text.ToLinuxFormat();
 
                 Program.Settings.BackendParallelToolCalls = cbParallel.SelectedIndex switch
                 {

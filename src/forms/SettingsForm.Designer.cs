@@ -238,9 +238,10 @@
             ck_audiodynamic = new LetheChat.Controls.ModernCheckBox();
             ck_audioenabled = new LetheChat.Controls.ModernCheckBox();
             tabTools = new TabPage();
-            btToolSettings = new Button();
             edToolinfo = new TextBox();
             collapsibleGroupBox15 = new LetheChat.Controls.CollapsibleGroupBox();
+            edToolInstruct = new TextBox();
+            label56 = new Label();
             panel27 = new Panel();
             numToolMemory = new LetheChat.Controls.ModernNumericUpDown();
             label43 = new Label();
@@ -250,6 +251,7 @@
             ckToolAlwaysAsk = new LetheChat.Controls.ModernCheckBox();
             ckAllowtools = new LetheChat.Controls.ModernCheckBox();
             collapsibleGroupBox14 = new LetheChat.Controls.CollapsibleGroupBox();
+            btToolSettings = new Button();
             cklToolsets = new LetheChat.Controls.ModernCheckedListBox();
             tabApp = new TabPage();
             collapsibleGroupBox13 = new LetheChat.Controls.CollapsibleGroupBox();
@@ -2939,7 +2941,6 @@
             // tabTools
             // 
             tabTools.BackColor = Color.FromArgb(37, 37, 37);
-            tabTools.Controls.Add(btToolSettings);
             tabTools.Controls.Add(edToolinfo);
             tabTools.Controls.Add(collapsibleGroupBox15);
             tabTools.Controls.Add(collapsibleGroupBox14);
@@ -2951,46 +2952,55 @@
             tabTools.TabIndex = 7;
             tabTools.Text = "Tools";
             // 
-            // btToolSettings
-            // 
-            btToolSettings.Enabled = false;
-            btToolSettings.FlatStyle = FlatStyle.Flat;
-            btToolSettings.Font = new Font("Segoe UI", 9F);
-            btToolSettings.Location = new Point(640, 478);
-            btToolSettings.Name = "btToolSettings";
-            btToolSettings.Size = new Size(146, 34);
-            btToolSettings.TabIndex = 45;
-            btToolSettings.Text = "Configure...";
-            btToolSettings.UseVisualStyleBackColor = true;
-            btToolSettings.Click += btToolSettings_Click;
-            // 
             // edToolinfo
             // 
             edToolinfo.BackColor = SystemColors.GrayText;
             edToolinfo.BorderStyle = BorderStyle.FixedSingle;
-            edToolinfo.Location = new Point(354, 179);
+            edToolinfo.Location = new Point(339, 284);
             edToolinfo.Multiline = true;
             edToolinfo.Name = "edToolinfo";
             edToolinfo.ReadOnly = true;
             edToolinfo.ScrollBars = ScrollBars.Vertical;
-            edToolinfo.Size = new Size(432, 291);
+            edToolinfo.Size = new Size(447, 228);
             edToolinfo.TabIndex = 44;
             // 
             // collapsibleGroupBox15
             // 
             collapsibleGroupBox15.BackColor = Color.FromArgb(37, 38, 42);
             collapsibleGroupBox15.CanCollapse = false;
+            collapsibleGroupBox15.Controls.Add(edToolInstruct);
+            collapsibleGroupBox15.Controls.Add(label56);
             collapsibleGroupBox15.Controls.Add(panel27);
             collapsibleGroupBox15.Controls.Add(panel26);
             collapsibleGroupBox15.Controls.Add(ckToolAlwaysAsk);
             collapsibleGroupBox15.Controls.Add(ckAllowtools);
             collapsibleGroupBox15.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            collapsibleGroupBox15.Location = new Point(354, 6);
+            collapsibleGroupBox15.Location = new Point(339, 6);
             collapsibleGroupBox15.Name = "collapsibleGroupBox15";
             collapsibleGroupBox15.Padding = new Padding(12, 32, 12, 10);
-            collapsibleGroupBox15.Size = new Size(432, 165);
+            collapsibleGroupBox15.Size = new Size(447, 270);
             collapsibleGroupBox15.TabIndex = 43;
             collapsibleGroupBox15.Text = "Tool-Calling Settings";
+            // 
+            // edToolInstruct
+            // 
+            edToolInstruct.Dock = DockStyle.Top;
+            edToolInstruct.Font = new Font("Segoe UI", 9F);
+            edToolInstruct.Location = new Point(12, 174);
+            edToolInstruct.Multiline = true;
+            edToolInstruct.Name = "edToolInstruct";
+            edToolInstruct.ScrollBars = ScrollBars.Vertical;
+            edToolInstruct.Size = new Size(423, 83);
+            edToolInstruct.TabIndex = 60;
+            // 
+            // label56
+            // 
+            label56.Dock = DockStyle.Top;
+            label56.Location = new Point(12, 156);
+            label56.Name = "label56";
+            label56.Size = new Size(423, 18);
+            label56.TabIndex = 59;
+            label56.Text = "System Instructions when toolcalls are enabled";
             // 
             // panel27
             // 
@@ -3001,7 +3011,7 @@
             panel27.Margin = new Padding(8);
             panel27.Name = "panel27";
             panel27.Padding = new Padding(8);
-            panel27.Size = new Size(408, 36);
+            panel27.Size = new Size(423, 36);
             panel27.TabIndex = 56;
             // 
             // numToolMemory
@@ -3035,7 +3045,7 @@
             panel26.Margin = new Padding(8);
             panel26.Name = "panel26";
             panel26.Padding = new Padding(8);
-            panel26.Size = new Size(408, 36);
+            panel26.Size = new Size(423, 36);
             panel26.TabIndex = 57;
             // 
             // numToolLimit
@@ -3066,7 +3076,7 @@
             ckToolAlwaysAsk.Font = new Font("Segoe UI", 9F);
             ckToolAlwaysAsk.Location = new Point(12, 58);
             ckToolAlwaysAsk.Name = "ckToolAlwaysAsk";
-            ckToolAlwaysAsk.Size = new Size(408, 26);
+            ckToolAlwaysAsk.Size = new Size(423, 26);
             ckToolAlwaysAsk.TabIndex = 58;
             ckToolAlwaysAsk.Text = "Always ask for confirmation before running tools";
             ckToolAlwaysAsk.UseVisualStyleBackColor = true;
@@ -3077,7 +3087,7 @@
             ckAllowtools.Font = new Font("Segoe UI", 9F);
             ckAllowtools.Location = new Point(12, 32);
             ckAllowtools.Name = "ckAllowtools";
-            ckAllowtools.Size = new Size(408, 26);
+            ckAllowtools.Size = new Size(423, 26);
             ckAllowtools.TabIndex = 2;
             ckAllowtools.Text = "Allow tool-call (if the model and backend are compatible)";
             ckAllowtools.UseVisualStyleBackColor = true;
@@ -3085,23 +3095,37 @@
             // collapsibleGroupBox14
             // 
             collapsibleGroupBox14.BackColor = Color.FromArgb(37, 37, 37);
+            collapsibleGroupBox14.Controls.Add(btToolSettings);
             collapsibleGroupBox14.Controls.Add(cklToolsets);
             collapsibleGroupBox14.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             collapsibleGroupBox14.Location = new Point(6, 6);
             collapsibleGroupBox14.Name = "collapsibleGroupBox14";
             collapsibleGroupBox14.Padding = new Padding(12, 32, 12, 10);
-            collapsibleGroupBox14.Size = new Size(342, 506);
+            collapsibleGroupBox14.Size = new Size(327, 506);
             collapsibleGroupBox14.TabIndex = 0;
             collapsibleGroupBox14.Text = "Available Toolsets";
+            // 
+            // btToolSettings
+            // 
+            btToolSettings.Enabled = false;
+            btToolSettings.FlatStyle = FlatStyle.Flat;
+            btToolSettings.Font = new Font("Segoe UI", 9F);
+            btToolSettings.Location = new Point(15, 466);
+            btToolSettings.Name = "btToolSettings";
+            btToolSettings.Size = new Size(300, 27);
+            btToolSettings.TabIndex = 45;
+            btToolSettings.Text = "Configure...";
+            btToolSettings.UseVisualStyleBackColor = true;
+            btToolSettings.Click += btToolSettings_Click;
             // 
             // cklToolsets
             // 
             cklToolsets.BackColor = Color.FromArgb(64, 64, 64);
             cklToolsets.Font = new Font("Segoe UI", 9F);
-            cklToolsets.Location = new Point(15, 48);
+            cklToolsets.Location = new Point(15, 35);
             cklToolsets.Name = "cklToolsets";
             cklToolsets.Padding = new Padding(1);
-            cklToolsets.Size = new Size(312, 450);
+            cklToolsets.Size = new Size(300, 418);
             cklToolsets.TabIndex = 0;
             cklToolsets.SelectedIndexChanged += cklToolsets_SelectedIndexChanged;
             // 
@@ -4047,6 +4071,7 @@
             tabTools.ResumeLayout(false);
             tabTools.PerformLayout();
             collapsibleGroupBox15.ResumeLayout(false);
+            collapsibleGroupBox15.PerformLayout();
             panel27.ResumeLayout(false);
             panel27.PerformLayout();
             panel26.ResumeLayout(false);
@@ -4366,5 +4391,7 @@
         private Controls.ModernNumericUpDown num_preservethinkingcount;
         private Label label55;
         private Controls.ModernCheckBox ck_preservethinking;
+        private TextBox edToolInstruct;
+        private Label label56;
     }
 }
