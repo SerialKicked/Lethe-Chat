@@ -23,6 +23,7 @@ namespace LetheChat.Controls
         private int _dropDownHeight = 180;
         private int _maxDropDownItems = 10;
         private bool _droppedDown = false;
+        private bool _updatingTextBox = false;
 
         private bool _buttonHovered;
         private bool _buttonPressed;
@@ -237,6 +238,19 @@ namespace LetheChat.Controls
             set => _textBox.Text = value ?? string.Empty;
         }
 
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        [System.Diagnostics.CodeAnalysis.AllowNull]
+        public override string Text
+        {
+            get => _textBox?.Text ?? string.Empty;
+            set
+            {
+                if (_textBox != null)
+                    _textBox.Text = value ?? string.Empty;
+            }
+        }
+
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Content)]
         [Localizable(true)]
         public ObjectCollection Items { get; }
@@ -304,14 +318,32 @@ namespace LetheChat.Controls
 
         private void UpdateTextBox()
         {
-            if (_selectedIndex >= 0 && _selectedIndex < Items.Count)
+            _updatingTextBox = true;
+            try
             {
-                _textBox.Text = Items[_selectedIndex]?.ToString() ?? string.Empty;
+                if (_selectedIndex >= 0 && _selectedIndex < Items.Count)
+                {
+                    _textBox.Text = Items[_selectedIndex]?.ToString() ?? string.Empty;
+                }
+                else
+                {
+                    _textBox.Text = string.Empty;
+                }
             }
-            else
+            finally
             {
-                _textBox.Text = string.Empty;
+                _updatingTextBox = false;
             }
+        }
+
+        private int FindItemIndexByText(string text)
+        {
+            for (int i = 0; i < Items.Count; i++)
+            {
+                if (string.Equals(Items[i]?.ToString() ?? string.Empty, text, StringComparison.Ordinal))
+                    return i;
+            }
+            return -1;
         }
 
         public void ShowDropDown()
@@ -369,9 +401,12 @@ namespace LetheChat.Controls
 
         private void TextBox_TextChanged(object? sender, EventArgs e)
         {
-            // Editable text is not necessarily an item. Clearing the stale selection also lets the user
-            // reselect the previously selected item after entering a custom value.
-            _selectedIndex = Items.IndexOf(_textBox.Text);
+            if (!_updatingTextBox)
+            {
+                // Editable text is not necessarily an item. Clearing the stale selection also lets the user
+                // reselect the previously selected item after entering a custom value.
+                _selectedIndex = FindItemIndexByText(_textBox.Text);
+            }
             OnTextChanged(e);
         }
 

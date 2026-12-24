@@ -161,7 +161,7 @@ namespace LetheChat.Forms
             mychar.SelfEditField = ed_selfedit.Text.ToLinuxFormat();
             mychar.Icon = cb_icon.SelectedText ?? string.Empty;
             mychar.Worlds = [.. ckl_worldinfo.CheckedItems.Cast<string>()];
-            mychar.PointSystem = (cb_pointsystems.SelectedIndex != -1) ? cb_pointsystems.Text : string.Empty;
+            mychar.PointSystem = cb_pointsystems.SelectedItem?.ToString() ?? string.Empty;
             mychar.PointValue = (int)num_ptvalue.Value;
             mychar.DatesInSessionSummaries = ck_irldates.Checked;
             mychar.Protected = ckPassword.Checked;
